@@ -32,7 +32,7 @@
         (change)="toggleSelectAll()"
       />
       @if (selectedCount() > 0) {
-        <span class="bundle-list__selected-count">{{
+        <span class="bundle-list__selected-count" role="status">{{
           (selectedCount() === 1
             ? 'workbench.bundle_list.selected_count_one'
             : 'workbench.bundle_list.selected_count'
@@ -168,7 +168,7 @@
                 "
               >
                 <!-- In a narrow rail the stage is cut, never the percentage. -->
-                <span class="bundle-list__stage">{{
+                <span class="bundle-list__stage" role="status">{{
                   'workbench.bundle_list.stage.' +
                     (bundle.run.downloading
                       ? 'download'
