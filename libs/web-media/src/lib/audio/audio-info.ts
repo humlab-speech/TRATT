@@ -89,6 +89,10 @@ export function normalizeMimeType(type: string) {
   switch (type) {
     case 'video/ogg':
       return 'audio/ogg';
+    // macOS (UTType) reports .wma as video/x-ms-wma; WMA is audio-only, and a
+    // video/* type makes the editor show a (black) video player.
+    case 'video/x-ms-wma':
+      return 'audio/x-ms-wma';
   }
 
   return type;
