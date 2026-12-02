@@ -16,13 +16,13 @@
       {{ i18n.introduction }}
     </p>
     @if (sendStatus === 'error') {
-      <div [innerHTML]="i18n.error" class="alert alert-danger bugsent"></div>
+      <div [innerHTML]="i18n.error" class="alert alert-danger bugsent" role="alert"></div>
     } @else if (sendStatus === 'success') {
-      <div class="alert alert-success bugsent">
+      <div class="alert alert-success bugsent" role="status">
         {{ i18n.bugReportSent }}
       </div>
     } @else if (sendStatus === 'sending') {
-      <div class="alert alert-info bugsent">
+      <div class="alert alert-info bugsent" role="status">
         {{ i18n.sending }}
       </div>
     }
@@ -37,7 +37,6 @@
                 class="form-control"
                 id="inputName"
                 name="name"
-                aria-describedby="name"
                 [required]="true"
                 [placeholder]="i18n.name"
                 [(ngModel)]="name"
@@ -52,7 +51,6 @@
                 class="form-control"
                 id="inputEmail"
                 name="email"
-                aria-describedby="email"
                 [pattern]="'[^@]+\\@.+\\.[^.]+$'"
                 [(ngModel)]="email"
                 [required]="true"
