@@ -41,7 +41,23 @@
             id="firstName"
             minlength="3"
             [placeholder]="'g.first name' | transloco"
+            #f_firstName="ngModel"
+            [attr.aria-invalid]="f_firstName.invalid && f_firstName.touched"
+            [attr.aria-describedby]="
+              f_firstName.invalid && f_firstName.touched
+                ? 'firstName-error'
+                : null
+            "
           />
+          @if (f_firstName.invalid && f_firstName.touched) {
+            <div class="form-text text-danger" id="firstName-error">
+              @if (f_firstName.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              } @else if (f_firstName.errors?.['minlength']) {
+                {{ 'signup.error minlength' | transloco: { min: 3 } }}
+              }
+            </div>
+          }
         </div>
       </div>
       <div class="col-md">
@@ -58,7 +74,19 @@
             required
             id="lastName"
             [placeholder]="'g.last name' | transloco"
+            #f_lastName="ngModel"
+            [attr.aria-invalid]="f_lastName.invalid && f_lastName.touched"
+            [attr.aria-describedby]="
+              f_lastName.invalid && f_lastName.touched ? 'lastName-error' : null
+            "
           />
+          @if (f_lastName.invalid && f_lastName.touched) {
+            <div class="form-text text-danger" id="lastName-error">
+              @if (f_lastName.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -78,7 +106,21 @@
             autocomplete="username"
             minlength="6"
             [placeholder]="'g.username' | transloco"
+            #f_userName="ngModel"
+            [attr.aria-invalid]="f_userName.invalid && f_userName.touched"
+            [attr.aria-describedby]="
+              f_userName.invalid && f_userName.touched ? 'userName-error' : null
+            "
           />
+          @if (f_userName.invalid && f_userName.touched) {
+            <div class="form-text text-danger" id="userName-error">
+              @if (f_userName.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              } @else if (f_userName.errors?.['minlength']) {
+                {{ 'signup.error minlength' | transloco: { min: 6 } }}
+              }
+            </div>
+          }
         </div>
       </div>
       <div class="col-md">
@@ -97,7 +139,23 @@
             placeholder="email@example.com"
             minlength="6"
             email
+            #f_email="ngModel"
+            [attr.aria-invalid]="f_email.invalid && f_email.touched"
+            [attr.aria-describedby]="
+              f_email.invalid && f_email.touched ? 'email-error' : null
+            "
           />
+          @if (f_email.invalid && f_email.touched) {
+            <div class="form-text text-danger" id="email-error">
+              @if (f_email.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              } @else if (f_email.errors?.['minlength']) {
+                {{ 'signup.error minlength' | transloco: { min: 6 } }}
+              } @else if (f_email.errors?.['email']) {
+                {{ 'signup.error email' | transloco }}
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -113,6 +171,11 @@
             [(ngModel)]="signUpForm.gender"
             required
             id="gender"
+            #f_gender="ngModel"
+            [attr.aria-invalid]="f_gender.invalid && f_gender.touched"
+            [attr.aria-describedby]="
+              f_gender.invalid && f_gender.touched ? 'gender-error' : null
+            "
           >
             <option value="">{{ 'p.select gender' | transloco }}</option>
             <option value="female">
@@ -125,6 +188,13 @@
               {{ 'g.divers' | transloco }}
             </option>
           </select>
+          @if (f_gender.invalid && f_gender.touched) {
+            <div class="form-text text-danger" id="gender-error">
+              @if (f_gender.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              }
+            </div>
+          }
         </div>
       </div>
       <div class="col-md">
@@ -138,13 +208,24 @@
             [(ngModel)]="signUpForm.locale"
             required
             id="locale"
-            aria-describedby="timezone"
+            #f_locale="ngModel"
+            [attr.aria-invalid]="f_locale.invalid && f_locale.touched"
+            [attr.aria-describedby]="
+              f_locale.invalid && f_locale.touched ? 'locale-error' : null
+            "
           >
             <option value="">{{ 'p.select locale' | transloco }}</option>
             @for (locale of LANGUAGES; track locale) {
               <option [value]="locale.code">{{ locale.language }}</option>
             }
           </select>
+          @if (f_locale.invalid && f_locale.touched) {
+            <div class="form-text text-danger" id="locale-error">
+              @if (f_locale.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -160,6 +241,11 @@
             [(ngModel)]="signUpForm.country"
             required
             id="country"
+            #f_country="ngModel"
+            [attr.aria-invalid]="f_country.invalid && f_country.touched"
+            [attr.aria-describedby]="
+              f_country.invalid && f_country.touched ? 'country-error' : null
+            "
           >
             <option value="">{{ 'p.select country' | transloco }}</option>
             @for (country of COUNTRYSTATES; track country) {
@@ -168,6 +254,13 @@
               </option>
             }
           </select>
+          @if (f_country.invalid && f_country.touched) {
+            <div class="form-text text-danger" id="country-error">
+              @if (f_country.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              }
+            </div>
+          }
         </div>
       </div>
       <div class="col-md">
@@ -181,12 +274,24 @@
             [(ngModel)]="signUpForm.timezone"
             required
             id="timezone"
+            #f_timezone="ngModel"
+            [attr.aria-invalid]="f_timezone.invalid && f_timezone.touched"
+            [attr.aria-describedby]="
+              f_timezone.invalid && f_timezone.touched ? 'timezone-error' : null
+            "
           >
             <option value="">{{ 'p.select timezone' | transloco }}</option>
             @for (timezone of TIMEZONE_NAMES; track timezone) {
               <option [value]="timezone">{{ timezone }}</option>
             }
           </select>
+          @if (f_timezone.invalid && f_timezone.touched) {
+            <div class="form-text text-danger" id="timezone-error">
+              @if (f_timezone.errors?.['required']) {
+                {{ 'signup.error required' | transloco }}
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -203,7 +308,19 @@
         autocomplete="new-password"
         id="password"
         [placeholder]="'g.password' | transloco"
+        #f_password="ngModel"
+        [attr.aria-invalid]="f_password.invalid && f_password.touched"
+        [attr.aria-describedby]="
+          f_password.invalid && f_password.touched ? 'password-error' : null
+        "
       />
+      @if (f_password.invalid && f_password.touched) {
+        <div class="form-text text-danger" id="password-error">
+          @if (f_password.errors?.['required']) {
+            {{ 'signup.error required' | transloco }}
+          }
+        </div>
+      }
     </div>
     <div class="mb-3">
       <label for="passwordRepeat" class="form-label">{{
@@ -218,7 +335,33 @@
         autocomplete="new-password"
         id="passwordRepeat"
         [placeholder]="'p.repeat password' | transloco"
+        #f_passwordRepeat="ngModel"
+        [attr.aria-invalid]="
+          (f_passwordRepeat.invalid ||
+            signUpForm.password1 !== signUpForm.password2) &&
+          f_passwordRepeat.touched
+        "
+        [attr.aria-describedby]="
+          (f_passwordRepeat.invalid ||
+            signUpForm.password1 !== signUpForm.password2) &&
+          f_passwordRepeat.touched
+            ? 'passwordRepeat-error'
+            : null
+        "
       />
+      @if (
+        (f_passwordRepeat.invalid ||
+          signUpForm.password1 !== signUpForm.password2) &&
+        f_passwordRepeat.touched
+      ) {
+        <div class="form-text text-danger" id="passwordRepeat-error">
+          @if (f_passwordRepeat.errors?.['required']) {
+            {{ 'signup.error required' | transloco }}
+          } @else {
+            {{ 'signup.error password mismatch' | transloco }}
+          }
+        </div>
+      }
     </div>
     <table class="w-100">
       <tbody>
@@ -294,9 +437,19 @@
         {{ errorMessage }}
       </p>
     }
+    @if (!form.valid || signUpForm.password1 !== signUpForm.password2) {
+      <p class="form-text mb-0 mt-2" id="signup-hint">
+        {{ 'signup.submit hint' | transloco }}
+      </p>
+    }
     <button
       type="submit"
       [disabled]="!form.valid || signUpForm.password1 !== signUpForm.password2"
+      [attr.aria-describedby]="
+        !form.valid || signUpForm.password1 !== signUpForm.password2
+          ? 'signup-hint'
+          : null
+      "
       (click)="sendSignup()"
       class="btn btn-primary btn-sm w-100 mt-3"
     >

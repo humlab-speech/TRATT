@@ -790,6 +790,11 @@
     "prominent boundaries": "Prominent unit boundaries"
   },
   "signup": {
+    "error required": "This field is required.",
+    "error minlength": "Enter at least {{ min }} characters.",
+    "error email": "Enter a valid e-mail address.",
+    "error password mismatch": "The passwords do not match.",
+    "submit hint": "Fill in all required fields correctly to sign up.",
     "data correctness": "Yes, the data I filled in the form is correct.",
     "data policy": "Yes, I read and accept the <a href=\"{{dataPolicyURL}}\" target=\"_blank\">data policy</a>.",
     "success": {

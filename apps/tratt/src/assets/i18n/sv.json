@@ -726,6 +726,11 @@
     "prominent boundaries": "Tydliga enhetsgränser"
   },
   "signup": {
+    "error required": "Fältet är obligatoriskt.",
+    "error minlength": "Ange minst {{ min }} tecken.",
+    "error email": "Ange en giltig e-postadress.",
+    "error password mismatch": "Lösenorden matchar inte.",
+    "submit hint": "Fyll i alla obligatoriska fält korrekt för att registrera dig.",
     "data correctness": "Ja, de data jag fyllde i formuläret är korrekta.",
     "data policy": "Ja, jag har läst och godkänner <a href=\"{{dataPolicyURL}}\" target=\"_blank\">datapolicyn</a>.",
     "success": {
