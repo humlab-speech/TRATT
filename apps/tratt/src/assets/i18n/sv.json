@@ -1107,6 +1107,9 @@
     "transcription": "Transkription",
     "transcription end": "Transkriptionen är klar",
     "reload file": "Ladda om fil",
-    "sign in": "Logga in"
+    "sign in": "Logga in",
+    "loading": "Laddar…",
+    "remove level": "Ta bort nivå",
+    "add level": "Lägg till nivå"
   }
 }

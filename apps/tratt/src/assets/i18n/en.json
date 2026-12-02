@@ -1171,6 +1171,9 @@
     "transcription": "Transcription",
     "transcription end": "Transcription finished",
     "reload file": "Reload file",
-    "sign in": "Sign in"
+    "sign in": "Sign in",
+    "loading": "Loading…",
+    "remove level": "Remove tier",
+    "add level": "Add tier"
   }
 }

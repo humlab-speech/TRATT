@@ -280,7 +280,7 @@
                               (click)="onLevelRemoveClick(level)"
                             >
                               <i class="fa-solid fa-trash"></i>
-                              <span class="visually-hidden">Remove level</span>
+                              <span class="visually-hidden">{{ 'a11y.remove level' | transloco }}</span>
                             </button>
                           }
                           @if (level.type === annotJSONType.SEGMENT) {
@@ -322,7 +322,7 @@
                             ngbDropdownToggle
                           >
                             <i class="fa-solid fa-plus"></i>
-                            <span class="visually-hidden">Add level</span>
+                            <span class="visually-hidden">{{ 'a11y.add level' | transloco }}</span>
                           </button>
                           <div ngbDropdownMenu>
                             <button
@@ -639,7 +639,7 @@
               <button
                 type="button"
                 class="btn-close"
-                aria-label="Close"
+                [attr.aria-label]="'g.close' | transloco"
                 (click)="offcanvas.dismiss('Cross click')"
               ></button>
             </div>

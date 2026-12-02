@@ -9,7 +9,7 @@
       aria-describedby="modal-title"
       (click)="close()"
     >
-      <span class="visually-hidden">Close</span>
+      <span class="visually-hidden">{{ 'g.close' | transloco }}</span>
     </button>
   </div>
   <div class="modal-body">
@@ -30,7 +30,7 @@
             class="background"
           ></div>
           <div class="spinner-border fs-4" role="status">
-            <span class="visually-hidden">Loading...</span>
+            <span class="visually-hidden">{{ 'a11y.loading' | transloco }}</span>
           </div>
         </div>
       }

@@ -9,7 +9,7 @@
     <button
       type="button"
       class="btn-close"
-      aria-label="Close"
+      [attr.aria-label]="'g.close' | transloco"
       aria-describedby="modal-title"
       (click)="close()"
     ></button>
