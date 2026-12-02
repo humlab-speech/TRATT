@@ -40,14 +40,17 @@
                 }"
               ></i>
             </td>
-            <td
-              (click)="
-                tools.combinePhrases.opened = !tools.combinePhrases.opened
-              "
-            >
-              <a #a>
+            <td>
+              <button
+                type="button"
+                class="btn btn-link p-0 text-start"
+                [attr.aria-expanded]="tools.combinePhrases.opened"
+                (click)="
+                  tools.combinePhrases.opened = !tools.combinePhrases.opened
+                "
+              >
                 <span>{{ 'tools.combine phrases.name' | transloco }} </span>
-              </a>
+              </button>
             </td>
             <td
               (click)="
@@ -58,8 +61,15 @@
               <span
                 >{{ 'tools.combine phrases.description' | transloco }}
               </span>
-              <a [href]="combineUnitsManualURL" target="_blank">
-                <i class="fa-solid fa-circle-question text-info"></i>
+              <a
+                [href]="combineUnitsManualURL"
+                target="_blank"
+                [attr.aria-label]="'g.help' | transloco"
+              >
+                <i
+                  class="fa-solid fa-circle-question text-info"
+                  aria-hidden="true"
+                ></i>
               </a>
             </td>
           </tr>
@@ -168,20 +178,30 @@
                 }"
               ></i>
             </td>
-            <td
-              (click)="tools.audioCutting.opened = !tools.audioCutting.opened"
-            >
-              <a #a>
+            <td>
+              <button
+                type="button"
+                class="btn btn-link p-0 text-start"
+                [attr.aria-expanded]="tools.audioCutting.opened"
+                (click)="tools.audioCutting.opened = !tools.audioCutting.opened"
+              >
                 {{ 'tools.cut audio.name' | transloco }}
-              </a>
+              </button>
             </td>
             <td
               (click)="tools.audioCutting.opened = !tools.audioCutting.opened"
               colspan="3"
             >
               <span>{{ 'tools.cut audio.description' | transloco }} </span>
-              <a [href]="cutAudioManualURL" target="_blank">
-                <i class="fa-solid fa-circle-question text-info"></i>
+              <a
+                [href]="cutAudioManualURL"
+                target="_blank"
+                [attr.aria-label]="'g.help' | transloco"
+              >
+                <i
+                  class="fa-solid fa-circle-question text-info"
+                  aria-hidden="true"
+                ></i>
               </a>
             </td>
           </tr>

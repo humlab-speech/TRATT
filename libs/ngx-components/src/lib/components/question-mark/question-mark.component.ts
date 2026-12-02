@@ -11,4 +11,6 @@ import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 })
 export class QuestionMarkComponent {
   @Input() text = '';
+  /** Accessible name of the trigger (WCAG 4.1.2); the host app translates it. */
+  @Input() ariaLabel = 'Help';
 }
