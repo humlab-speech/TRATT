@@ -132,6 +132,7 @@
     "invalid archive": "Could not read the archive: {{error}}",
     "invalid file type": "This file type is not supported.",
     "file format not supported": "File format not supported.",
+    "invalid transcript": "Could not read the transcript: {{error}}",
     "file names not same": "Transcript filename does not match the audio filename.",
     "file too large": "File exceeds the maximum allowed size of {{maxSize}} MB.",
     "delete file": "Delete file",
@@ -221,6 +222,7 @@
     "very good intelligible": "very good intelligibility"
   },
   "g": {
+    "tratt_version": "Tratt version {{version}}",
     "File extension": "File extension",
     "Format": "Format",
     "Language": "Language",
@@ -938,12 +940,12 @@
       "audio_details_not_attached": "Audio not attached",
       "audio_details_pending": "Audio details appear once the audio has loaded",
       "coverage": {
-        "none": "No text yet",
-        "partial": "{{withText}} of {{segments}} segments have text · {{percent}}% of the audio",
-        "done_visp": "Marked done",
-        "done_run": "Transcribed",
+        "none": "Not transcribed yet",
+        "partial": "{{notated}} of {{segments}} segments transcribed · {{percent}}% of the audio",
+        "done": "Marked done",
         "mark_done": "Done",
         "mark_done_hint": "Click to mark as done (the project owner sees this in Visp)",
+        "mark_done_hint_local": "Click to mark as done",
         "unmark_done_hint": "Click to mark as not done"
       },
       "reattach_hint": "Tratt keeps your transcripts in this browser, but not the audio files. After a reload the audio is gone: attach the same file again to keep working."
@@ -1091,7 +1093,6 @@
       "assigned_list": "Recording bundles assigned to you:",
       "save": "Save to Visp",
       "retry": "Retry",
-      "save": "Save",
       "save_hint": "Save this bundle's transcript to VISP now",
       "keep_mine": "Keep my version",
       "use_theirs": "Use the Visp version",
