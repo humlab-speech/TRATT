@@ -67,3 +67,42 @@ describe('Tab shortcut scope (WCAG 2.1.2)', () => {
     editable.remove();
   });
 });
+
+describe('Shift+Space shortcut', () => {
+  it('fires from the waveform but not while typing', () => {
+    let n = 0;
+    const service = new ShortcutService();
+    service.registerShortcutGroup({
+      name: 'space group',
+      enabled: true,
+      items: [
+        {
+          name: 'play_pause',
+          keys: { mac: 'SHIFT + SPACE', pc: 'SHIFT + SPACE' },
+          title: 'play pause',
+          callback: () => n++,
+        },
+      ],
+    } as any);
+    const press = (t: HTMLElement) => {
+      const e = new KeyboardEvent('keydown', {
+        key: ' ',
+        code: 'Space',
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      Object.defineProperty(e, 'keyCode', { value: 32 });
+      t.dispatchEvent(e);
+    };
+    const wave = document.body.appendChild(document.createElement('div'));
+    const input = document.body.appendChild(document.createElement('input'));
+    press(wave);
+    expect(n).toBe(1);
+    press(input);
+    expect(n).toBe(1);
+    service.destroy();
+    wave.remove();
+    input.remove();
+  });
+});

@@ -225,6 +225,17 @@ export class TwoDEditorComponent
         callback: this.onAudioPlayPause,
       },
       {
+        // Tab only plays inside text editors (WCAG 2.1.2); this works from the waveform.
+        name: 'play_pause_shift_space',
+        keys: {
+          mac: 'SHIFT + SPACE',
+          pc: 'SHIFT + SPACE',
+        },
+        title: 'play pause',
+        focusonly: false,
+        callback: this.onAudioPlayPause,
+      },
+      {
         name: 'stop',
         keys: {
           mac: 'ESC',

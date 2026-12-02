@@ -9,6 +9,13 @@ function focusIsInEditor(target: EventTarget | null): boolean {
   return target instanceof Element && !!target.closest(EDITOR_SELECTOR);
 }
 
+function isTextEntry(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    !!target.closest('input, textarea, select, [contenteditable]')
+  );
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -64,10 +71,15 @@ export class ShortcutService {
           .filter((a) => a !== undefined)
           .join(',');
         const isTab = /\btab\b/i.test(hotkeyString);
+        const isShiftSpace = /\bspace\b/i.test(hotkeyString);
         hotkeys(hotkeyString, (kEvent, hEvent) => {
           // WCAG 2.1.2: Tab only plays/pauses while focus is in a text editor;
           // on any other control (incl. the waveform) it keeps moving focus.
           if (isTab && !focusIsInEditor(kEvent.target)) {
+            return;
+          }
+          // Shift+Space must stay a typeable space in text fields.
+          if (isShiftSpace && isTextEntry(kEvent.target)) {
             return;
           }
           const groups = isGeneral ? this._generalShortcuts : this._groups;
