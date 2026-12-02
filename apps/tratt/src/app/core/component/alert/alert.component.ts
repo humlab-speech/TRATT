@@ -1,6 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { NgbToast } from '@ng-bootstrap/ng-bootstrap';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   fadeInOnEnterAnimation,
   fadeOutOnLeaveAnimation,
@@ -13,7 +14,7 @@ import { DefaultComponent } from '../default.component';
   templateUrl: './alert.component.html',
   styleUrls: ['./alert.component.scss'],
   animations: [fadeInOnEnterAnimation(), fadeOutOnLeaveAnimation()],
-  imports: [NgbToast, NgClass],
+  imports: [NgbToast, NgClass, TranslocoPipe],
 })
 export class AlertComponent extends DefaultComponent {
   constructor(public alertService: AlertService) {

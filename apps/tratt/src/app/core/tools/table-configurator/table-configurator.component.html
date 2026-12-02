@@ -80,6 +80,26 @@
         <div class="grip">
           <i class="fa-solid fa-grip-vertical"></i>
         </div>
+        <div class="d-flex justify-content-center gap-1">
+          <button
+            type="button"
+            class="btn btn-link p-0"
+            [disabled]="i === 0"
+            [attr.aria-label]="'a11y.move left' | transloco"
+            (click)="moveColumn(i, -1)"
+          >
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-link p-0"
+            [disabled]="i === columns.length - 1"
+            [attr.aria-label]="'a11y.move right' | transloco"
+            (click)="moveColumn(i, 1)"
+          >
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
         <button
           type="button"
           (click)="onDeleteColumnClick(i)"

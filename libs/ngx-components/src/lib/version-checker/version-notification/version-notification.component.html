@@ -11,8 +11,19 @@
       <div class="col ps-2">
         <h5 [innerHTML]="preparedI18n['new update'].header"></h5>
       </div>
-      <div class="col-auto align-items-start" (click)="close()">
-        <i class="fa-solid fa-xmark" style="font-size: 1.2rem"></i>
+      <div class="col-auto align-items-start">
+        <button
+          type="button"
+          class="btn btn-link p-0"
+          [attr.aria-label]="preparedI18n['later']"
+          (click)="close()"
+        >
+          <i
+            class="fa-solid fa-xmark"
+            style="font-size: 1.2rem"
+            aria-hidden="true"
+          ></i>
+        </button>
       </div>
     </div>
   </div>

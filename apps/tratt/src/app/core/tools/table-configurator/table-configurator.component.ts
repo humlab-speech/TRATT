@@ -715,6 +715,12 @@ export class TableConfiguratorComponent implements OnInit {
     this.updateAllTableCells();
   }
 
+  /** Keyboard / button alternative to dragging a column (WCAG 2.5.7). */
+  moveColumn(index: number, delta: -1 | 1) {
+    moveItemInArray(this.columns, index, index + delta);
+    this.updateAllTableCells();
+  }
+
   onTitleKeyDown(event: KeyboardEvent) {
     if (event.code === 'Enter') {
       event.preventDefault();

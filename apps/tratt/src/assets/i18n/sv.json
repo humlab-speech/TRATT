@@ -1100,6 +1100,8 @@
     "not found": "Sidan hittades inte",
     "waveform": "Vågform. Använd tangenterna S, A, C, D och H samt piltangenterna för att sätta och flytta gränser; se Kortkommandon.",
     "saving": "Sparar…",
-    "save failed": "Det gick inte att spara"
+    "save failed": "Det gick inte att spara",
+    "move left": "Flytta kolumnen åt vänster",
+    "move right": "Flytta kolumnen åt höger"
   }
 }

@@ -24,3 +24,46 @@ describe('ShortcutService.unregisterShortcutGroup scopes removal (C14)', () => {
     expect(service.groups.length).toBe(0);
   });
 });
+
+describe('Tab shortcut scope (WCAG 2.1.2)', () => {
+  const press = (target: HTMLElement) => {
+    const e = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      code: 'Tab',
+      bubbles: true,
+      cancelable: true,
+    });
+    Object.defineProperty(e, 'keyCode', { value: 9 });
+    target.dispatchEvent(e);
+    return e;
+  };
+
+  it('plays only inside a text editor; elsewhere Tab keeps its default', () => {
+    const calls: string[] = [];
+    const service = new ShortcutService();
+    service.registerShortcutGroup({
+      name: 'tab group',
+      enabled: true,
+      items: [
+        {
+          name: 'play_pause',
+          keys: { mac: 'TAB', pc: 'TAB' },
+          title: 'play pause',
+          callback: () => calls.push('play'),
+        },
+      ],
+    } as any);
+    const button = document.body.appendChild(document.createElement('button'));
+    const editable = document.body.appendChild(document.createElement('div'));
+    editable.setAttribute('contenteditable', 'true');
+
+    expect(press(button).defaultPrevented).toBe(false);
+    expect(calls).toEqual([]);
+    expect(press(editable).defaultPrevented).toBe(true);
+    expect(calls).toEqual(['play']);
+
+    service.destroy();
+    button.remove();
+    editable.remove();
+  });
+});

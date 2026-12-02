@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import { TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AlertService, AlertType } from '../../shared/service/alert.service';
@@ -12,7 +13,15 @@ import { AlertComponent } from './alert.component';
 
 describe('AlertComponent', () => {
   const render = (type: AlertType) => {
-    TestBed.configureTestingModule({ imports: [AlertComponent] });
+    TestBed.configureTestingModule({
+      imports: [
+        AlertComponent,
+        TranslocoTestingModule.forRoot({
+          langs: { en: { g: { close: 'Close' } } },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
     TestBed.inject(AlertService).showAlert(
       type,
       'message ' + type,
@@ -52,5 +61,10 @@ describe('AlertComponent', () => {
       'utf8',
     );
     expect(html).toContain('<tratt-alert id="alerts" aria-live="polite">');
+  });
+
+  it('every toast has a named close button (WCAG 2.2.1)', () => {
+    const close = render('danger').querySelector('button.btn-close');
+    expect(close?.getAttribute('aria-label')).toBe('Close');
   });
 });

@@ -8,11 +8,21 @@
     [attr.role]="toast.type === 'danger' ? 'alert' : null"
     (mouseenter)="toast.autohide = false"
     (mouseleave)="toast.autohide = true"
+    (focusin)="toast.autohide = false"
+    (focusout)="toast.autohide = true"
     (hide)="toast.autohide = true"
-    [autohide]="toast.autohide"
+    [autohide]="toast.autohide && toast.type !== 'danger'"
     [delay]="toast.duration"
     (hidden)="alertService.closeAlert(toast.id)"
   >
-    {{ toast.message }}
+    <div class="d-flex align-items-start gap-2">
+      <span class="flex-grow-1">{{ toast.message }}</span>
+      <button
+        type="button"
+        class="btn-close"
+        [attr.aria-label]="'g.close' | transloco"
+        (click)="alertService.closeAlert(toast.id)"
+      ></button>
+    </div>
   </ngb-toast>
 }
