@@ -1,6 +1,8 @@
 <div class="modal-content">
   <div class="modal-header">
-    <h4 class="modal-title" id="modal-title">{{ 'shell.about.title' | transloco }}</h4>
+    <h4 class="modal-title" id="modal-title">
+      {{ 'shell.about.title' | transloco }}
+    </h4>
     <button
       type="button"
       class="btn-close"
@@ -11,7 +13,7 @@
     </button>
   </div>
   <div class="modal-body">
-    <h5 class="mt-1 pt-0">Affiliations</h5>
+    <h5 class="mt-1 pt-0">{{ 'shell.about.affiliations' | transloco }}</h5>
     <div id="logos" class="align-items-center">
       <a href="http://www.en.phonetik.uni-muenchen.de/"
         ><img
@@ -48,11 +50,11 @@
         style="height: 60px"
       />
     </div>
-    <h5 style="margin-top: 20px">Development team</h5>
+    <h5 style="margin-top: 20px">{{ 'shell.about.team' | transloco }}</h5>
     <table>
       <tbody>
         <tr>
-          <td class="pr-1">Project manager:</td>
+          <td class="pr-1">{{ 'shell.about.project_manager' | transloco }}</td>
           <td>
             Christoph Draxler
             <a
@@ -62,7 +64,7 @@
           </td>
         </tr>
         <tr>
-          <td class="pr-1">Web developer:</td>
+          <td class="pr-1">{{ 'shell.about.web_developer' | transloco }}</td>
           <td>
             Julian Pömp
             <a
@@ -73,19 +75,22 @@
         </tr>
       </tbody>
     </table>
-    <h5>Resources</h5>
+    <h5>{{ 'shell.about.resources' | transloco }}</h5>
     <ul style="margin-left: 0">
       <li>
-        Literature:<br />
-        Pömp, Julian and Draxler, Christoph (2017): OCTRA - a Configurable
-        Browser-Based Editor for Orthographic Transcription Proceedings of
-        Phonetik und Phonologie im deutschsprachigen Raum (2017), Berlin,
-        Germany, pp. 145-148.
+        {{ 'shell.about.literature' | transloco }}<br />
+        <span lang="en"
+          >Pömp, Julian and Draxler, Christoph (2017): OCTRA - a Configurable
+          Browser-Based Editor for Orthographic Transcription Proceedings of
+          Phonetik und Phonologie im deutschsprachigen Raum (2017), Berlin,
+          Germany, pp. 145-148.</span
+        >
         <a [href]="bibtexCiteURL" target="_blank">[.bib]</a>
       </li>
       <li>
         <a href="https://github.com/IPS-LMU/octra" target="_blank"
-          >Open source project on Github <i class="fa-brands fa-github"></i
+          >{{ 'shell.about.github_octra' | transloco }}
+          <i class="fa-brands fa-github"></i
         ></a>
       </li>
       <li>
@@ -105,9 +110,9 @@
         >
       </li>
     </ul>
-    <h5>Notes</h5>
-    <p>Tratt is the Visible Speech version of OCTRA.</p>
-    <h5>Contributors</h5>
+    <h5>{{ 'shell.about.notes' | transloco }}</h5>
+    <p>{{ 'shell.about.notes_text' | transloco }}</p>
+    <h5>{{ 'shell.about.contributors' | transloco }}</h5>
     <p>
       Support OCTRA and add a new user interface language: open
       <a
@@ -120,9 +125,9 @@
     <table class="table table-sm table-responsive-sm">
       <thead>
         <tr>
-          <th scope="col">Language</th>
-          <th scope="col">Language code</th>
-          <th scope="col">Translators</th>
+          <th scope="col">{{ 'shell.about.language' | transloco }}</th>
+          <th scope="col">{{ 'shell.about.language_code' | transloco }}</th>
+          <th scope="col">{{ 'shell.about.translators' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
