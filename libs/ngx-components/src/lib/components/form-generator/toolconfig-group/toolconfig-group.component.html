@@ -63,6 +63,7 @@
         <div class="col-md-auto">
           @if (control.description) {
             <tratt-question-mark
+              [ariaLabel]="'g.help' | transloco"
               [text]="control.description"
               [ngStyle]="{
                 visibility: control.description ? 'visible' : 'hidden',
@@ -123,6 +124,7 @@
         <div class="col-md-auto">
           @if (control.description) {
             <tratt-question-mark
+              [ariaLabel]="'g.help' | transloco"
               [text]="control.description"
               [ngStyle]="{
                 visibility: control.description ? 'visible' : 'hidden',
@@ -179,6 +181,7 @@
         <div class="col-md-auto">
           @if (control.description) {
             <tratt-question-mark
+              [ariaLabel]="'g.help' | transloco"
               [text]="control.description"
               [ngStyle]="{
                 visibility: control.description ? 'visible' : 'hidden',
@@ -237,6 +240,7 @@
         <div class="col-md-auto">
           @if (control.description) {
             <tratt-question-mark
+              [ariaLabel]="'g.help' | transloco"
               [text]="control.description"
               [ngStyle]="{
                 visibility: control.description ? 'visible' : 'hidden',
@@ -259,7 +263,7 @@
             class="form-check-input"
             type="checkbox"
             [id]="'check_toggleable_' + control.id"
-              [attr.aria-label]="control.title"
+            [attr.aria-label]="control.title"
             [name]="'check_toggleable_' + control.id"
             [(ngModel)]="control.toggled"
             (ngModelChange)="somethingChanged.emit()"
@@ -316,6 +320,7 @@
         <div class="col-md-auto">
           @if (control.description) {
             <tratt-question-mark
+              [ariaLabel]="'g.help' | transloco"
               [text]="control.description"
               [ngStyle]="{
                 visibility: control.description ? 'visible' : 'hidden',
