@@ -14,7 +14,9 @@ describe('login template (Språkbanken profile, /login)', () => {
     });
 
     it('renders the local-mode title and notes once, in the card', () => {
-      expect(html).toContain("<h4>{{ 'login.local mode' | transloco }}</h4>");
+      expect(html).toContain(
+        "<h2 class=\"h4\">{{ 'login.local mode' | transloco }}</h2>",
+      );
       const notes = html.match(/'login\.local mode description'/g) ?? [];
       expect(notes.length).toBe(1);
     });
@@ -22,7 +24,9 @@ describe('login template (Språkbanken profile, /login)', () => {
     it('styles the card, tabs and demo link per profile', () => {
       expect(html).toContain('class="nav-tabs tratt-tabs"');
       expect(html).not.toContain('style="color: #000"');
-      expect(html).toContain('class="nav-item ms-auto align-self-center"');
+      // the demo link sits outside the tablist (WCAG 1.3.1)
+      expect(html).not.toContain('class="nav-item ms-auto align-self-center"');
+      expect(html).toContain('(click)="startDemo()"');
       expect(html).toContain('class="btn btn-link p-0"');
       expect(html).toContain('class="tratt-prose"');
     });
