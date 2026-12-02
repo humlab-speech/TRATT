@@ -4,14 +4,14 @@
   <table id="statistics" class="table table-bordered">
     <thead>
       <tr>
-        <th>{{ 'segments.total' | transloco }}</th>
-        <th>{{ 'segments.transcribed' | transloco }}</th>
-        <th>{{ 'segments.with breaks' | transloco }}</th>
+        <th scope="col">{{ 'segments.total' | transloco }}</th>
+        <th scope="col">{{ 'segments.transcribed' | transloco }}</th>
+        <th scope="col">{{ 'segments.with breaks' | transloco }}</th>
         @if (draft.text + draft.pause > 0) {
-          <th>{{ 'segments.unverified text' | transloco }}</th>
-          <th>{{ 'segments.unverified pauses' | transloco }}</th>
+          <th scope="col">{{ 'segments.unverified text' | transloco }}</th>
+          <th scope="col">{{ 'segments.unverified pauses' | transloco }}</th>
         } @else {
-          <th>{{ 'segments.not transcribed' | transloco }}</th>
+          <th scope="col">{{ 'segments.not transcribed' | transloco }}</th>
         }
       </tr>
     </thead>
@@ -48,8 +48,8 @@
       <table class="table table-sm table-striped w-100">
         <thead>
           <tr>
-            <th>{{ 'g.level' | transloco }}</th>
-            <th>{{ 'g.errors' | transloco }}</th>
+            <th scope="col">{{ 'g.level' | transloco }}</th>
+            <th scope="col">{{ 'g.errors' | transloco }}</th>
           </tr>
         </thead>
         <tbody>
@@ -135,14 +135,14 @@
       <table id="transcription-table" class="table table-bordered">
         <thead id="table-head">
           <tr>
-            <th id="table-second-column">{{ 'g.utterance' | transloco }}</th>
-            <th class="time-column">{{ 'g.boundary start' | transloco }}</th>
-            <th class="time-column">{{ 'g.boundary end' | transloco }}</th>
-            <th id="table-third-column">{{ 'g.transcription' | transloco }}</th>
+            <th scope="col" id="table-second-column">{{ 'g.utterance' | transloco }}</th>
+            <th scope="col" class="time-column">{{ 'g.boundary start' | transloco }}</th>
+            <th scope="col" class="time-column">{{ 'g.boundary end' | transloco }}</th>
+            <th scope="col" id="table-third-column">{{ 'g.transcription' | transloco }}</th>
             @if (hasSpeakerIds) {
-              <th id="table-speaker-column">{{ 'g.speaker' | transloco }}</th>
+              <th scope="col" id="table-speaker-column">{{ 'g.speaker' | transloco }}</th>
             }
-            <th class="last-column">
+            <th scope="col" class="last-column">
               {{ 'g.play' | transloco }}
               <button
                 type="button"
