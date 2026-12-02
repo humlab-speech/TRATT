@@ -262,9 +262,13 @@
                                 margin-top: 2px;
                                 display: inline-block;
                               "
-                              title="linked tier — boundaries follow source"
+                              [title]="'a11y.linked tier' | transloco"
                             >
-                              <i class="fa-solid fa-link"></i> linked
+                              <i
+                                class="fa-solid fa-link"
+                                aria-hidden="true"
+                              ></i>
+                              {{ 'a11y.linked' | transloco }}
                             </span>
                           }
                         </td>
@@ -282,7 +286,9 @@
                               (click)="onLevelRemoveClick(level)"
                             >
                               <i class="fa-solid fa-trash"></i>
-                              <span class="visually-hidden">{{ 'a11y.remove level' | transloco }}</span>
+                              <span class="visually-hidden">{{
+                                'a11y.remove level' | transloco
+                              }}</span>
                             </button>
                           }
                           @if (level.type === annotJSONType.SEGMENT) {
@@ -306,7 +312,11 @@
                               class="fa-solid fa-link"
                               (mousedown)="onDetachLinkedClick(level)"
                               style="margin-left: 3px; cursor: pointer"
-                              title="detach — make this tier standalone"
+                              [title]="'a11y.detach tier' | transloco"
+                              role="button"
+                              tabindex="0"
+                              [attr.aria-label]="'a11y.detach tier' | transloco"
+                              (keydown.enter)="onDetachLinkedClick(level)"
                             ></i>
                           }
                         </td>
@@ -324,7 +334,9 @@
                             ngbDropdownToggle
                           >
                             <i class="fa-solid fa-plus"></i>
-                            <span class="visually-hidden">{{ 'a11y.add level' | transloco }}</span>
+                            <span class="visually-hidden">{{
+                              'a11y.add level' | transloco
+                            }}</span>
                           </button>
                           <div ngbDropdownMenu>
                             <button
@@ -736,7 +748,9 @@
                   <tr>
                     <td>
                       <label for="highlightHoveredUnit"
-                        >{{ 'settings.highlight hovered unit' | transloco }}:</label
+                        >{{
+                          'settings.highlight hovered unit' | transloco
+                        }}:</label
                       >
                     </td>
                     <td>
@@ -787,7 +801,7 @@
                 <div
                   class="btn-group w-100"
                   role="group"
-                  aria-label="Basic example"
+                  [attr.aria-label]="'settings.seconds per line' | transloco"
                 >
                   <button
                     [ngClass]="{

@@ -76,7 +76,7 @@
             [style.background-color]="currentSpeakerColor"
             [style.color]="currentSpeakerTextColor"
             (click)="cycleSpeaker()"
-            title="Click to cycle speaker"
+            [title]="'a11y.cycle speaker' | transloco"
           >
             {{ currentSegmentSpeaker }}
           </div>

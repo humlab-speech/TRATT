@@ -1175,6 +1175,12 @@
     "show": "Show the left panel"
   },
   "a11y": {
+    "linked": "linked",
+    "linked tier": "Linked tier — boundaries follow the source",
+    "detach tier": "Detach — make this tier standalone",
+    "cycle speaker": "Click to cycle speaker",
+    "permission step": "Screenshot of step {{ n }}",
+    "export screenshot": "Screenshot of the export dialog",
     "skip to content": "Skip to main content",
     "volume": "Volume",
     "speed": "Playback speed",

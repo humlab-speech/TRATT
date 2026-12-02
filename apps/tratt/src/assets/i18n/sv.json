@@ -1111,6 +1111,12 @@
     "show": "Visa den vänstra panelen"
   },
   "a11y": {
+    "linked": "länkad",
+    "linked tier": "Länkad nivå — gränserna följer källan",
+    "detach tier": "Koppla loss — gör nivån fristående",
+    "cycle speaker": "Klicka för att byta talare",
+    "permission step": "Skärmbild av steg {{ n }}",
+    "export screenshot": "Skärmbild av exportdialogen",
     "skip to content": "Hoppa till huvudinnehållet",
     "volume": "Volym",
     "speed": "Uppspelningshastighet",
