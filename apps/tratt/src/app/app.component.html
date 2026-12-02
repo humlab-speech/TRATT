@@ -15,12 +15,19 @@
 }
 
 <div class="overflow-box position-relative">
+  <a
+    class="visually-hidden-focusable btn btn-primary position-absolute top-0 start-0 m-2"
+    style="z-index: 3000"
+    href="#main-content"
+    (click)="skipToContent($event)"
+    >{{ 'a11y.skip to content' | transloco }}</a
+  >
   <tratt-alert id="alerts" aria-live="polite"></tratt-alert>
   <tratt-modal></tratt-modal>
   <header>
     <tratt-navigation #navigation></tratt-navigation>
   </header>
-  <main class="tratt-main">
+  <main class="tratt-main" id="main-content" tabindex="-1">
     <div class="container-fluid flex">
       <router-outlet></router-outlet>
     </div>

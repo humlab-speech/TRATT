@@ -28,6 +28,7 @@ export const APP_ROUTES: Routes = [
   { path: 'workbench', redirectTo: '' },
   {
     path: 'login',
+    title: 'g.login',
     component: LoginComponent,
     canActivate: [APP_INITIALIZED_GUARD, ALoginGuard],
   },
@@ -49,6 +50,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: '404',
+    title: 'a11y.not found',
     loadComponent: () =>
       import('./core/pages/error404/error404.component').then(
         (m) => m.Error404Component,
@@ -57,12 +59,14 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'news',
+    title: 'g.news',
     loadComponent: () =>
       import('./core/pages/news/news.component').then((m) => m.NewsComponent),
     canActivate: [APP_INITIALIZED_GUARD, CONFIG_LOADED_GUARD, IDB_LOADED_GUARD],
   },
   {
     path: 'features',
+    title: 'g.features',
     loadComponent: () =>
       import('./core/pages/features/features.component').then(
         (m) => m.FeaturesComponent,
@@ -71,6 +75,7 @@ export const APP_ROUTES: Routes = [
   },
   {
     path: 'help-tools',
+    title: 'a11y.help tools',
     loadComponent: () =>
       import('./core/pages/help-tools/help-tools.component').then(
         (m) => m.HelpToolsComponent,

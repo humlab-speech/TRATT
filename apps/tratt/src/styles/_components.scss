@@ -116,3 +116,53 @@
   margin: 0 auto;
   padding: 3rem 1.5rem 2rem;
 }
+
+// WCAG 2.4.7 / 1.4.11: Bootstrap's focus ring is a 40 % tint (about 1.6:1 on
+// white). A solid 2 px outline in the 5:1 link colour sits next to it.
+:is(
+    .btn,
+    .nav-link,
+    .dropdown-item,
+    .page-link,
+    .form-control,
+    .form-select,
+    .form-check-input,
+    .btn-close,
+    .accordion-button
+  ):focus-visible,
+:focus-visible {
+  outline: 2px solid var(--tratt-interactive-text);
+  outline-offset: 2px;
+}
+
+@mixin sr-only-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.label-lt-md {
+  @media (min-width: 768px) {
+    @include sr-only-label;
+  }
+}
+.label-lt-md-xxl {
+  @media (min-width: 768px) and (max-width: 1399.98px) {
+    @include sr-only-label;
+  }
+}
+.label-ge-lg {
+  @media (max-width: 991.98px) {
+    @include sr-only-label;
+  }
+}
+.label-ge-md {
+  @media (max-width: 767.98px) {
+    @include sr-only-label;
+  }
+}

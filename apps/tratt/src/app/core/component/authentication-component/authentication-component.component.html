@@ -14,6 +14,7 @@
           <input
             type="email"
             id="email"
+            autocomplete="email"
             class="form-control form-control-sm"
             [placeholder]="'g.e-mail' | transloco"
             name="email"
@@ -81,6 +82,7 @@
         <input
           type="text"
           id="inputName"
+          autocomplete="username"
           class="form-control"
           [placeholder]="'p.username or email' | transloco"
           [(ngModel)]="credentials.usernameEmail"
@@ -93,6 +95,7 @@
         <input
           type="password"
           id="inputPassword"
+          autocomplete="current-password"
           class="form-control"
           [placeholder]="'g.password' | transloco"
           [(ngModel)]="credentials.password"

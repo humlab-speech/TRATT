@@ -1091,5 +1091,12 @@
     "wider": "Gör den vänstra panelen bredare",
     "hide": "Dölj den vänstra panelen",
     "show": "Visa den vänstra panelen"
+  },
+  "a11y": {
+    "skip to content": "Hoppa till huvudinnehållet",
+    "volume": "Volym",
+    "speed": "Uppspelningshastighet",
+    "help tools": "Hjälpverktyg",
+    "not found": "Sidan hittades inte"
   }
 }

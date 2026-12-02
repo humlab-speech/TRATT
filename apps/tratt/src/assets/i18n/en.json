@@ -1155,5 +1155,12 @@
     "wider": "Make the left panel wider",
     "hide": "Hide the left panel",
     "show": "Show the left panel"
+  },
+  "a11y": {
+    "skip to content": "Skip to main content",
+    "volume": "Volume",
+    "speed": "Playback speed",
+    "help tools": "Help tools",
+    "not found": "Page not found"
   }
 }

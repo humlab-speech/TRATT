@@ -29,6 +29,7 @@
             type="text"
             class="form-control form-control-sm"
             name="firstName"
+            autocomplete="given-name"
             [(ngModel)]="signUpForm.firstName"
             [required]="true"
             id="firstName"
@@ -47,6 +48,7 @@
             type="text"
             class="form-control form-control-sm"
             name="lastName"
+            autocomplete="family-name"
             [(ngModel)]="signUpForm.lastName"
             required
             id="lastName"
@@ -69,7 +71,7 @@
             [(ngModel)]="signUpForm.username"
             required
             id="userName"
-            [autocomplete]="'one-time-code'"
+            autocomplete="username"
             aria-describedby="userName"
             minlength="6"
             [placeholder]="'g.username' | transloco"
@@ -87,7 +89,7 @@
             id="email"
             name="email"
             [(ngModel)]="signUpForm.email"
-            [autocomplete]="'one-time-code'"
+            autocomplete="email"
             required
             placeholder="email@example.com"
             minlength="6"
@@ -198,7 +200,7 @@
         [required]="true"
         name="password1"
         [(ngModel)]="signUpForm.password1"
-        [autocomplete]="'one-time-code'"
+        autocomplete="new-password"
         id="password"
         [placeholder]="'g.password' | transloco"
       />
@@ -213,7 +215,7 @@
         [required]="true"
         name="password2"
         [(ngModel)]="signUpForm.password2"
-        [autocomplete]="'one-time-code'"
+        autocomplete="new-password"
         id="passwordRepeat"
         [placeholder]="'p.repeat password' | transloco"
       />

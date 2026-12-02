@@ -70,7 +70,11 @@ export class AppComponent
     // Link to the manual in the language the interface is showing.
     AppInfo.setManualLocale(this.transloco.getActiveLang());
     this.subscribe(this.transloco.langChanges$, {
-      next: (lang: string) => AppInfo.setManualLocale(lang),
+      next: (lang: string) => {
+        AppInfo.setManualLocale(lang);
+        // WCAG 3.1.1: the page language follows the interface language.
+        document.documentElement.lang = lang;
+      },
     });
 
     this.subscribe(this.route.fragment, {
@@ -88,6 +92,14 @@ export class AppComponent
         this.localOnly = !!this.getRouteData('localOnly');
       },
     });
+  }
+
+  skipToContent(event: Event) {
+    // href="#main" would hit the router (base href "/"), so focus by hand.
+    event.preventDefault();
+    const main = document.getElementById('main-content');
+    main?.focus();
+    main?.scrollIntoView();
   }
 
   private getRouteData(key: string): any {
