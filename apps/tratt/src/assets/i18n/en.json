@@ -1162,6 +1162,8 @@
     "speed": "Playback speed",
     "help tools": "Help tools",
     "not found": "Page not found",
-    "waveform": "Waveform. Use the S, A, C, D and H keys and the arrow keys to place and move boundaries; see Shortcuts."
+    "waveform": "Waveform. Use the S, A, C, D and H keys and the arrow keys to place and move boundaries; see Shortcuts.",
+    "saving": "Saving…",
+    "save failed": "Saving failed"
   }
 }

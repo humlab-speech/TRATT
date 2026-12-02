@@ -53,15 +53,22 @@
 }
 
 <div class="flex">
-  <span id="saving">
+  <span id="saving" role="status">
     @if (saving === 'saving') {
-      <i class="fa-solid fa-floppy-disk" style="color: var(--tratt-text-primary)"></i>
+      <i
+        class="fa-solid fa-floppy-disk"
+        style="color: var(--tratt-text-primary)"
+        aria-hidden="true"
+      ></i>
+      <span class="visually-hidden">{{ 'a11y.saving' | transloco }}</span>
     }
     @if (saving === 'error') {
       <i
         class="fa-solid fa-floppy-disk"
         style="color: var(--tratt-danger)"
+        aria-hidden="true"
       ></i>
+      <span class="visually-hidden">{{ 'a11y.save failed' | transloco }}</span>
     }
   </span>
   @if (useMode !== 'url') {

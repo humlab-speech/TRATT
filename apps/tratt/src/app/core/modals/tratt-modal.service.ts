@@ -39,6 +39,7 @@ export class TrattModalService implements OnDestroy {
 
   public openModal<T, R>(modal: T, config: NgbModalOptions, data?: any) {
     const modalRef = this.modalService.open(modal, {
+      ariaLabelledBy: 'modal-title',
       ...config,
     });
 
@@ -53,6 +54,7 @@ export class TrattModalService implements OnDestroy {
     data?: any,
   ): NgbModalWrapper<T> {
     const ref = this.modalService.open(modal, {
+      ariaLabelledBy: 'modal-title',
       ...config,
     }) as NgbModalWrapper<T>;
     const name = (ref.componentInstance! as any).name;
