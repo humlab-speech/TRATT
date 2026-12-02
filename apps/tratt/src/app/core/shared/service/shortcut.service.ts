@@ -2,6 +2,13 @@ import { Injectable } from '@angular/core';
 import { Shortcut, ShortcutGroup } from '@tratt/web-media';
 import hotkeys, { HotkeysEvent } from 'hotkeys-js';
 
+const EDITOR_SELECTOR = '[contenteditable], .transcr-editor, .jodit-container';
+
+function focusIsInEditor(target: EventTarget | null): boolean {
+  // body = nothing focused: Tab must start the page's tab order, not play.
+  return target instanceof Element && !!target.closest(EDITOR_SELECTOR);
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -56,7 +63,13 @@ export class ShortcutService {
         const hotkeyString = Array.from(new Set([item.keys.mac, item.keys.pc]))
           .filter((a) => a !== undefined)
           .join(',');
+        const isTab = /\btab\b/i.test(hotkeyString);
         hotkeys(hotkeyString, (kEvent, hEvent) => {
+          // WCAG 2.1.2: Tab only plays/pauses while focus is in a text editor;
+          // on any other control (incl. the waveform) it keeps moving focus.
+          if (isTab && !focusIsInEditor(kEvent.target)) {
+            return;
+          }
           const groups = isGeneral ? this._generalShortcuts : this._groups;
           const Group = groups.find((a) => a.name === group.name);
           if (Group && item.callback) {
@@ -72,6 +85,16 @@ export class ShortcutService {
     for (const group of this._groups) {
       registerItems(group, false);
     }
+
+    // WCAG 2.1.2: documented way out of the editors, whose Tab is a shortcut.
+    // F6 moves focus to the page content, Shift+F6 to the header.
+    hotkeys('f6,shift+f6', (event) => {
+      event.preventDefault();
+      const target = event.shiftKey
+        ? document.querySelector<HTMLElement>('header a, header button')
+        : document.getElementById('main-content');
+      target?.focus();
+    });
 
     for (const group of this._generalShortcuts) {
       registerItems(group, true);

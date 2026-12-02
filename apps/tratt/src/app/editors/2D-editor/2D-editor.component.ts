@@ -10,7 +10,7 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { contains, hasProperty } from '@tratt/utilities';
 import { TranscrEditorComponent } from '../../core/component';
 
@@ -56,6 +56,7 @@ import { TranscrWindowComponent } from './transcr-window';
   templateUrl: './2D-editor.component.html',
   styleUrls: ['./2D-editor.component.scss'],
   imports: [
+    TranslocoPipe,
     TrattComponentsModule,
     NgStyle,
     AudioNavigationComponent,

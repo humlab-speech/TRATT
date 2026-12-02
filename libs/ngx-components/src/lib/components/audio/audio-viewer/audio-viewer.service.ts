@@ -595,6 +595,8 @@ export class AudioViewerService {
       onKeyUp: this.interaction.onKeyUp,
       onMouseEnter: this.interaction.onMouseEnter,
       onMouseLeave: this.interaction.onMouseLeave,
+      onFocus: this.interaction.onFocus,
+      onBlur: this.interaction.onBlur,
     };
   }
 

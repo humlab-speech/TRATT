@@ -10,7 +10,11 @@
   flex: auto;
   width: 100%;
   height: 100%;
-  outline: none;
+}
+
+#konvaContainer:focus-visible {
+  outline: 3px solid var(--tratt-interactive-text, #187a7f);
+  outline-offset: 2px;
 }
 
 #konvaContainer canvas {

@@ -175,6 +175,7 @@
                 ></tratt-audio-navigation>
                 @if (!showSignalDisplay) {
                   <tratt-audio-viewer
+                    [ariaLabel]="'a11y.waveform' | transloco"
                     class="viewer"
                     #viewer
                     [settings]="audioViewerSettings"

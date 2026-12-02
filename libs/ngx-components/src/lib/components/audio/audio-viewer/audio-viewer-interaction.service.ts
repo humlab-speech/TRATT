@@ -752,7 +752,21 @@ export class AudioViewerInteractionService {
     this._focused = true;
   };
 
-  public onMouseLeave = () => {
+  public onMouseLeave = (event?: Event) => {
+    // A keyboard user may still hold focus here (WCAG 2.1.1): the mouse
+    // leaving must not turn the viewer's key handling off.
+    const container = event?.currentTarget as HTMLElement | null | undefined;
+    if (!container?.contains(document.activeElement)) {
+      this._focused = false;
+    }
+    this.clearUnitHover();
+  };
+
+  public onFocus = () => {
+    this._focused = true;
+  };
+
+  public onBlur = () => {
     this._focused = false;
     this.clearUnitHover();
   };

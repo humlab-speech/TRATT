@@ -63,6 +63,9 @@ export class AudioViewerComponent
    * annotation of type TrattAnnotation
    * @param value
    */
+  /** Accessible name of the waveform (WCAG 4.1.2); the host app translates it. */
+  @Input() ariaLabel = 'Waveform';
+
   @Input() set annotation(
     value: TrattAnnotation<TrattAnnotationSegment> | undefined,
   ) {
