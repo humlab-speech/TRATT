@@ -98,10 +98,16 @@
                       converter.extensions.join(', ')
                     }}</span>
                     @if (converter.notice !== '') {
-                      <i
-                        class="fa-solid fa-circle-info export__format-notice"
+                      <button
+                        type="button"
+                        class="btn btn-link p-0 border-0 align-baseline"
+                        [attr.aria-label]="converter.notice"
                         [ngbTooltip]="converter.notice"
-                      ></i>
+                        triggers="hover focus"
+                        container="body"
+                      >
+                        <i class="fa-solid fa-circle-info export__format-notice" aria-hidden="true"></i>
+                      </button>
                     }
                   </label>
                   @if (converter.applications.length > 0) {
@@ -117,11 +123,16 @@
                           <span>{{ app.application.name }}</span>
                         }
                         @if (app.recommended) {
-                          <i
-                            class="fa-solid fa-certificate text-success recommended"
+                          <button
+                            type="button"
+                            class="btn btn-link p-0 border-0 align-baseline"
+                            [attr.aria-label]="'g.recommended' | transloco"
                             [ngbPopover]="'g.recommended' | transloco"
-                            triggers="mouseenter:mouseleave"
-                          ></i>
+                            triggers="mouseenter:mouseleave focus:blur"
+                            container="body"
+                          >
+                            <i class="fa-solid fa-certificate text-success recommended" aria-hidden="true"></i>
+                          </button>
                         }
                         @if (!$last) {
                           <span>, </span>

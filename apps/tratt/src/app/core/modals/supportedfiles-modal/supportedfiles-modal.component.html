@@ -22,19 +22,30 @@
               <td>
                 *{{ extension.extension }}
                 @if (extension.extension === '.wav') {
-                  <i
-                    class="fa-solid fa-certificate text-success recommended"
+                  <button
+                    type="button"
+                    class="btn btn-link p-0 border-0 align-baseline"
+                    [attr.aria-label]="'g.recommended' | transloco"
                     [ngbPopover]="'g.recommended' | transloco"
-                    triggers="mouseenter:mouseleave"
-                  ></i>
+                    triggers="mouseenter:mouseleave focus:blur"
+                    container="body"
+                  >
+                    <i class="fa-solid fa-certificate text-success recommended" aria-hidden="true"></i>
+                  </button>
                 }
               </td>
               <td>
                 @if (extension.info) {
-                  <i
-                    class="fa-solid fa-circle-info"
+                  <button
+                    type="button"
+                    class="btn btn-link p-0 border-0 align-baseline"
+                    [attr.aria-label]="extension.info"
                     [ngbTooltip]="extension.info"
-                  ></i>
+                    triggers="hover focus"
+                    container="body"
+                  >
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                  </button>
                 }
               </td>
             </tr>
@@ -75,20 +86,30 @@
                       app.application.name
                     }}</a>
                     @if (app.recommended) {
-                      <i
-                        class="fa-solid fa-certificate text-success recommended"
+                      <button
+                        type="button"
+                        class="btn btn-link p-0 border-0 align-baseline"
+                        [attr.aria-label]="'g.recommended' | transloco"
                         [ngbPopover]="'g.recommended' | transloco"
-                        triggers="mouseenter:mouseleave"
-                      ></i>
+                        triggers="mouseenter:mouseleave focus:blur"
+                        container="body"
+                      >
+                        <i class="fa-solid fa-certificate text-success recommended" aria-hidden="true"></i>
+                      </button>
                     }
                   } @else {
                     <span>{{ app.application.name }}</span>
                     @if (app.recommended) {
-                      <i
-                        class="fa-solid fa-certificate text-success recommended"
+                      <button
+                        type="button"
+                        class="btn btn-link p-0 border-0 align-baseline"
+                        [attr.aria-label]="'g.recommended' | transloco"
                         [ngbPopover]="'g.recommended' | transloco"
-                        triggers="mouseenter:mouseleave"
-                      ></i>
+                        triggers="mouseenter:mouseleave focus:blur"
+                        container="body"
+                      >
+                        <i class="fa-solid fa-certificate text-success recommended" aria-hidden="true"></i>
+                      </button>
                     }
                   }
                   @if ($index < elem.applications.length - 1) {
@@ -98,10 +119,16 @@
               </td>
               <td>
                 @if (elem.notice !== '') {
-                  <i
-                    class="fa-solid fa-circle-info"
+                  <button
+                    type="button"
+                    class="btn btn-link p-0 border-0 align-baseline"
+                    [attr.aria-label]="elem.notice"
                     [ngbTooltip]="elem.notice"
-                  ></i>
+                    triggers="hover focus"
+                    container="body"
+                  >
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                  </button>
                 }
               </td>
             </tr>
