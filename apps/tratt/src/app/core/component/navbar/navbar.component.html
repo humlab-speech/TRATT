@@ -48,7 +48,7 @@
         (click)="collapse.toggle()"
         aria-controls="navbarsExample04"
         [attr.aria-expanded]="!isCollapsed"
-        aria-label="Toggle navigation"
+        [attr.aria-label]="'a11y.toggle navigation' | transloco"
       >
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -133,7 +133,9 @@
                   class="nav-link btn btn-link"
                 >
                   <i class="fa-solid fa-chart-pie"></i>
-                  <span class="label-lt-md-xxl"> Statistics</span>
+                  <span class="label-lt-md-xxl">
+                    {{ 'g.statistics' | transloco }}</span
+                  >
                 </button>
               </li>
             }
@@ -929,7 +931,7 @@
                 }
                 <button type="button" class="dropdown-item" (click)="logout()">
                   <i class="fa-solid fa-door-open"></i>
-                  Logout
+                  {{ 'g.logout' | transloco }}
                 </button>
               </div>
             </li>

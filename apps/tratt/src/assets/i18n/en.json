@@ -1174,6 +1174,9 @@
     "sign in": "Sign in",
     "loading": "Loading…",
     "remove level": "Remove tier",
-    "add level": "Add tier"
+    "add level": "Add tier",
+    "retry": "Retry",
+    "overall progress": "Overall progress",
+    "toggle navigation": "Toggle navigation"
   }
 }

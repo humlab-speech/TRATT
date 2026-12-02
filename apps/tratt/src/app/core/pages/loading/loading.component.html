@@ -9,7 +9,7 @@
   <div
     class="progress"
     role="progressbar"
-    aria-label="Overall progress"
+    [attr.aria-label]="'a11y.overall progress' | transloco"
     [attr.aria-valuenow]="loading!.progress"
     aria-valuemin="0"
     aria-valuemax="100"
@@ -44,7 +44,7 @@
       @if (warning !== undefined && warning !== '') {
         <div>
           <button type="button" (click)="retry()" class="btn btn-link link p-0">
-            Retry
+            {{ 'a11y.retry' | transloco }}
           </button>
           @if (appStorage.useMode !== 'url') {
             or
@@ -53,7 +53,7 @@
               (click)="goBack()"
               class="btn btn-link link p-0"
             >
-              Back
+              {{ 'g.back' | transloco }}
             </button>
           }
         </div>
@@ -64,12 +64,12 @@
   @if (settService.log !== '') {
     <div>
       <button type="button" (click)="retry()" class="btn btn-link link p-0">
-        Retry
+        {{ 'a11y.retry' | transloco }}
       </button>
       @if (appStorage.useMode !== 'url') {
         or
         <button type="button" (click)="goBack()" class="btn btn-link link p-0">
-          Back
+          {{ 'g.back' | transloco }}
         </button>
       }
     </div>

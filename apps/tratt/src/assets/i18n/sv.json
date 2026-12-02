@@ -1110,6 +1110,9 @@
     "sign in": "Logga in",
     "loading": "Laddar…",
     "remove level": "Ta bort nivå",
-    "add level": "Lägg till nivå"
+    "add level": "Lägg till nivå",
+    "retry": "Försök igen",
+    "overall progress": "Total förloppsstatus",
+    "toggle navigation": "Visa eller dölj navigeringen"
   }
 }

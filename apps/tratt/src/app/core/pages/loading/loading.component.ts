@@ -1,7 +1,7 @@
 import { NgStyle } from '@angular/common';
 import { Component, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { navigateTo } from '@tratt/ngx-utilities';
 import { AppInfo } from '../../../app.info';
 import { DefaultComponent } from '../../component/default.component';
@@ -14,7 +14,7 @@ import { ApplicationStoreService } from '../../store/application/application-sto
   selector: 'tratt-loading',
   templateUrl: './loading.component.html',
   styleUrls: ['./loading.component.scss'],
-  imports: [NgStyle],
+  imports: [NgStyle, TranslocoPipe],
 })
 export class LoadingComponent extends DefaultComponent implements OnInit {
   @Output() loaded = false;
