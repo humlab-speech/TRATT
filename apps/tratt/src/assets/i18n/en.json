@@ -1166,6 +1166,11 @@
     "saving": "Saving…",
     "save failed": "Saving failed",
     "move left": "Move column left",
-    "move right": "Move column right"
+    "move right": "Move column right",
+    "projects": "Projects",
+    "transcription": "Transcription",
+    "transcription end": "Transcription finished",
+    "reload file": "Reload file",
+    "sign in": "Sign in"
   }
 }

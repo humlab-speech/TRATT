@@ -41,7 +41,8 @@
         >
           <div class="card-body">
             <section class="d-flex flex-column flex-fill h-100">
-              <h4>{{ 'login.online mode' | transloco }}</h4>
+              <h1 class="visually-hidden">{{ 'g.login' | transloco }}</h1>
+              <h2 class="h4">{{ 'login.online mode' | transloco }}</h2>
               <p style="text-align: center">
                 {{ 'login.online mode description' | transloco }}
               </p>
@@ -75,7 +76,7 @@
                 </div>
               } @else {
                 <div
-                  class="text-center justify-content-center d-flex flex-column flex-fill h-100 p-3 opacity-75"
+                  class="text-center justify-content-center d-flex flex-column flex-fill h-100 p-3"
                 >
                   <i
                     class="fa-solid fa-triangle-exclamation text-warning fs-1"
@@ -100,7 +101,7 @@
         <div class="card login-card" #localmode>
           <div class="card-body">
             <section>
-              <h4>{{ 'login.local mode' | transloco }}</h4>
+              <h2 class="h4">{{ 'login.local mode' | transloco }}</h2>
               <div
                 class="tratt-prose"
                 [innerHTML]="'login.local mode description' | transloco"
@@ -153,16 +154,16 @@
                         </div>
                       </ng-template>
                     </li>
-                    <li role="presentation" class="nav-item ms-auto align-self-center">
-                      <button
+                  </ul>
+                  <div class="text-end mt-1">
+                    <button
                         type="button"
                         (click)="startDemo()"
                         class="btn btn-link p-0"
                       >
                         {{ 'login.demo' | transloco }}
                       </button>
-                    </li>
-                  </ul>
+                  </div>
                   <div [ngbNavOutlet]="localNav"></div>
                 </div>
 

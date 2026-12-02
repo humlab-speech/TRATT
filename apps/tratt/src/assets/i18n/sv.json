@@ -1102,6 +1102,11 @@
     "saving": "Sparar…",
     "save failed": "Det gick inte att spara",
     "move left": "Flytta kolumnen åt vänster",
-    "move right": "Flytta kolumnen åt höger"
+    "move right": "Flytta kolumnen åt höger",
+    "projects": "Projekt",
+    "transcription": "Transkription",
+    "transcription end": "Transkriptionen är klar",
+    "reload file": "Ladda om fil",
+    "sign in": "Logga in"
   }
 }
