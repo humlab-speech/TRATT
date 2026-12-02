@@ -26,12 +26,12 @@
   --tratt-next: var(--sb-orange);
   --tratt-next-strong: var(--sb-orange-strong);
   --tratt-interactive: var(--sb-blue);
-  --tratt-interactive-text: var(--sb-blue-strong);
+  --tratt-interactive-text: #{p.$sb-blue-text};
   --tratt-danger: var(--sb-red);
   --tratt-danger-text: var(--sb-red-strong);
   --tratt-warning: var(--sb-yellow);
   --tratt-success: var(--sb-green);
-  --tratt-success-text: var(--sb-green-strong);
+  --tratt-success-text: #{p.$sb-green-text};
   --tratt-info: var(--sb-blue);
   --tratt-on-color: #fff;
 

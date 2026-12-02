@@ -21,6 +21,10 @@ $sb-orange-strong: strong($sb-orange); // ≈ #c04615, 5.09:1
 $sb-blue-strong: strong($sb-blue); //     ≈ #187a7f, 5.09:1
 $sb-red-strong: strong($sb-red); //       ≈ #aa1b1e, 7.28:1
 $sb-green-strong: strong($sb-green); //   ≈ #488013, 4.80:1
+// Text on the sunken grey (#ebebeb) needs a little more than strong(): 75 % blue, 70 % green.
+// Fills keep strong(); only the text tokens use these.
+$sb-blue-text: color.mix($sb-blue, #000, 75%); //   ≈ #167277, 4.75:1 on grey-100
+$sb-green-text: color.mix($sb-green, #000, 70%); // ≈ #3f7011, 4.98:1 on grey-100
 
 // Neutral greys, R = G = B.
 $grey-0: #fff;
