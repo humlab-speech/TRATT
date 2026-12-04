@@ -15,6 +15,12 @@
   <div class="modal-body">
     <h4>{{ 'modal.supported.audio files' | transloco }}:</h4>
     <table class="w-100 table table-sm table-striped">
+      <thead class="visually-hidden">
+        <tr>
+          <th scope="col">{{ 'a11y.format' | transloco }}</th>
+          <th scope="col">{{ 'a11y.notes' | transloco }}</th>
+        </tr>
+      </thead>
       <tbody>
         @for (format of supportedFormats; track format) {
           @for (extension of format.supportedFormats; track extension) {

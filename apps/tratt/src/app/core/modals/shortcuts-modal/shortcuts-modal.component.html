@@ -23,6 +23,12 @@
       <div class="shortcut-group">
         <h5>{{ 'modal.shortcuts.' + shortcutGroup!.name | transloco }}</h5>
         <table class="table table-striped table-bordered">
+          <thead class="visually-hidden">
+            <tr>
+              <th scope="col">{{ 'g.action' | transloco }}</th>
+              <th scope="col">{{ 'g.shortcuts' | transloco }}</th>
+            </tr>
+          </thead>
           <tbody>
             @for (entry of shortcutGroup!.items; track entry) {
               <tr>
@@ -60,6 +66,12 @@
         <div class="shortcut-group">
           <h5>{{ 'modal.shortcuts.' + shortcutGroup!.name | transloco }}</h5>
           <table class="table table-striped table-bordered">
+            <thead class="visually-hidden">
+              <tr>
+                <th scope="col">{{ 'g.action' | transloco }}</th>
+                <th scope="col">{{ 'g.shortcuts' | transloco }}</th>
+              </tr>
+            </thead>
             <tbody>
               @for (entry of shortcutGroup!.items; track entry) {
                 <tr>

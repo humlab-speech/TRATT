@@ -208,7 +208,7 @@
                 (keydown.enter)="$event.stopPropagation()"
                 (keydown.space)="$event.stopPropagation()"
               >
-                <table class="w-100">
+                <table role="presentation" class="w-100">
                   <tbody>
                     @for (
                       level of annotationStoreService.transcript!.levels;
@@ -437,7 +437,7 @@
                     {{ 'shell.header.speakers.empty' | transloco }}
                   </p>
                 }
-                <table class="w-100">
+                <table role="presentation" class="w-100">
                   <tbody>
                     @for (spk of speakerIds; track spk; let i = $index) {
                       <tr
@@ -550,9 +550,9 @@
                       appStorage.useMode === 'demo'
                     ) {
                       <tr>
-                        <td>
+                        <th scope="row" class="fw-normal">
                           <span>{{ 'g.project' | transloco }}:</span>
-                        </td>
+                        </th>
                         <td>
                           <span>{{
                             appStorage.onlineSession?.currentProject?.name
@@ -565,9 +565,9 @@
                       appStorage.useMode === 'demo'
                     ) {
                       <tr>
-                        <td>
+                        <th scope="row" class="fw-normal">
                           <span>{{ 'g.free jobs' | transloco }}:</span>
-                        </td>
+                        </th>
                         <td>
                           <span>{{
                             getFreeAnnotationTasks(
@@ -578,17 +578,17 @@
                       </tr>
                     }
                     <tr>
-                      <td>
+                      <th scope="row" class="fw-normal">
                         <span>{{ 'g.name' | transloco }}:</span>
-                      </td>
+                      </th>
                       <td>
                         <span>{{ manager.resource.info.fullname }}</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <th scope="row" class="fw-normal">
                         <span>{{ 'g.duration' | transloco }}:</span>
-                      </td>
+                      </th>
                       <td>
                         @if (manager.resource.info !== undefined) {
                           <span
@@ -605,25 +605,25 @@
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <th scope="row" class="fw-normal">
                         <span>{{ 'g.sampleRate' | transloco }}:</span>
-                      </td>
+                      </th>
                       <td>
                         <span>{{ manager.resource!.info.sampleRate }}</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <th scope="row" class="fw-normal">
                         <span>{{ 'g.bitspersecond' | transloco }}:</span>
-                      </td>
+                      </th>
                       <td>
                         <span>{{ manager.resource!.info.bitrate }} Bit/s</span>
                       </td>
                     </tr>
                     <tr>
-                      <td>
+                      <th scope="row" class="fw-normal">
                         <span>{{ 'g.filesize' | transloco }}:</span>
-                      </td>
+                      </th>
                       <td>
                         <span
                           >{{ navbarServ.fileSize?.size }}
@@ -636,9 +636,9 @@
                       appStorage.useMode === 'demo'
                     ) {
                       <tr>
-                        <td>
+                        <th scope="row" class="fw-normal">
                           <span>{{ 'g.id' | transloco }}:</span>
-                        </td>
+                        </th>
                         <td>
                           <span>{{ appStorage.currentTask?.id }}</span>
                         </td>
@@ -681,7 +681,7 @@
               ></button>
             </div>
             <div class="offcanvas-body">
-              <table class="table w-100">
+              <table role="presentation" class="table w-100">
                 <tr>
                   <td>
                     <label class="form-check-label" for="easymode"

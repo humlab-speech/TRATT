@@ -12,7 +12,7 @@
   [showIcon]="files.length === 0"
   [allowZip]="acceptExportArchive"
 >
-  <table [hidden]="files.length === 0" class="dropzone-table position-relative">
+  <table role="presentation" [hidden]="files.length === 0" class="dropzone-table position-relative">
     @for (fileProgress of files; track fileProgress.id) {
       <tr>
         <td class="text-center">

@@ -1189,6 +1189,8 @@
     "object": "Transcript object"
   },
   "a11y": {
+    "format": "Format",
+    "notes": "Notes",
     "validation messages": "Validation messages",
     "wider window": "Wider window",
     "narrower window": "Narrower window",
