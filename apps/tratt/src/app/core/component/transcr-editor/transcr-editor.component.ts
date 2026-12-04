@@ -1797,10 +1797,7 @@ export class TranscrEditorComponent
     }
     editable.setAttribute('role', 'textbox');
     editable.setAttribute('aria-multiline', 'true');
-    editable.setAttribute(
-      'aria-label',
-      this.langService.translate('a11y.transcript field'),
-    );
+    editable.setAttribute('aria-labelledby', `${this.exitHintId}-label`);
     editable.setAttribute('aria-describedby', this.exitHintId);
     // Jodit leaves it at -1: Tab could never reach the text field.
     editable.tabIndex = 0;

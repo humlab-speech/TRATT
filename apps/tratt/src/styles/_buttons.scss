@@ -101,3 +101,8 @@
   min-block-size: 1.5rem;
   min-inline-size: 1.5rem;
 }
+
+// WCAG 2.5.8: the device list's caret measured 17 px wide.
+.device-picker__toggle {
+  min-inline-size: 1.5rem;
+}

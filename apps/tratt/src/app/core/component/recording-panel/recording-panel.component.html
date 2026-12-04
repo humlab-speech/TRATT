@@ -137,7 +137,19 @@
                 "
                 container="body"
               >
-                <i class="fa-solid fa-circle"></i>
+                <i
+                  class="fa-solid"
+                  [class.fa-circle-exclamation]="
+                    levelLightStatus(levels.rmsDb) === 'red'
+                  "
+                  [class.fa-triangle-exclamation]="
+                    levelLightStatus(levels.rmsDb) === 'orange'
+                  "
+                  [class.fa-circle-check]="
+                    levelLightStatus(levels.rmsDb) === 'green'
+                  "
+                  aria-hidden="true"
+                ></i>
               </span>
             }
             @if (service.chunkPersisted$ | async; as chunks) {
