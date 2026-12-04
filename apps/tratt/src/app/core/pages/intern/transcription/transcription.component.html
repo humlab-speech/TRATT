@@ -116,6 +116,7 @@
         (ngModelChange)="annotationStoreService.changeComment($event)"
         class="w-100 d-flex"
         name="comment"
+        [attr.aria-label]="'g.insert comment' | transloco"
         placeholder="{{ 'g.insert comment' | transloco }}"
         style="
           resize: none;
