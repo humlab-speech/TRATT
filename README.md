@@ -102,6 +102,12 @@ structure of guidelines, validation and project configuration files.
 TRATT is a fork of [OCTRA](https://github.com/IPS-LMU/octra), developed at the Institute of Phonetics and Speech Processing, LMU Munich. TRATT serves the particular needs of the Visible Speech speech research platform and the aim of [Språkbanken CLARIN](https://sprakbanken.se/om-oss/organisation-och-verksamhet/sprakbanken-clarin) and [Humlab](https://www.umu.se/humlab/) at Umeå University to support more efficient work on
 interview materials and other forms of spoken conversation recordings in a safe and efficient manner. Therefore, TRATT supports less of OCTRA's advanced features that relate to the OCTRA backend research platform, and if this kind of connectivity is the reason for your interest, we suggest that you use [the original OCTRA](https://github.com/IPS-LMU/octra) instead.
 
+# Citation
+
+Please cite as:
+```
+Nylén, F., von Boer, J., & Skotare, T. (2026). humlab-speech/TRATT: Tratt version 3.4.0 (Version humlab-3.4.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24843191
+```
 ### Upstream OCTRA website
 
 Please visit the [repository and pages](https://github.com/IPS-LMU/octra) of the original OCTRA tool for up to date news on upstream development.
