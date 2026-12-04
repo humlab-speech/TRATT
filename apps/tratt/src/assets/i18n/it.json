@@ -444,7 +444,7 @@
   },
   "send error": "Si è verificato un errore. Per favore, ricarica questa pagine e riprova!",
   "settings": {
-    "easy mode": "Modalità Facile",
+    "easy mode": "Solo icone",
     "follow playcursor": "Segui il cursore di riproduzione",
     "logging": "Azioni utenti registrati",
     "play on hover": "Riproduci sul cursore",

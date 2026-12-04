@@ -93,8 +93,14 @@
           @if (visp.readOnlyRefs().length > 0) {
             <p class="mb-1">{{ 'workbench.visp.assigned_list' | transloco }}</p>
             <ul class="workbench__visp-assigned">
-              @for (ref of visp.readOnlyRefs(); track ref.session + '/' + ref.name) {
-                <li>{{ ref.name }} <span class="text-muted">({{ ref.session }})</span></li>
+              @for (
+                ref of visp.readOnlyRefs();
+                track ref.session + '/' + ref.name
+              ) {
+                <li>
+                  {{ ref.name }}
+                  <span class="text-muted">({{ ref.session }})</span>
+                </li>
               }
             </ul>
           }
@@ -421,14 +427,20 @@
               ></i>
               @if (isVisp()) {
                 <h2 class="workbench__empty-title">
-                  {{ (visp.readOnly()
-                    ? 'workbench.visp.pane_readonly_title'
-                    : 'workbench.visp.pane_title') | transloco }}
+                  {{
+                    (visp.readOnly()
+                      ? 'workbench.visp.pane_readonly_title'
+                      : 'workbench.visp.pane_title'
+                    ) | transloco
+                  }}
                 </h2>
                 <p class="workbench__empty-text">
-                  {{ (visp.readOnly()
-                    ? 'workbench.visp.pane_readonly_text'
-                    : 'workbench.visp.pane_text') | transloco }}
+                  {{
+                    (visp.readOnly()
+                      ? 'workbench.visp.pane_readonly_text'
+                      : 'workbench.visp.pane_text'
+                    ) | transloco
+                  }}
                 </p>
               } @else {
                 <h2 class="workbench__empty-title">
@@ -529,6 +541,8 @@
                 useMode !== 'url' || routingService.staticQueryParams.bottomNav
               ) {
                 <button
+                  [attr.aria-label]="'g.quit' | transloco"
+                  [attr.title]="'g.quit' | transloco"
                   (click)="abortTranscription()"
                   type="button"
                   class="col-md-6 btn btn-secondary"
@@ -545,6 +559,8 @@
                 useMode === 'url' && routingService.staticQueryParams.bottomNav
               ) {
                 <button
+                  [attr.aria-label]="'g.export data' | transloco"
+                  [attr.title]="'g.export data' | transloco"
                   (click)="navbarServ.doclick('export')"
                   class="btn btn-primary col-md-6"
                   [disabled]="editorPlaceholder() !== 'none'"
@@ -560,6 +576,8 @@
               }
               @if (useMode === 'online' || useMode === 'demo') {
                 <button
+                  [attr.aria-label]="'transcription.send' | transloco"
+                  [attr.title]="'transcription.send' | transloco"
                   (click)="onSendButtonClick()"
                   class="col-md-6 btn btn-primary"
                   type="button"
@@ -612,14 +630,20 @@
         ></i>
         @if (isVisp()) {
           <h2 class="workbench__empty-title">
-            {{ (visp.readOnly()
-              ? 'workbench.visp.pane_readonly_title'
-              : 'workbench.visp.pane_title') | transloco }}
+            {{
+              (visp.readOnly()
+                ? 'workbench.visp.pane_readonly_title'
+                : 'workbench.visp.pane_title'
+              ) | transloco
+            }}
           </h2>
           <p class="workbench__empty-text">
-            {{ (visp.readOnly()
-              ? 'workbench.visp.pane_readonly_text'
-              : 'workbench.visp.pane_text') | transloco }}
+            {{
+              (visp.readOnly()
+                ? 'workbench.visp.pane_readonly_text'
+                : 'workbench.visp.pane_text'
+              ) | transloco
+            }}
           </p>
         } @else if (hasAnyBundles()) {
           <h2 class="workbench__empty-title">

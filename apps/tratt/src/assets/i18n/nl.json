@@ -444,7 +444,7 @@
   },
   "send error": "Er is een fout opgetreden. Laad deze pagina opnieuw en probeer het opnieuw!",
   "settings": {
-    "easy mode": "Eenvoudige modus",
+    "easy mode": "Alleen pictogrammen",
     "follow playcursor": "Volg de afspeelcursor",
     "logging": "Gebruikersacties loggen",
     "play on hover": "Play on hover",

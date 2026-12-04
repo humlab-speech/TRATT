@@ -13,6 +13,11 @@
     </button>
   </div>
   <div class="modal-body" tabindex="0">
+    <p>
+      <kbd>F6</kbd> / <kbd>Shift</kbd> + <kbd>F6</kbd>:
+      {{ 'a11y.leave editor' | transloco }}.
+      {{ 'a11y.leave editor mac' | transloco }}
+    </p>
     <h4>{{ 'modal.shortcuts.editor specific shortcuts' | transloco }}</h4>
     @for (shortcutGroup of shortcutService.groups; track shortcutGroup) {
       <div class="shortcut-group">

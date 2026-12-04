@@ -16,7 +16,7 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { TrattAnnotationSegment } from '@tratt/annotation';
 import { TrattGuidelines } from '@tratt/assets';
 import { SampleUnit } from '@tratt/media';
@@ -73,12 +73,16 @@ type TranscrEditorMarker = TrattGuidelines['markers'][number];
     ValidationPopoverComponent,
     NgStyle,
     NgxJoditComponent,
+    TranslocoPipe,
   ],
 })
 export class TranscrEditorComponent
   extends DefaultComponent
   implements OnChanges, AfterViewInit, OnInit, OnDestroy
 {
+  private static nextId = 0;
+  readonly exitHintId = `editor-exit-hint-${TranscrEditorComponent.nextId++}`;
+
   @Output() loaded: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Output() onkeyup: EventEmitter<KeyboardEvent> =
     new EventEmitter<KeyboardEvent>();
@@ -1748,8 +1752,17 @@ export class TranscrEditorComponent
     }
   }
 
+  /** The editable area is Jodit's own element: give it its ARIA here. */
+  private describeEditable(instance?: ThemableJodit) {
+    const jodit = (instance ?? this.joditComponent?.jodit) as
+      | { editor?: HTMLElement }
+      | undefined;
+    jodit?.editor?.setAttribute('aria-describedby', this.exitHintId);
+  }
+
   onAfterInit = (instance?: ThemableJodit) => {
     applyJoditTheme(instance ?? this.joditComponent?.jodit);
+    this.describeEditable(instance);
     this.stopThemeObserver?.();
     this.stopThemeObserver = observeTheme(() =>
       applyJoditTheme(this.joditComponent?.jodit ?? instance),

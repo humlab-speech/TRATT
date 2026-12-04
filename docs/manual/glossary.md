@@ -28,7 +28,7 @@ into ordinary language.
 | **Online mode** | A server-backed mode, where a project assigns you files. In Tratt that means a [Visp project](visp-projects.md); the ordinary local Tratt does not run it. |
 | **Magnifier** | The zoomed strip of waveform around the cursor, for placing boundaries precisely. |
 | **Playcursor** | The line showing where playback has reached. *Follow playcursor* keeps it on screen. |
-| **Easy Mode** | A preference that strips button labels and keyboard hints for a compact interface. |
+| **Icons only** | A preference that strips button labels and keyboard hints for a compact interface. |
 | **Workbench** | The working surface itself: the list of recording bundles down the left and the editor beside it, with a transcription queue. It is not a separate page; it is what Tratt looks like once a recording is in. See [Working with several recordings](workbench.md). |
 | **Recording bundle** | One entry in the Workbench list: a recording's audio together with its transcript. The transcript is saved in the browser; the audio never is, and has to be attached again after a reload. *Bundle* is the Emu database word for an audio file and the files that describe it, and shows up in exported file paths. |
 | **Audio** / **attached** | A recording bundle's sound. It is *attached* while Tratt can play it this visit; Tratt never saves it. |

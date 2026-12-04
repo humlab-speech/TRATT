@@ -9,6 +9,23 @@ function focusIsInEditor(target: EventTarget | null): boolean {
   return target instanceof Element && !!target.closest(EDITOR_SELECTOR);
 }
 
+function focusTargetForF6(event: KeyboardEvent): HTMLElement | null {
+  const dialog = (event.target as Element | null)?.closest?.(
+    'ngb-modal-window',
+  );
+  if (dialog) {
+    const header = dialog.querySelector<HTMLElement>('.modal-header button');
+    return event.shiftKey
+      ? header
+      : (dialog.querySelector<HTMLElement>(
+          '.modal-footer button:not(:disabled)',
+        ) ?? header);
+  }
+  return event.shiftKey
+    ? document.querySelector<HTMLElement>('header a, header button')
+    : document.getElementById('main-content');
+}
+
 function isTextEntry(target: EventTarget | null): boolean {
   return (
     target instanceof Element &&
@@ -98,14 +115,13 @@ export class ShortcutService {
       registerItems(group, false);
     }
 
-    // WCAG 2.1.2: documented way out of the editors, whose Tab is a shortcut.
-    // F6 moves focus to the page content, Shift+F6 to the header.
+    // WCAG 2.1.2: way out of the editors, whose Tab is a shortcut. Listed in
+    // the shortcuts dialog and hinted at the editor itself.
+    // F6 moves focus to the page content, Shift+F6 to the header; inside a
+    // dialog they move to its footer and header buttons and never leave it.
     hotkeys('f6,shift+f6', (event) => {
       event.preventDefault();
-      const target = event.shiftKey
-        ? document.querySelector<HTMLElement>('header a, header button')
-        : document.getElementById('main-content');
-      target?.focus();
+      focusTargetForF6(event)?.focus();
     });
 
     for (const group of this._generalShortcuts) {

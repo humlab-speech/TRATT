@@ -19,7 +19,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { getProperties } from '@tratt/utilities';
 import { TranscrEditorComponent } from '../../../core/component';
 
-import { AsyncPipe, NgClass, NgStyle } from '@angular/common';
+import { AsyncPipe, NgStyle } from '@angular/common';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { NgbActiveModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
@@ -72,7 +72,6 @@ import { AnnotationStoreService } from '../../../core/store/login-mode/annotatio
     AudioNavigationComponent_1,
     TrattComponentsModule,
     TranscrEditorComponent_1,
-    NgClass,
     AsyncPipe,
     TranslocoPipe,
   ],

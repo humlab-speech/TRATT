@@ -444,7 +444,7 @@
   },
   "send error": "오류가 발생했습니다. 이 페이지를 다시 로드하고 다시 시도하십시오!",
   "settings": {
-    "easy mode": "간편 모드",
+    "easy mode": "아이콘만 표시",
     "follow playcursor": "재생 커서 팔로우",
     "logging": "사용자 작업 기록",
     "play on hover": "호버에서 재생",

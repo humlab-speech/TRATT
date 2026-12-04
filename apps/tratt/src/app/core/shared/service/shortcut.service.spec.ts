@@ -106,3 +106,34 @@ describe('Shift+Space shortcut', () => {
     input.remove();
   });
 });
+
+describe('F6 leaves the editor without leaving a dialog (WCAG 2.1.2, 2.4.3)', () => {
+  it('moves to the dialog buttons when pressed inside a dialog', () => {
+    const service = new ShortcutService();
+    service.initShortcuts();
+    document.body.innerHTML = `
+      <main id="main-content" tabindex="-1"></main>
+      <ngb-modal-window>
+        <div class="modal-header"><button id="x"></button></div>
+        <div contenteditable="true" id="ed"></div>
+        <div class="modal-footer"><button id="save"></button></div>
+      </ngb-modal-window>`;
+    const press = (shiftKey: boolean) => {
+      const e = new KeyboardEvent('keydown', {
+        key: 'F6',
+        code: 'F6',
+        shiftKey,
+        bubbles: true,
+        cancelable: true,
+      });
+      Object.defineProperty(e, 'keyCode', { value: 117 });
+      document.getElementById('ed')!.dispatchEvent(e);
+    };
+    press(false);
+    expect(document.activeElement?.id).toBe('save');
+    press(true);
+    expect(document.activeElement?.id).toBe('x');
+    service.destroy();
+    document.body.innerHTML = '';
+  });
+});

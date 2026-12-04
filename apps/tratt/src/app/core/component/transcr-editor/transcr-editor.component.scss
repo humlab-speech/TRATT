@@ -88,3 +88,20 @@ tratt-transcr-editor ngx-jodit .jodit-workplace {
 .jodit-toolbar__box .jodit-toolbar-content {
   border: 1px solid var(--tratt-border-control) !important;
 }
+
+// Tab and Shift+Tab are shortcuts inside the text field: say how to get out
+// (WCAG 2.1.2). Shown only while the field has focus.
+.editor-exit-hint {
+  position: absolute;
+  inset: auto 0.25rem 0.125rem auto;
+  padding: 0 0.35rem;
+  font-size: 0.75rem;
+  color: var(--tratt-text-muted);
+  background: var(--tratt-surface-page);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.transcr-editor:focus-within .editor-exit-hint {
+  opacity: 1;
+}

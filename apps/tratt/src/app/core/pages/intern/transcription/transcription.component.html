@@ -99,7 +99,9 @@
             role="status"
             style="color: var(--tratt-text-muted); height: 150px; width: 150px"
           >
-            <span class="visually-hidden">{{ 'a11y.loading' | transloco }}</span>
+            <span class="visually-hidden">{{
+              'a11y.loading' | transloco
+            }}</span>
           </div>
         }
       </div>
@@ -167,6 +169,8 @@
       } @else {
         @if (useMode !== 'url' || routingService.staticQueryParams.bottomNav) {
           <button
+            [attr.aria-label]="'g.quit' | transloco"
+            [attr.title]="'g.quit' | transloco"
             (click)="abortTranscription()"
             type="button"
             class="col-md-6 btn btn-secondary"
@@ -184,6 +188,8 @@
           (useMode === 'url' && routingService.staticQueryParams.bottomNav)
         ) {
           <button
+            [attr.aria-label]="'g.export data' | transloco"
+            [attr.title]="'g.export data' | transloco"
             (click)="navbarServ.doclick('export')"
             class="col-md-6 btn btn-primary"
             type="button"
@@ -203,6 +209,8 @@
           recordedFileService.recordedFile
         ) {
           <button
+            [attr.aria-label]="'g.export recording' | transloco"
+            [attr.title]="'g.export recording' | transloco"
             (click)="recordedFileService.triggerExport()"
             class="col-md-6 btn btn-secondary"
             type="button"
@@ -217,6 +225,8 @@
         }
         @if (useMode === 'online' || useMode === 'demo') {
           <button
+            [attr.aria-label]="'transcription.send' | transloco"
+            [attr.title]="'transcription.send' | transloco"
             (click)="onSendButtonClick()"
             class="col-md-6 btn btn-next"
             type="button"

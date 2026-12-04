@@ -680,7 +680,7 @@
   },
   "send error": "Es ist ein Fehler aufgetreten. Lade diese Seite mit ihrem Browser noch einmal und versuche es erneut",
   "settings": {
-    "easy mode": "Einfacher Modus",
+    "easy mode": "Nur Symbole",
     "follow playcursor": "Abspielposition folgen",
     "logging": "Aktionen protkollieren",
     "play on hover": "Audiowiedergabe bei Mausbewegung",

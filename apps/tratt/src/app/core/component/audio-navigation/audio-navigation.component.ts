@@ -78,13 +78,11 @@ export class AudioNavigationComponent
     new_value: number;
     timestamp: number;
   }>();
-  @Input() easyMode: boolean | undefined | null = false;
   @Input() audioChunk!: AudioChunk;
   @Input() stepBackwardTime = 500;
 
   @ViewChild('audioNavContainer', { static: true }) audioNavContainer:
-    | ElementRef
-    | undefined;
+    ElementRef | undefined;
 
   public get height() {
     if (this.audioNavContainer !== undefined) {

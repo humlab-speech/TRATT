@@ -776,7 +776,7 @@
   },
   "send error": "An error occurred. Please reload this page and try again!",
   "settings": {
-    "easy mode": "Easy Mode",
+    "easy mode": "Icons only",
     "highlight hovered unit": "Highlight unit under pointer",
     "follow playcursor": "Follow playcursor",
     "logging": "Log user actions",
@@ -1189,6 +1189,9 @@
     "object": "Transcript object"
   },
   "a11y": {
+    "leave editor": "Leave the text field",
+    "editor exit hint": "F6 leaves the text field",
+    "leave editor mac": "On most Mac laptops, hold fn as well.",
     "linked": "linked",
     "linked tier": "Linked tier — boundaries follow the source",
     "detach tier": "Detach — make this tier standalone",
