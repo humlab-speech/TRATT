@@ -627,7 +627,7 @@
     },
     "shortcuts": {
       "add boundary": "Add transcription unit boundary",
-      "playback note": "Tab and Shift + Tab always move between controls. Shift + Space plays and pauses, also while typing in the transcript field. In the Linear Editor, Shift + Space and Shift + Alt + Backspace act on the upper display while it has keyboard focus, otherwise on the lower one. Esc does not stop playback in the transcript field or the transcription window.",
+      "playback note": "Tab and Shift + Tab always move between controls. Shift + Space plays and pauses, also while typing in the transcript field. In the Linear Editor, Shift + Space and Shift + Alt + Backspace act on the upper display while it has keyboard focus or no unit is open below, otherwise on the lower one. Esc does not stop playback in the transcript field or the transcription window.",
       "2D-Editor": "Shortcuts of the 2D-Editor",
       "2D-Editor audio": "Shortcuts for audio playback on the multi-line signal display",
       "2D-Editor viewer": "Shortcuts for the multi-line signal display",

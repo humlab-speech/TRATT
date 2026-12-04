@@ -372,7 +372,7 @@
     },
     "shortcuts": {
       "add boundary": "전사 단위 경계 추가",
-      "playback note": "Tab과 Shift + Tab은 항상 컨트롤 사이를 이동합니다. Shift + Space는 전사 입력란에 입력하는 동안에도 재생하고 일시 정지합니다. 선형 편집기에서 Shift + Space와 Shift + Alt + Backspace는 위쪽 표시 영역에 키보드 포커스가 있으면 위쪽에, 그렇지 않으면 아래쪽에 적용됩니다. 전사 입력란과 전사 창에서는 Esc로 재생이 멈추지 않습니다.",
+      "playback note": "Tab과 Shift + Tab은 항상 컨트롤 사이를 이동합니다. Shift + Space는 전사 입력란에 입력하는 동안에도 재생하고 일시 정지합니다. 선형 편집기에서 Shift + Space와 Shift + Alt + Backspace는 위쪽 표시 영역에 키보드 포커스가 있거나 아래에 열린 단위가 없으면 위쪽에, 그렇지 않으면 아래쪽에 적용됩니다. 전사 입력란과 전사 창에서는 Esc로 재생이 멈추지 않습니다.",
       "2D-Editor": "하단에 표시되는 신호의 단축키",
       "audioplayer": "오디오 플레이어 단축키",
       "close_save": "저장 후 창 닫기",

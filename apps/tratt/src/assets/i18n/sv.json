@@ -563,7 +563,7 @@
     },
     "shortcuts": {
       "add boundary": "Infoga enhetsgräns",
-      "playback note": "Tabb och Skift + Tabb flyttar alltid mellan reglage. Skift + Blanksteg spelar och pausar, även medan du skriver i transkriptionsfältet. I Linjär vy verkar Skift + Blanksteg och Skift + Alt + Backsteg på den övre visningen när den har tangentbordsfokus, annars på den nedre. Esc stoppar inte uppspelningen i transkriptionsfältet eller i transkriptionsfönstret.",
+      "playback note": "Tabb och Skift + Tabb flyttar alltid mellan reglage. Skift + Blanksteg spelar och pausar, även medan du skriver i transkriptionsfältet. I Linjär vy verkar Skift + Blanksteg och Skift + Alt + Backsteg på den övre visningen när den har tangentbordsfokus eller ingen enhet är öppen nedanför, annars på den nedre. Esc stoppar inte uppspelningen i transkriptionsfältet eller i transkriptionsfönstret.",
       "2D-Editor": "Genvägar för 2D-Editor",
       "2D-Editor audio": "Genvägar för ljuduppspelning på flödeslinjevisningen",
       "2D-Editor viewer": "Genvägar för flödeslinjevisningen",

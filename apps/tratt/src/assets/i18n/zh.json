@@ -372,7 +372,7 @@
     },
     "shortcuts": {
       "add boundary": "添加转写单元边界",
-      "playback note": "Tab 和 Shift + Tab 始终用于在控件之间移动。Shift + 空格键用于播放和暂停，在转写文本框中输入时同样有效。在线性编辑器中，当上方显示区域拥有键盘焦点时，Shift + 空格键和 Shift + Alt + Backspace 作用于上方，否则作用于下方。在转写文本框和转写窗口中，Esc 不会停止播放。",
+      "playback note": "Tab 和 Shift + Tab 始终用于在控件之间移动。Shift + 空格键用于播放和暂停，在转写文本框中输入时同样有效。在线性编辑器中，当上方显示区域拥有键盘焦点或下方没有打开任何单元时，Shift + 空格键和 Shift + Alt + Backspace 作用于上方，否则作用于下方。在转写文本框和转写窗口中，Esc 不会停止播放。",
       "2D-Editor": "全景信号编辑器的快捷键",
       "audioplayer": "音频播放器快捷键",
       "close_save": "保存并关闭窗口",

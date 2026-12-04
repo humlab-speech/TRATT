@@ -295,6 +295,28 @@ export class LinearEditorComponent
     enabled: true,
     items: [
       {
+        // listed in the shortcuts dialog only: the lower group's binding
+        // serves both displays (see playbackDisplay)
+        name: 'play_pause',
+        keys: {
+          mac: 'SHIFT + SPACE',
+          pc: 'SHIFT + SPACE',
+        },
+        title: 'play pause',
+        focusonly: true,
+      },
+      {
+        // listed in the shortcuts dialog only: the lower group's binding
+        // serves both displays (see playbackDisplay)
+        name: 'step_backwardtime',
+        keys: {
+          mac: 'SHIFT + ALT + BACKSPACE',
+          pc: 'SHIFT + ALT + BACKSPACE',
+        },
+        title: 'step backward time',
+        focusonly: true,
+      },
+      {
         name: 'stop',
         keys: {
           mac: 'ESC',

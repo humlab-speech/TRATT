@@ -12,6 +12,7 @@ differ and both are given.
 
 | Keys | Action |
 | --- | --- |
+| **Tab** / **Shift + Tab** | Move to the next / previous control, also out of the text field |
 | **Alt + 8** | Open the Shortcuts window |
 | **Alt + 0** | Open the Overview window |
 | **Shift + Alt + 1** / **2** / **3** | Send the transcript with one, two or three stars |
@@ -93,10 +94,10 @@ shows the truth.
 
 | | Upper (overview) | Lower (loupe) |
 | --- | --- | --- |
-| Play / pause | **Shift + Space** (upper display focused) | **Shift + Space** |
+| Play / pause | **Shift + Space** (upper display focused, or no unit open) | **Shift + Space** |
 | Stop | **Esc** (outside the transcript field) | **Esc** (outside the transcript field) |
 | Back to last position | **Shift + Backspace** | **Shift + Enter** (outside the transcript field) |
-| Step back in time | **Shift + Alt + Backspace** (upper display focused) | **Shift + Alt + Backspace** |
+| Step back in time | **Shift + Alt + Backspace** (upper display focused, or no unit open) | **Shift + Alt + Backspace** |
 
 ---
 

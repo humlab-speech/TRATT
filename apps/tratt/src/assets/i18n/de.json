@@ -531,7 +531,7 @@
     },
     "shortcuts": {
       "add boundary": "Grenze einer Transkriptionseinheit einfügen",
-      "playback note": "Tab und Umschalt + Tab wechseln immer zwischen Bedienelementen. Umschalt + Leertaste startet und pausiert die Wiedergabe, auch beim Schreiben im Transkriptfeld. Im linearen Editor wirken Umschalt + Leertaste und Umschalt + Alt + Rücktaste auf die obere Anzeige, wenn sie den Tastaturfokus hat, sonst auf die untere. Esc stoppt die Wiedergabe im Transkriptfeld und im Transkriptionsfenster nicht.",
+      "playback note": "Tab und Umschalt + Tab wechseln immer zwischen Bedienelementen. Umschalt + Leertaste startet und pausiert die Wiedergabe, auch beim Schreiben im Transkriptfeld. Im linearen Editor wirken Umschalt + Leertaste und Umschalt + Alt + Rücktaste auf die obere Anzeige, wenn sie den Tastaturfokus hat oder unten keine Einheit geöffnet ist, sonst auf die untere. Esc stoppt die Wiedergabe im Transkriptfeld und im Transkriptionsfenster nicht.",
       "2D-Editor": "Tastenkombinationen des 2D-Editors",
       "2D-Editor audio": "Tastenkombinationen für die Audiowiedergabe des mehrzeiligen Signaldisplays",
       "2D-Editor viewer": "Tastenkombinationen für das mehrzeilige Signaldisplay",

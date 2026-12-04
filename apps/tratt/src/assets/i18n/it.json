@@ -372,7 +372,7 @@
     },
     "shortcuts": {
       "add boundary": "Inserisci un confine di unità di trascrizione",
-      "playback note": "Tab e Maiusc + Tab spostano sempre il focus tra i controlli. Maiusc + Spazio avvia e mette in pausa la riproduzione, anche mentre si scrive nel campo di trascrizione. Nell'editor lineare, Maiusc + Spazio e Maiusc + Alt + Backspace agiscono sulla visualizzazione superiore quando ha il focus della tastiera, altrimenti su quella inferiore. Esc non ferma la riproduzione nel campo di trascrizione né nella finestra di trascrizione.",
+      "playback note": "Tab e Maiusc + Tab spostano sempre il focus tra i controlli. Maiusc + Spazio avvia e mette in pausa la riproduzione, anche mentre si scrive nel campo di trascrizione. Nell'editor lineare, Maiusc + Spazio e Maiusc + Alt + Backspace agiscono sulla visualizzazione superiore quando ha il focus della tastiera o sotto non è aperta alcuna unità, altrimenti su quella inferiore. Esc non ferma la riproduzione nel campo di trascrizione né nella finestra di trascrizione.",
       "2D-Editor": "Scorciatoie dell'editor 2D",
       "audioplayer": "Scorciatoie player audio",
       "close_save": "Salva & chiudi finestra",

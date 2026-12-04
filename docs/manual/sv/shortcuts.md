@@ -12,6 +12,7 @@ skiljer sig och båda anges.
 
 | Tangenter | Åtgärd |
 | --- | --- |
+| **Tabb** / **Skift + Tabb** | Gå till nästa / föregående reglage, även ut ur textfältet |
 | **Alt + 8** | Öppna genvägsfönstret |
 | **Alt + 0** | Öppna Översikt |
 | **Skift + Alt + 1** / **2** / **3** | Skicka transkriptet med en, två eller tre stjärnor |
@@ -95,10 +96,10 @@ visar alltid sanningen.
 
 | | Övre (överblick) | Nedre (lupp) |
 | --- | --- | --- |
-| Spela / pausa | **Skift + Blanksteg** (övre visningen i fokus) | **Skift + Blanksteg** |
+| Spela / pausa | **Skift + Blanksteg** (övre visningen i fokus, eller ingen enhet öppen) | **Skift + Blanksteg** |
 | Stoppa | **Esc** (utanför transkriptionsfältet) | **Esc** (utanför transkriptionsfältet) |
 | Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** (utanför transkriptionsfältet) |
-| Stega tillbaka i tid | **Skift + Alt + Backsteg** (övre visningen i fokus) | **Skift + Alt + Backsteg** |
+| Stega tillbaka i tid | **Skift + Alt + Backsteg** (övre visningen i fokus, eller ingen enhet öppen) | **Skift + Alt + Backsteg** |
 
 ---
 

@@ -61,7 +61,7 @@ only want to type. It may also be the gentlest starting point for someone who ha
 used an annotation tool.
 
 Playback keys are the same as in the 2D-Editor: **Shift + Space** play/pause,
-**Shift + Backspace** back to the last start position, **Shift + Alt + Backspace** step
+**Shift + Backspace** back to the last start position, **Shift + Alt + Backspace** steps
 back in time. **Esc** stops when the
 cursor is outside the text field.
 
@@ -76,15 +76,16 @@ current position is shown below.
 
 **Use it when** you need fine control over boundary positions but want to see an overview of the file as a whole.
 
-The two displays have separate playback keys, because you are usually working in one
-while listening to the other:
+**Shift + Space** and **Shift + Alt + Backspace** follow keyboard focus: they act on the
+upper display while it has focus or no unit is open, otherwise on the lower one. The
+keys for stopping and for returning to the last position differ between the displays:
 
 | | Upper (overview) display | Lower (zoomed) display |
 | --- | --- | --- |
-| Play / pause | **Shift + Space** (upper display focused) | **Shift + Space** |
+| Play / pause | **Shift + Space** (upper display focused, or no unit open) | **Shift + Space** |
 | Stop | **Esc** (outside the transcript field) | **Esc** (outside the transcript field) |
 | Back to last position | **Shift + Backspace** | **Shift + Enter** (outside the transcript field) |
-| Step back in time | **Shift + Alt + Backspace** (upper display focused) | **Shift + Alt + Backspace** |
+| Step back in time | **Shift + Alt + Backspace** (upper display focused, or no unit open) | **Shift + Alt + Backspace** |
 
 Boundary keys (**S**, **A**, **C**, **D**, **Enter**) work on whichever display the
 mouse is over.

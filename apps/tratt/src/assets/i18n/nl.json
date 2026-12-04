@@ -372,7 +372,7 @@
     },
     "shortcuts": {
       "add boundary": "Grens van transcriptie-eenheid invoegen",
-      "playback note": "Tab en Shift + Tab verplaatsen altijd de focus tussen bedieningselementen. Shift + Spatie speelt af en pauzeert, ook terwijl u in het transcriptieveld typt. In de lineaire editor werken Shift + Spatie en Shift + Alt + Backspace op de bovenste weergave als die de toetsenbordfocus heeft, anders op de onderste. Esc stopt het afspelen niet in het transcriptieveld of het transcriptievenster.",
+      "playback note": "Tab en Shift + Tab verplaatsen altijd de focus tussen bedieningselementen. Shift + Spatie speelt af en pauzeert, ook terwijl u in het transcriptieveld typt. In de lineaire editor werken Shift + Spatie en Shift + Alt + Backspace op de bovenste weergave als die de toetsenbordfocus heeft of eronder geen eenheid geopend is, anders op de onderste. Esc stopt het afspelen niet in het transcriptieveld of het transcriptievenster.",
       "2D-Editor": "Snelkoppelingen van de 2D-editor",
       "audioplayer": "Sneltoetsen voor audiospeler",
       "close_save": "Venster opslaan en sluiten",

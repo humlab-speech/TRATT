@@ -62,8 +62,7 @@ ett annoteringsverktyg.
 
 Uppspelningstangenterna är desamma som i 2D Vy: **Skift + Blanksteg** spela/pausa,
 **Skift + Backsteg** tillbaka till senaste startläge, **Skift + Alt + Backsteg** stega
-tillbaka i tid. **Esc** stoppar
-när markören är utanför textfältet.
+tillbaka i tid. **Esc** stoppar när markören är utanför textfältet.
 
 ---
 
@@ -77,15 +76,17 @@ förstorad vy av det aktuella läget visas under.
 **Använd den när** du behöver fin kontroll över gränslägen men vill se en
 överblick över filen som helhet.
 
-De två visningarna har egna uppspelningstangenter, eftersom du oftast arbetar i
-den ena medan du lyssnar på den andra:
+**Skift + Blanksteg** och **Skift + Alt + Backsteg** följer tangentbordsfokus: de verkar
+på den övre visningen när den har fokus eller ingen enhet är öppen, annars på den nedre.
+Tangenterna för att stoppa och för att gå tillbaka till senaste läge skiljer sig mellan
+visningarna:
 
 | | Övre (överblick) | Nedre (förstorad) |
 | --- | --- | --- |
-| Spela / pausa | **Skift + Blanksteg** (övre visningen i fokus) | **Skift + Blanksteg** |
+| Spela / pausa | **Skift + Blanksteg** (övre visningen i fokus, eller ingen enhet öppen) | **Skift + Blanksteg** |
 | Stoppa | **Esc** (utanför transkriptionsfältet) | **Esc** (utanför transkriptionsfältet) |
 | Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** (utanför transkriptionsfältet) |
-| Stega tillbaka i tid | **Skift + Alt + Backsteg** (övre visningen i fokus) | **Skift + Alt + Backsteg** |
+| Stega tillbaka i tid | **Skift + Alt + Backsteg** (övre visningen i fokus, eller ingen enhet öppen) | **Skift + Alt + Backsteg** |
 
 Gränstangenterna (**S**, **A**, **C**, **D**, **Enter**) verkar på den visning
 musen befinner sig över.
