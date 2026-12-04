@@ -17,25 +17,47 @@
       <tr>
         <td class="text-center">
           @if (fileProgress.status === 'invalid') {
-            <i
-              class="fa-solid fa-xmark icon-invalid"
+            <button
+              type="button"
+              class="btn btn-link p-0 border-0"
               [popoverTitle]="'dropzone.validation error' | transloco"
               [ngbPopover]="fileProgress.error ?? ''"
-              [triggers]="'hover'"
-              style="font-size: 1rem"
+              [triggers]="'hover focus'"
+              [attr.aria-label]="
+                ('dropzone.validation error' | transloco) +
+                ': ' +
+                (fileProgress.error ?? '')
+              "
               placement="top"
-            ></i>
+            >
+              <i
+                class="fa-solid fa-xmark icon-invalid"
+                style="font-size: 1rem"
+                aria-hidden="true"
+              ></i>
+            </button>
           }
           @if (fileProgress.status === 'valid' && !fileProgress.warning) {
             <i class="fa-solid fa-check" style="font-size: 1rem"></i>
           }
           @if (fileProgress.status === 'valid' && fileProgress.warning) {
-            <i
-              class="fa-solid fa-triangle-exclamation dz-icon-warning"
+            <button
+              type="button"
+              class="btn btn-link p-0 border-0"
               [popoverTitle]="'dropzone.validation warning' | transloco"
-              [triggers]="'hover'"
+              [triggers]="'hover focus'"
               [ngbPopover]="fileProgress.warning"
-            ></i>
+              [attr.aria-label]="
+                ('dropzone.validation warning' | transloco) +
+                ': ' +
+                fileProgress.warning
+              "
+            >
+              <i
+                class="fa-solid fa-triangle-exclamation dz-icon-warning"
+                aria-hidden="true"
+              ></i>
+            </button>
           }
           @if (fileProgress.status === 'waiting') {
             <div

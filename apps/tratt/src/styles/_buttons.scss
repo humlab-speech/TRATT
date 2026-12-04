@@ -47,9 +47,10 @@
 .btn-text {
   --bs-btn-color: var(--tratt-interactive-text);
   --bs-btn-hover-color: var(--tratt-interactive-text);
-  --bs-btn-hover-bg: var(--sb-blue-tint);
+  // 10 % tint, not 20 %: strong blue on the 20 % tint is 4.05:1 (< 4.5:1, WCAG 1.4.3)
+  --bs-btn-hover-bg: color-mix(in srgb, var(--sb-blue) 10%, var(--tint-base));
   --bs-btn-active-color: var(--tratt-interactive-text);
-  --bs-btn-active-bg: var(--sb-blue-tint);
+  --bs-btn-active-bg: color-mix(in srgb, var(--sb-blue) 10%, var(--tint-base));
 }
 .btn-text-danger {
   --bs-btn-color: var(--tratt-danger-text);
@@ -87,4 +88,16 @@
 [data-bs-theme='dark'] .btn-outline-primary {
   --bs-btn-color: var(--tratt-interactive-text);
   --bs-btn-border-color: var(--tratt-interactive);
+}
+
+// The muted grey outline is too dark on dark surfaces (2.67:1).
+[data-bs-theme='dark'] .btn-outline-secondary {
+  --bs-btn-color: var(--tratt-text-muted);
+  --bs-btn-border-color: var(--tratt-border-control);
+}
+
+// WCAG 2.5.8: link-style buttons (p-0) measured 22-23 px tall.
+.btn.btn-link {
+  min-block-size: 1.5rem;
+  min-inline-size: 1.5rem;
 }

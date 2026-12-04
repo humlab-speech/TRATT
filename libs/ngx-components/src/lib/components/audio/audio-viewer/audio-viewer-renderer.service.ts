@@ -324,7 +324,9 @@ export interface AudioViewerStageEventHandlers {
   onKeyDown: (event: KeyboardEvent) => void;
   onKeyUp: (event: KeyboardEvent) => void;
   onMouseEnter: () => void;
-  onMouseLeave: () => void;
+  onMouseLeave: (event?: Event) => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
 }
 
 /**
@@ -3248,7 +3250,8 @@ export class AudioViewerRendererService {
   public initializeStageContainer(handlers: AudioViewerStageEventHandlers) {
     if (this.stage) {
       const stageContainer = this.stage.container();
-      stageContainer.tabIndex = 1;
+      // tabindex 0 (not 1): follow the page's natural tab order (WCAG 2.4.3)
+      stageContainer.tabIndex = 0;
 
       // focus it
       // also stage will be in focus on its click
@@ -3260,6 +3263,13 @@ export class AudioViewerRendererService {
       stageContainer.addEventListener('mouseleave', handlers.onMouseLeave);
       stageContainer.removeEventListener('mouseenter', handlers.onMouseEnter);
       stageContainer.addEventListener('mouseenter', handlers.onMouseEnter);
+      if (handlers.onFocus && handlers.onBlur) {
+        // keyboard focus must switch the viewer's shortcuts on (WCAG 2.1.1)
+        stageContainer.removeEventListener('focusin', handlers.onFocus);
+        stageContainer.addEventListener('focusin', handlers.onFocus);
+        stageContainer.removeEventListener('focusout', handlers.onBlur);
+        stageContainer.addEventListener('focusout', handlers.onBlur);
+      }
     }
   }
 

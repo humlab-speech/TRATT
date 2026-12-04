@@ -113,6 +113,7 @@
 
 .bundle-list__item-btn {
   flex: 1;
+  min-block-size: 1.5rem;
   // Keep a readable stub of the filename even when a running row's status
   // pill ("Transcribing 42%") and stop button take most of the width.
   min-width: 4rem;
@@ -386,6 +387,13 @@
   }
 }
 
+.bundle-list__select-all,
+.bundle-list__item-checkbox {
+  // WCAG 2.5.8: Bootstrap's 1em (16px) box is under the 24px minimum.
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
 .bundle-list__select-all {
   margin: 0;
   flex-shrink: 0;
@@ -417,6 +425,8 @@
   border: none;
   background: transparent;
   padding: 0 0.15rem;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
   line-height: 1;
   font-size: 0.9rem;
   color: var(--tratt-text-muted);

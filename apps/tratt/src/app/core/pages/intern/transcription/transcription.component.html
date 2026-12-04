@@ -53,15 +53,22 @@
 }
 
 <div class="flex">
-  <span id="saving">
+  <span id="saving" role="status">
     @if (saving === 'saving') {
-      <i class="fa-solid fa-floppy-disk" style="color: var(--tratt-text-primary)"></i>
+      <i
+        class="fa-solid fa-floppy-disk"
+        style="color: var(--tratt-text-primary)"
+        aria-hidden="true"
+      ></i>
+      <span class="visually-hidden">{{ 'a11y.saving' | transloco }}</span>
     }
     @if (saving === 'error') {
       <i
         class="fa-solid fa-floppy-disk"
         style="color: var(--tratt-danger)"
+        aria-hidden="true"
       ></i>
+      <span class="visually-hidden">{{ 'a11y.save failed' | transloco }}</span>
     }
   </span>
   @if (useMode !== 'url') {
@@ -92,7 +99,7 @@
             role="status"
             style="color: var(--tratt-text-muted); height: 150px; width: 150px"
           >
-            <span class="visually-hidden">Loading...</span>
+            <span class="visually-hidden">{{ 'a11y.loading' | transloco }}</span>
           </div>
         }
       </div>
@@ -166,7 +173,7 @@
           >
             <i class="fa-solid fa-circle-xmark"></i>
             @if (!appStorage.easyMode) {
-              <span class="d-none d-md-inline">
+              <span class="label-ge-md">
                 {{ 'g.quit' | transloco }}
               </span>
             }
@@ -183,7 +190,7 @@
           >
             <i class="fa-solid fa-download"></i>
             @if (!appStorage.easyMode) {
-              <span class="d-none d-md-inline">
+              <span class="label-ge-md">
                 {{ 'g.export data' | transloco }}</span
               >
             }
@@ -202,7 +209,7 @@
           >
             <i class="fa-solid fa-microphone"></i>
             @if (!appStorage.easyMode) {
-              <span class="d-none d-md-inline">
+              <span class="label-ge-md">
                 {{ 'g.export recording' | transloco }}</span
               >
             }
@@ -215,7 +222,7 @@
             type="button"
           >
             @if (!appStorage.easyMode) {
-              <span class="d-none d-md-inline">
+              <span class="label-ge-md">
                 {{ 'transcription.send' | transloco }}
               </span>
             }

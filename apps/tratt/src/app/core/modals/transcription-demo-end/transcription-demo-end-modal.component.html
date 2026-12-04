@@ -9,7 +9,7 @@
       aria-describedby="modal-title"
       (click)="close()"
     >
-      <span class="visually-hidden">Close</span>
+      <span class="visually-hidden">{{ 'g.close' | transloco }}</span>
     </button>
   </div>
   <div class="modal-body" style="font-size: 0.9em">
@@ -23,7 +23,7 @@
       {{ 'modal.transcription.demoEnd.exportText' | transloco }}
     </p>
     <img
-      alt="Export Screenshot"
+      [alt]="'a11y.export screenshot' | transloco"
       src="assets/img/exportScreenshot.png"
       style="width: 100%"
     />

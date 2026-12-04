@@ -14,6 +14,7 @@
   </div>
 }
 <iframe
+  [attr.title]="'g.news' | transloco"
   (load)="onLoad()"
   [ngStyle]="{ visibility: loaded ? 'visible' : 'hidden' }"
   src="https://clarin.phonetik.uni-muenchen.de/apps/octra/contents/news.html"

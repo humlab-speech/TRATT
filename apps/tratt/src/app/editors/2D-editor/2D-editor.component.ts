@@ -10,7 +10,7 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { contains, hasProperty } from '@tratt/utilities';
 import { TranscrEditorComponent } from '../../core/component';
 
@@ -56,6 +56,7 @@ import { TranscrWindowComponent } from './transcr-window';
   templateUrl: './2D-editor.component.html',
   styleUrls: ['./2D-editor.component.scss'],
   imports: [
+    TranslocoPipe,
     TrattComponentsModule,
     NgStyle,
     AudioNavigationComponent,
@@ -218,6 +219,17 @@ export class TwoDEditorComponent
         keys: {
           mac: 'TAB',
           pc: 'TAB',
+        },
+        title: 'play pause',
+        focusonly: false,
+        callback: this.onAudioPlayPause,
+      },
+      {
+        // Tab only plays inside text editors (WCAG 2.1.2); this works from the waveform.
+        name: 'play_pause_shift_space',
+        keys: {
+          mac: 'SHIFT + SPACE',
+          pc: 'SHIFT + SPACE',
         },
         title: 'play pause',
         focusonly: false,

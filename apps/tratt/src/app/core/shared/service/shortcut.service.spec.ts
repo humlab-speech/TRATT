@@ -24,3 +24,85 @@ describe('ShortcutService.unregisterShortcutGroup scopes removal (C14)', () => {
     expect(service.groups.length).toBe(0);
   });
 });
+
+describe('Tab shortcut scope (WCAG 2.1.2)', () => {
+  const press = (target: HTMLElement) => {
+    const e = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      code: 'Tab',
+      bubbles: true,
+      cancelable: true,
+    });
+    Object.defineProperty(e, 'keyCode', { value: 9 });
+    target.dispatchEvent(e);
+    return e;
+  };
+
+  it('plays only inside a text editor; elsewhere Tab keeps its default', () => {
+    const calls: string[] = [];
+    const service = new ShortcutService();
+    service.registerShortcutGroup({
+      name: 'tab group',
+      enabled: true,
+      items: [
+        {
+          name: 'play_pause',
+          keys: { mac: 'TAB', pc: 'TAB' },
+          title: 'play pause',
+          callback: () => calls.push('play'),
+        },
+      ],
+    } as any);
+    const button = document.body.appendChild(document.createElement('button'));
+    const editable = document.body.appendChild(document.createElement('div'));
+    editable.setAttribute('contenteditable', 'true');
+
+    expect(press(button).defaultPrevented).toBe(false);
+    expect(calls).toEqual([]);
+    expect(press(editable).defaultPrevented).toBe(true);
+    expect(calls).toEqual(['play']);
+
+    service.destroy();
+    button.remove();
+    editable.remove();
+  });
+});
+
+describe('Shift+Space shortcut', () => {
+  it('fires from the waveform but not while typing', () => {
+    let n = 0;
+    const service = new ShortcutService();
+    service.registerShortcutGroup({
+      name: 'space group',
+      enabled: true,
+      items: [
+        {
+          name: 'play_pause',
+          keys: { mac: 'SHIFT + SPACE', pc: 'SHIFT + SPACE' },
+          title: 'play pause',
+          callback: () => n++,
+        },
+      ],
+    } as any);
+    const press = (t: HTMLElement) => {
+      const e = new KeyboardEvent('keydown', {
+        key: ' ',
+        code: 'Space',
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      Object.defineProperty(e, 'keyCode', { value: 32 });
+      t.dispatchEvent(e);
+    };
+    const wave = document.body.appendChild(document.createElement('div'));
+    const input = document.body.appendChild(document.createElement('input'));
+    press(wave);
+    expect(n).toBe(1);
+    press(input);
+    expect(n).toBe(1);
+    service.destroy();
+    wave.remove();
+    input.remove();
+  });
+});

@@ -8,6 +8,7 @@ import { ReloadFileGuard } from './reload-file/reload-file.activateguard';
 const MEMBER_ROUTES: Routes = [
   {
     path: 'projects',
+    title: 'a11y.projects',
     loadComponent: () =>
       import('./projects-list/projects-list.component').then(
         (m) => m.ProjectsListComponent,
@@ -16,6 +17,7 @@ const MEMBER_ROUTES: Routes = [
   },
   {
     path: 'transcr',
+    title: 'a11y.transcription',
     loadComponent: () =>
       import('./transcription/transcription.component').then(
         (m) => m.TranscriptionComponent,
@@ -24,6 +26,7 @@ const MEMBER_ROUTES: Routes = [
   },
   {
     path: 'transcr/end',
+    title: 'a11y.transcription end',
     loadComponent: () =>
       import('./transcription-end/transcription-end.component').then(
         (m) => m.TranscriptionEndComponent,
@@ -31,6 +34,7 @@ const MEMBER_ROUTES: Routes = [
   },
   {
     path: 'transcr/reload-file',
+    title: 'a11y.reload file',
     loadComponent: () =>
       import('./reload-file/reload-file.component').then(
         (m) => m.ReloadFileComponent,
@@ -39,11 +43,13 @@ const MEMBER_ROUTES: Routes = [
   },
   {
     path: 'auth',
+    title: 'a11y.sign in',
     loadComponent: () =>
       import('./auth/auth.component').then((m) => m.AuthComponent),
   },
   {
     path: 'auth-success',
+    title: 'a11y.sign in',
     loadComponent: () =>
       import('./auth-success/auth-success.page.component').then(
         (m) => m.AuthSuccessPageComponent,

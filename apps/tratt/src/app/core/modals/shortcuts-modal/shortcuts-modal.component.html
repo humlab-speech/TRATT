@@ -9,10 +9,10 @@
       aria-describedby="modal-title"
       (click)="close()"
     >
-      <span class="visually-hidden">Close</span>
+      <span class="visually-hidden">{{ 'g.close' | transloco }}</span>
     </button>
   </div>
-  <div class="modal-body">
+  <div class="modal-body" tabindex="0">
     <h4>{{ 'modal.shortcuts.editor specific shortcuts' | transloco }}</h4>
     @for (shortcutGroup of shortcutService.groups; track shortcutGroup) {
       <div class="shortcut-group">

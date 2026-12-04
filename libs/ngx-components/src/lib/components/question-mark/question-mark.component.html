@@ -1,12 +1,16 @@
-<i
-  class="fa-solid fa-circle-question"
+<button
+  type="button"
+  class="btn btn-link p-0 border-0"
+  [attr.aria-label]="ariaLabel"
   [ngbPopover]="popContent"
   container="body"
   placement="left"
-  [triggers]="'mouseenter:mouseleave'"
+  [triggers]="'mouseenter:mouseleave focus:blur'"
   [animation]="true"
   popoverClass="ocbs-question-mark-popover"
-></i>
+>
+  <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+</button>
 <ng-template #popContent>
   <div [innerHTML]="text"></div>
 </ng-template>

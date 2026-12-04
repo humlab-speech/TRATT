@@ -1,5 +1,6 @@
 /// <reference types="@angular/localize" />
 
+import { TrattTitleStrategy } from './app/app.title-strategy';
 import {
   provideHttpClient,
   withInterceptorsFromDi,
@@ -10,6 +11,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import {
   provideRouter,
+  TitleStrategy,
   withEnabledBlockingInitialNavigation,
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
@@ -116,6 +118,7 @@ const start = () =>
       // Routing
       provideZoneChangeDetection(),
       provideRouter(APP_ROUTES, withEnabledBlockingInitialNavigation()),
+      { provide: TitleStrategy, useClass: TrattTitleStrategy },
 
       // Forms
       FormsModule,

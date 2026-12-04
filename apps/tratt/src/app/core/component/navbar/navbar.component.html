@@ -48,7 +48,7 @@
         (click)="collapse.toggle()"
         aria-controls="navbarsExample04"
         [attr.aria-expanded]="!isCollapsed"
-        aria-label="Toggle navigation"
+        [attr.aria-label]="'a11y.toggle navigation' | transloco"
       >
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -113,7 +113,7 @@
                   >
                     <span>
                       <i [classList]="['fa-solid', editor.icon]"></i>
-                      <span class="d-md-none d-xxl-inline">
+                      <span class="label-lt-md-xxl">
                         {{ editor.translate | transloco }}
                       </span>
                     </span>
@@ -133,7 +133,9 @@
                   class="nav-link btn btn-link"
                 >
                   <i class="fa-solid fa-chart-pie"></i>
-                  <span class="d-md-none d-xxl-inline"> Statistics</span>
+                  <span class="label-lt-md-xxl">
+                    {{ 'g.statistics' | transloco }}</span
+                  >
                 </button>
               </li>
             }
@@ -152,7 +154,7 @@
                   (click)="isCollapsed = true"
                 >
                   <i class="fa-solid fa-book me-1"></i>
-                  <span class="d-md-none d-xxl-inline">{{
+                  <span class="label-lt-md-xxl">{{
                     'g.manual' | transloco
                   }}</span>
                 </a>
@@ -178,12 +180,12 @@
               ngbDropdown
               placement="bottom-left"
             >
-              <a
+              <button
                 ngbDropdownToggle
                 type="button"
                 class="nav-link dropdown-toggle"
               >
-                <span class="d-inline d-md-none mt-2">
+                <span class="label-lt-md mt-2">
                   {{ 'p.selected level' | transloco }}:
                 </span>
                 {{
@@ -197,7 +199,7 @@
                     : annotationStoreService.currentLevel!.name!
                 }}
                 <i class="fa-solid fa-book-open navbar-icon"></i>
-              </a>
+              </button>
               <div
                 ngbDropdownMenu
                 class="dropdown-menu dropdown dropdown-primary dropdown-menu-right rounded rounded-3 rounded py-0"
@@ -260,9 +262,13 @@
                                 margin-top: 2px;
                                 display: inline-block;
                               "
-                              title="linked tier — boundaries follow source"
+                              [title]="'a11y.linked tier' | transloco"
                             >
-                              <i class="fa-solid fa-link"></i> linked
+                              <i
+                                class="fa-solid fa-link"
+                                aria-hidden="true"
+                              ></i>
+                              {{ 'a11y.linked' | transloco }}
                             </span>
                           }
                         </td>
@@ -280,7 +286,9 @@
                               (click)="onLevelRemoveClick(level)"
                             >
                               <i class="fa-solid fa-trash"></i>
-                              <span class="visually-hidden">Remove level</span>
+                              <span class="visually-hidden">{{
+                                'a11y.remove level' | transloco
+                              }}</span>
                             </button>
                           }
                           @if (level.type === annotJSONType.SEGMENT) {
@@ -304,7 +312,11 @@
                               class="fa-solid fa-link"
                               (mousedown)="onDetachLinkedClick(level)"
                               style="margin-left: 3px; cursor: pointer"
-                              title="detach — make this tier standalone"
+                              [title]="'a11y.detach tier' | transloco"
+                              role="button"
+                              tabindex="0"
+                              [attr.aria-label]="'a11y.detach tier' | transloco"
+                              (keydown.enter)="onDetachLinkedClick(level)"
                             ></i>
                           }
                         </td>
@@ -322,7 +334,9 @@
                             ngbDropdownToggle
                           >
                             <i class="fa-solid fa-plus"></i>
-                            <span class="visually-hidden">Add level</span>
+                            <span class="visually-hidden">{{
+                              'a11y.add level' | transloco
+                            }}</span>
                           </button>
                           <div ngbDropdownMenu>
                             <button
@@ -362,7 +376,7 @@
               ngbDropdown
               placement="bottom-left"
             >
-              <a
+              <button
                 ngbDropdownToggle
                 type="button"
                 class="nav-link dropdown-toggle"
@@ -370,10 +384,10 @@
                 [attr.aria-label]="'shell.header.speakers.title' | transloco"
               >
                 <i class="fa-solid fa-users me-1" aria-hidden="true"></i>
-                <span class="d-inline d-md-none mt-2" aria-hidden="true">{{
+                <span class="label-lt-md mt-2" aria-hidden="true">{{
                   'shell.header.speakers.title' | transloco
                 }}</span>
-              </a>
+              </button>
               <div
                 ngbDropdownMenu
                 class="dropdown-menu dropdown dropdown-primary dropdown-menu-right rounded rounded-3 py-0"
@@ -496,12 +510,12 @@
                 display="dynamic"
                 placement="bottom-end"
               >
-                <a ngbDropdownToggle type="button" class="nav-link">
+                <button ngbDropdownToggle type="button" class="nav-link">
                   <i class="fa-solid fa-circle-info navbar-icon"></i>
-                  <span class="d-inline d-md-none">
+                  <span class="label-lt-md">
                     {{ 'g.information' | transloco }}
                   </span>
-                </a>
+                </button>
                 <div
                   ngbDropdownMenu
                   class="dropdown-menu dropdown dropdown-primary dropdown-menu-right"
@@ -626,7 +640,7 @@
                 class="nav-link btn btn-link"
               >
                 <i class="fa-solid fa-download navbar-icon"></i>
-                <span class="d-md-none d-xxl-inline">
+                <span class="label-lt-md-xxl">
                   {{ 'g.export' | transloco }}</span
                 >
               </button>
@@ -639,7 +653,7 @@
               <button
                 type="button"
                 class="btn-close"
-                aria-label="Close"
+                [attr.aria-label]="'g.close' | transloco"
                 (click)="offcanvas.dismiss('Cross click')"
               ></button>
             </div>
@@ -734,7 +748,9 @@
                   <tr>
                     <td>
                       <label for="highlightHoveredUnit"
-                        >{{ 'settings.highlight hovered unit' | transloco }}:</label
+                        >{{
+                          'settings.highlight hovered unit' | transloco
+                        }}:</label
                       >
                     </td>
                     <td>
@@ -785,7 +801,7 @@
                 <div
                   class="btn-group w-100"
                   role="group"
-                  aria-label="Basic example"
+                  [attr.aria-label]="'settings.seconds per line' | transloco"
                 >
                   <button
                     [ngClass]="{
@@ -865,7 +881,7 @@
               (click)="openEnd()"
             >
               <i class="fa-solid fa-gear"></i>
-              <span class="d-inline d-md-none">
+              <span class="label-lt-md">
                 {{ 'g.settings' | transloco }}
               </span>
             </button>
@@ -882,12 +898,12 @@
               display="dynamic"
               placement="bottom-end"
             >
-              <a ngbDropdownToggle type="button" class="nav-link">
+              <button ngbDropdownToggle type="button" class="nav-link">
                 <i class="fa-solid fa-circle-user"></i>
-                <span class="d-inline d-md-none">
+                <span class="label-lt-md">
                   {{ 'g.account' | transloco }}
                 </span>
-              </a>
+              </button>
               <div
                 ngbDropdownMenu
                 class="dropdown-menu dropdown dropdown-primary dropdown-menu-right"
@@ -929,7 +945,7 @@
                 }
                 <button type="button" class="dropdown-item" (click)="logout()">
                   <i class="fa-solid fa-door-open"></i>
-                  Logout
+                  {{ 'g.logout' | transloco }}
                 </button>
               </div>
             </li>
@@ -948,7 +964,7 @@
                   class="fa-solid fa-circle-question navbar-icon"
                   [class.text-danger]="errorsFound"
                 ></i>
-                <span class="d-inline d-md-none">
+                <span class="label-lt-md">
                   {{ 'g.feedback' | transloco }}
                 </span>
               </button>
@@ -981,7 +997,7 @@
               [title]="'p.language selector label' | transloco"
             >
               <i class="fa-solid fa-globe" aria-hidden="true"></i>
-              <span class="d-none d-lg-inline">{{
+              <span class="label-ge-lg">{{
                 nativeLanguageName(langService.getActiveLang())
               }}</span>
               <span class="d-lg-none">{{

@@ -12,11 +12,12 @@
   padding: 6px 8px;
 }
 
+/* the cell carries a state tint, where the link colour drops under 4.5:1 */
 .segment-number .btn-link,
 .segment-number .btn-link:hover,
 .segment-number .btn-link:focus,
 .segment-number .btn-link:active {
-  color: var(--tratt-interactive-text);
+  color: var(--tratt-text-primary);
 }
 
 .segment-warning {
@@ -105,7 +106,7 @@
 
 .table .time-column {
   /* < 1:02:03.456 > still fits (hours appear past 60 min) */
-  width: 136px;
+  width: 164px;
 }
 
 #table-speaker-column {
@@ -123,7 +124,7 @@
 .time-row {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .time-nudge {

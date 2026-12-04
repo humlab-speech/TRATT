@@ -9,7 +9,7 @@
       aria-describedby="modal-title"
       (click)="close()"
     >
-      <span class="visually-hidden">Close</span>
+      <span class="visually-hidden">{{ 'g.close' | transloco }}</span>
     </button>
   </div>
   <div class="modal-body">
@@ -20,21 +20,21 @@
       <li>
         {{ 'modal.missing permissions.step1' | transloco }}<br />
         <img
-          alt="missing permission 1"
+          [alt]="'a11y.permission step' | transloco: { n: 1 }"
           src="assets/img/trattMissingAudioPermi01.png"
         />
       </li>
       <li>
         {{ 'modal.missing permissions.step2' | transloco }}<br />
         <img
-          alt="missing permission 1"
+          [alt]="'a11y.permission step' | transloco: { n: 2 }"
           src="assets/img/trattMissingAudioPermi02.png"
         />
       </li>
       <li>
         {{ 'modal.missing permissions.step3' | transloco }}<br />
         <img
-          alt="missing permission 1"
+          [alt]="'a11y.permission step' | transloco: { n: 3 }"
           src="assets/img/trattMissingAudioPermi03.png"
         />
       </li>

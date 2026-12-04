@@ -3,58 +3,64 @@
     <div role="group" class="btn-group col-lg-7">
       @if (!isAudioPlaying) {
         <button
-          (mousedown)="onButtonClick('play')"
+          (click)="onButtonClick('play')"
           class="btn btn-icon"
           [disabled]="!isReady"
           name="play"
           [title]="'g.play' | transloco"
+          [attr.aria-label]="'g.play' | transloco"
         >
-          <i class="fa-solid fa-play"></i>
+          <i aria-hidden="true" class="fa-solid fa-play"></i>
         </button>
       }
       @if (isAudioPlaying) {
         <button
-          (mousedown)="onButtonClick('pause')"
+          (click)="onButtonClick('pause')"
           class="btn btn-icon"
           name="pause"
           [title]="'g.pause' | transloco"
+          [attr.aria-label]="'g.pause' | transloco"
         >
-          <i class="fa-solid fa-pause"></i>
+          <i aria-hidden="true" class="fa-solid fa-pause"></i>
         </button>
       }
       <button
-        (mousedown)="onButtonClick('stop')"
+        (click)="onButtonClick('stop')"
         class="btn btn-icon"
         name="stop"
         [title]="'g.stop' | transloco"
+          [attr.aria-label]="'g.stop' | transloco"
       >
-        <i class="fa-solid fa-stop"></i>
+        <i aria-hidden="true" class="fa-solid fa-stop"></i>
       </button>
       <button
-        (mousedown)="onButtonClick('replay')"
+        (click)="onButtonClick('replay')"
         [ngClass]="{ active: replay }"
         [attr.aria-pressed]="replay"
         class="btn btn-icon"
         name="replay"
         [title]="'g.replay' | transloco"
+          [attr.aria-label]="'g.replay' | transloco"
       >
-        <i class="fa-solid fa-backward"></i>
+        <i aria-hidden="true" class="fa-solid fa-backward"></i>
       </button>
       <button
         class="btn btn-icon"
-        (mousedown)="onButtonClick('backward')"
+        (click)="onButtonClick('backward')"
         name="step_back"
         [title]="'g.backward' | transloco"
+          [attr.aria-label]="'g.backward' | transloco"
       >
-        <i class="fa-solid fa-reply"></i>
+        <i aria-hidden="true" class="fa-solid fa-reply"></i>
       </button>
       <button
         class="btn btn-icon"
-        (mousedown)="onButtonClick('backward time')"
+        (click)="onButtonClick('backward time')"
         name="step_back"
         [title]="'g.backwardtime' | transloco"
+          [attr.aria-label]="('g.backwardtime' | transloco) + ' 2 s'"
       >
-        <i class="fa-solid fa-arrow-rotate-left"></i
+        <i aria-hidden="true" class="fa-solid fa-arrow-rotate-left"></i
         ><span class="an-step">2 s</span>
       </button>
     </div>
@@ -62,7 +68,7 @@
       <div class="col-6 audio-nav-panel">
         <div class="row mx-0 h-100 align-items-center">
           <div class="col-1 col-sm-4 col-md-3 text-center">
-            <i class="fa-solid fa-volume-low"></i>
+            <i aria-hidden="true" class="fa-solid fa-volume-low"></i>
           </div>
           <div class="col-10 col-sm-4 col-md-6">
             <input
@@ -71,6 +77,7 @@
               [disabled]="isAudioPlaying"
               class="slider"
               id="volume-slider"
+              [attr.aria-label]="'a11y.volume' | transloco"
               max="3"
               min="0"
               name="volume"
@@ -80,7 +87,7 @@
             />
           </div>
           <div class="col-1 col-sm-4 col-md-3">
-            <i class="fa-solid fa-volume-high"></i>
+            <i aria-hidden="true" class="fa-solid fa-volume-high"></i>
             <div class="d-none d-sm-inline slider-descr">
               {{ volume | procent }}%
             </div>
@@ -91,7 +98,7 @@
         <div class="row mx-0 h-100 align-items-center">
           <div class="col-1 col-sm-4 col-md-3 text-center">
             <img
-              alt="fast"
+              alt=""
               src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAATFJREFUeNrcl4ENgyAQRUsnYARHYIO6QR2BERzBDTpCRzCdgBHsBh2BbkAhOZILxYr1DtNeYox4+F/C/QMPh51DbJnsnFP+JuHxKYS4V6H2wq2/Hu49wljLLd655dBc4tJftgAg5DQl3zyuZNBozT+FhFxygPOK3BMHAHn8HMCNKZfFBZLLimoBwtZoRgHCZMQNtOc6gYTb0sbDArC7DT3DFPo/W+HNuMHMFOHICgPiUyLaZ8YiTEcp3iAhm9YAvM/BhNye0v8WnmeLEGAu6OCitwJE8Smub6kLAFZuBdBYnMqGW4sxhqwtrpP9YKoCAYVlEmGLTsSKU3xIXDCgAsPWVNTCKvG1STeeTHPSVEU2lDYTyB9xd6T4+8EtVRbOu6J5imLduy/m9Wx/R38XLwEGAKZi2t3OLNkSAAAAAElFTkSuQmCC"
               style="height: 16px; position: inherit"
             />
@@ -105,6 +112,7 @@
               [disabled]="isAudioPlaying"
               class="slider"
               id="speed-slider"
+              [attr.aria-label]="'a11y.speed' | transloco"
               max="2.0"
               min="0.25"
               name="speed"
@@ -115,7 +123,7 @@
           </div>
           <div class="col-1 col-sm-4 col-md-3" style="position: relative">
             <img
-              alt="fast"
+              alt=""
               class="d-inline position-relative"
               src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAedJREFUeNrMV+1RwzAMTTj+kw0wE9QbkE5AmICMUCZomAA2yAjpBukGaSegTNBuYCRO4hTXcWyuSdGdzq6rRM/P+nCS5MqSTvlyY4yGIaOfpzRNd7PsChznoJ/mXHAtn9p5YcalnMp5BnoMAIA2Cp+5uTCGUpy5TzKyTW4FesWLGDCgvYCBANoGvPgpAuxjDwBIAbr20MvTZSCYIJEAcMdvNL8HVRZlWtj9TwGWViZcVlMAUIHOMQuyKbKgCLDBAH+GODr9xgCh0aQ4vxNnjrGg4IGQsv1C4wc9b1c9DN7Xs5JMpdMrkfRnYi0nVYNZgGkFBluiZy+i/RTRRDiFN0wvjAcYDkFpCMbLiA6niOIFjco644tGdgnagnYRKdYRUF/P0KEAKkdLbWm9pPOt6b/WakbVgPOO7HQIAG6vnceGnWpy0LjYEM5NDIDcB4BY+GHGAbzHRrRz8bLBVBS7HaK7cVRBPRrpnMsSgFwTDljUyDEeY2hn6hqimIMts46mHouPschPXRUNhkaUYs7tDc219V9itXTULyq7Oy5Kf+1s1cDtltMRGXr32PCZt0NHlEZUvzWVaefOrIa2cDD1QKV5tsuJFiw0c9+MlAjkem7nstp1durO9VnW+/i4xuW0mPwb8FLyLcAAJSFwRgtuxhcAAAAASUVORK5CYII="
               style="height: 16px"

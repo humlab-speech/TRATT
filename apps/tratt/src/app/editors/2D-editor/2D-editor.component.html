@@ -13,6 +13,7 @@
   <div class="d-flex flex-column h-100">
     @if (appStorage.showMagnifier) {
       <tratt-audio-viewer
+        [ariaLabel]="'a11y.waveform' | transloco"
         #magnifier
         [audioChunk]="audioChunkMagnifier"
         [silencePlaceholder]="annotationStoreService.silencePlaceholder"
@@ -36,6 +37,7 @@
       ></tratt-audio-viewer>
     }
     <tratt-audio-viewer
+      [ariaLabel]="'a11y.waveform' | transloco"
       #viewer
       (mousecursorchange)="onMouseOver($event)"
       (mousedown)="onViewerMergeDown($event)"
