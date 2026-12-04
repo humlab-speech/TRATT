@@ -252,6 +252,16 @@ export class OverviewModalComponent
     if (width) localStorage.setItem(OVERVIEW_WIDTH_KEY, String(width));
   }
 
+  /** The same resizing without dragging: header buttons (WCAG 2.1.1, 2.5.7). */
+  stepWidth(delta: number) {
+    const dialog = this.dialog;
+    if (!dialog) return;
+    this.setDialogWidth(dialog.offsetWidth + delta);
+    // from the style, not offsetWidth: the width is still animating
+    const width = parseInt(dialog.style.maxWidth, 10);
+    if (width) localStorage.setItem(OVERVIEW_WIDTH_KEY, String(width));
+  }
+
   /** Double-click on an edge: back to the default width. */
   resetWidth() {
     localStorage.removeItem(OVERVIEW_WIDTH_KEY);

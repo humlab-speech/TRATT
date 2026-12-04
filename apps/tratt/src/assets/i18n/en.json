@@ -1189,6 +1189,8 @@
     "object": "Transcript object"
   },
   "a11y": {
+    "wider window": "Wider window",
+    "narrower window": "Narrower window",
     "add value": "Add value",
     "remove value": "Remove {{ value }}",
     "value": "Value",

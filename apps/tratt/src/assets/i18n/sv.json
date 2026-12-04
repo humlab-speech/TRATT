@@ -1125,6 +1125,8 @@
     "object": "Transkriptionsobjekt"
   },
   "a11y": {
+    "wider window": "Bredare fönster",
+    "narrower window": "Smalare fönster",
     "add value": "Lägg till värde",
     "remove value": "Ta bort {{ value }}",
     "value": "Värde",

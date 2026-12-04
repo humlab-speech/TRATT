@@ -16,6 +16,29 @@
     <h5 class="modal-title" id="modal-title">
       {{ 'g.overview' | transloco }}
     </h5>
+    <div class="resize-buttons ms-auto me-2">
+      @for (step of [-100, 100]; track step) {
+        <button
+          type="button"
+          class="btn btn-link p-0"
+          [title]="
+            (step < 0 ? 'a11y.narrower window' : 'a11y.wider window')
+              | transloco
+          "
+          [attr.aria-label]="
+            (step < 0 ? 'a11y.narrower window' : 'a11y.wider window')
+              | transloco
+          "
+          (click)="stepWidth(step)"
+        >
+          <i
+            class="fa-solid"
+            [ngClass]="step < 0 ? 'fa-compress' : 'fa-expand'"
+            aria-hidden="true"
+          ></i>
+        </button>
+      }
+    </div>
     <button
       type="button"
       class="btn-close"
