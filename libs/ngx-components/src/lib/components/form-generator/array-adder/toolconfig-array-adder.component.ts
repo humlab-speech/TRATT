@@ -7,6 +7,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { SubscriberComponent } from '@tratt/ngx-utilities';
 
@@ -21,7 +22,7 @@ export class PreparedItem {
   selector: 'tratt-toolconfig-array-adder',
   templateUrl: './toolconfig-array-adder.component.html',
   styleUrls: ['./toolconfig-array-adder.component.scss'],
-  imports: [FormsModule, NgbPopover, NgClass],
+  imports: [FormsModule, NgbPopover, NgClass, TranslocoPipe],
 })
 export class ToolConfigArrayAdderComponent extends SubscriberComponent {
   @Input() items: any[] = [];

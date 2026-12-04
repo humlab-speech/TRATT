@@ -297,10 +297,16 @@
                     @for (item of control.value; track item; let i = $index) {
                       <div class="array-item">
                         {{ item }}
-                        <i
-                          class="fa-solid fa-xmark pointer"
+                        <button
+                          type="button"
+                          class="btn btn-link p-0"
+                          [attr.aria-label]="
+                            'a11y.remove value' | transloco: { value: item }
+                          "
                           (click)="onArrayItemDelete(control, i)"
-                        ></i>
+                        >
+                          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
                       </div>
                     }
                   }

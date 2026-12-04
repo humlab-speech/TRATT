@@ -1125,6 +1125,11 @@
     "object": "Transkriptionsobjekt"
   },
   "a11y": {
+    "add value": "Lägg till värde",
+    "remove value": "Ta bort {{ value }}",
+    "value": "Värde",
+    "apply": "Verkställ",
+    "add": "Lägg till",
     "tier name": "Namn på nivå {{ n }}",
     "select tier": "Välj nivå {{ n }}: {{ name }}",
     "duplicate tier": "Duplicera nivån",

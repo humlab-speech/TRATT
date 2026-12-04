@@ -3,26 +3,33 @@
     <div>
       <div>
         @for (elem of _items; track elem) {
-          <span
+          <button
+            type="button"
             class="array-item pointer"
-            [ngClass]="{
-              selected: elem.selected,
-            }"
+            [class.selected]="elem.selected"
+            [attr.aria-pressed]="elem.selected"
             (click)="elem.selected = !elem.selected"
-            >{{ elem.value }}</span
           >
+            {{ elem.value }}
+          </button>
         }
       </div>
       <div class="text-end mt-3">
         <button class="btn btn-primary btn-sm" (click)="add(); p.close()">
-          apply
+          {{ 'a11y.apply' | transloco }}
         </button>
       </div>
     </div>
   } @else {
     @if (type === 'text') {
       <div>
-        <input type="text" class="form-control" #a />
+        <input
+          type="text"
+          class="form-control"
+          name="arrayText"
+          [attr.aria-label]="'a11y.value' | transloco"
+          [(ngModel)]="inputValue"
+        />
       </div>
     }
     @if (type === 'number' || type === 'integer') {
@@ -31,18 +38,24 @@
           type="number"
           class="form-control"
           [step]="type === 'integer' ? 1 : 0.1"
-          name="89zuas"
+          name="arrayNumber"
+          [attr.aria-label]="'a11y.value' | transloco"
           [(ngModel)]="inputValue"
         />
       </div>
     }
     <div class="text-end mt-3">
-      <button class="btn btn-primary btn-sm" (click)="add()">add</button>
+      <button class="btn btn-primary btn-sm" (click)="add()">
+        {{ 'a11y.add' | transloco }}
+      </button>
     </div>
   }
 </ng-template>
-<span
-  class="rounded-circle d-inline-block text-center pointer"
+<button
+  type="button"
+  class="rounded-circle d-inline-block text-center pointer border-0"
+  [disabled]="disabled"
+  [attr.aria-label]="'a11y.add value' | transloco"
   [ngbPopover]="popContent"
   [triggers]="'manual'"
   #p="ngbPopover"
@@ -55,11 +68,11 @@
   style="
     background-color: var(--sb-blue-tint, #d2eaec);
     margin-top: 7px;
-    height: 20px;
-    width: 20px;
+    height: 24px;
+    width: 24px;
     font-size: 0.85rem;
     padding: 0px 3px;
   "
 >
-  <i class="fa-solid fa-plus text-body"></i>
-</span>
+  <i class="fa-solid fa-plus text-body" aria-hidden="true"></i>
+</button>

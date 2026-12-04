@@ -16,7 +16,11 @@
       {{ i18n.introduction }}
     </p>
     @if (sendStatus === 'error') {
-      <div [innerHTML]="i18n.error" class="alert alert-danger bugsent" role="alert"></div>
+      <div
+        [innerHTML]="i18n.error"
+        class="alert alert-danger bugsent"
+        role="alert"
+      ></div>
     } @else if (sendStatus === 'success') {
       <div class="alert alert-success bugsent" role="status">
         {{ i18n.bugReportSent }}
@@ -98,15 +102,29 @@
                 track screenshot;
                 let i = $index
               ) {
-                <div
-                  (click)="selectFileForUpload(uploadInput2)"
-                  class="upload-screenshot"
-                >
-                  <span
-                    (click)="removeScreenshot(i)"
-                    class="cross rounded-circle"
-                    >X</span
+                <div class="upload-screenshot">
+                  <button
+                    type="button"
+                    class="upload-screenshot__pick"
+                    [attr.aria-label]="i18n.replaceScreenshot + ' ' + (i + 1)"
+                    (click)="selectFileForUpload(uploadInput2)"
                   >
+                    @if (screenshot.previewURL !== '') {
+                      <img
+                        [src]="screenshot.previewURL"
+                        class="preview-image"
+                        alt=""
+                      />
+                    }
+                  </button>
+                  <button
+                    type="button"
+                    class="cross rounded-circle"
+                    [attr.aria-label]="i18n.removeScreenshot + ' ' + (i + 1)"
+                    (click)="removeScreenshot(i)"
+                  >
+                    X
+                  </button>
                   <input
                     #uploadInput2
                     (change)="onFileChange($event)"
@@ -115,16 +133,18 @@
                     style="display: none"
                     type="file"
                   />
-                  @if (screenshot.previewURL !== '') {
-                    <img [src]="screenshot.previewURL" class="preview-image" />
-                  }
                 </div>
               }
               @if (screenshots.length < 4) {
-                <div
-                  (click)="selectFileForUpload(uploadInput)"
-                  class="upload-screenshot"
-                >
+                <div class="upload-screenshot">
+                  <button
+                    type="button"
+                    class="upload-screenshot__pick"
+                    [attr.aria-label]="i18n.addScreenshot"
+                    (click)="selectFileForUpload(uploadInput)"
+                  >
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                  </button>
                   <input
                     #uploadInput
                     (change)="onFileChange($event)"
@@ -132,7 +152,6 @@
                     style="display: none"
                     type="file"
                   />
-                  <i class="fa-solid fa-plus"></i>
                 </div>
               }
             </div>
@@ -169,6 +188,7 @@
               class="form-control"
               disabled
               id="bgProtocol"
+              [attr.aria-label]="i18n.protocol"
             >
             </textarea>
           </div>

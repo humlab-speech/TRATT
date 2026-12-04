@@ -72,15 +72,19 @@
           id="magnifier"
         ></tratt-audio-viewer>
         @if (currentSegmentSpeaker) {
-          <div
+          <button
+            type="button"
             class="speaker-badge"
+            [attr.aria-label]="
+              currentSegmentSpeaker + ' – ' + ('a11y.cycle speaker' | transloco)
+            "
             [style.background-color]="currentSpeakerColor"
             [style.color]="currentSpeakerTextColor"
             (click)="cycleSpeaker()"
             [title]="'a11y.cycle speaker' | transloco"
           >
             {{ currentSegmentSpeaker }}
-          </div>
+          </button>
         }
       </div>
       <tratt-transcr-editor

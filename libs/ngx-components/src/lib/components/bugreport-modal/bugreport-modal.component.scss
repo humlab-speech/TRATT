@@ -21,9 +21,17 @@
   position: relative;
 }
 
+.upload-screenshot__pick {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .upload-screenshot .fa-plus {
   color: var(--tratt-interactive-text, #187a7f);
-  margin-top: 30px;
   display: block;
 }
 
@@ -32,15 +40,15 @@
 }
 
 .upload-screenshot .cross.rounded-circle {
+  padding: 0;
+  cursor: pointer;
   background-color: var(--sb-red-tint, #f6d3d3);
   font-size: 0.8em;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   text-align: center;
   vertical-align: middle;
-  display: table-cell;
   border: 1px solid var(--tratt-interactive, #1e989f);
-  padding-top: 1px;
   position: absolute;
   top: 0;
   right: 0;
