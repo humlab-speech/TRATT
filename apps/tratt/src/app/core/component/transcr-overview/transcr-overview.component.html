@@ -121,7 +121,11 @@
         </button>
       </span>
       @if (marked) {
-        <button type="button" class="btn btn-sm btn-link" (click)="clearMarks()">
+        <button
+          type="button"
+          class="btn btn-sm btn-link"
+          (click)="clearMarks()"
+        >
           {{ 'g.clear selection' | transloco }}
         </button>
       }
@@ -136,12 +140,22 @@
       <table id="transcription-table" class="table table-bordered">
         <thead id="table-head">
           <tr>
-            <th scope="col" id="table-second-column">{{ 'g.utterance' | transloco }}</th>
-            <th scope="col" class="time-column">{{ 'g.boundary start' | transloco }}</th>
-            <th scope="col" class="time-column">{{ 'g.boundary end' | transloco }}</th>
-            <th scope="col" id="table-third-column">{{ 'g.transcription' | transloco }}</th>
+            <th scope="col" id="table-second-column">
+              {{ 'g.utterance' | transloco }}
+            </th>
+            <th scope="col" class="time-column">
+              {{ 'g.boundary start' | transloco }}
+            </th>
+            <th scope="col" class="time-column">
+              {{ 'g.boundary end' | transloco }}
+            </th>
+            <th scope="col" id="table-third-column">
+              {{ 'g.transcription' | transloco }}
+            </th>
             @if (hasSpeakerIds) {
-              <th scope="col" id="table-speaker-column">{{ 'g.speaker' | transloco }}</th>
+              <th scope="col" id="table-speaker-column">
+                {{ 'g.speaker' | transloco }}
+              </th>
             }
             <th scope="col" class="last-column">
               {{ 'g.play' | transloco }}
@@ -199,11 +213,27 @@
                 }"
               >
                 @if (segment.validationMessages.length > 0) {
-                  <i
-                    class="fa-solid fa-triangle-exclamation segment-warning"
-                    [title]="segment.validationMessages.join('\n')"
-                    style="margin-right: 4px"
-                  ></i>
+                  <details
+                    class="d-inline-block align-middle me-1 segment-validation"
+                  >
+                    <summary
+                      [title]="segment.validationMessages.join('\n')"
+                      [attr.aria-label]="'a11y.validation messages' | transloco"
+                    >
+                      <i
+                        class="fa-solid fa-triangle-exclamation segment-warning"
+                        aria-hidden="true"
+                      ></i>
+                    </summary>
+                    <ul class="small text-start text-wrap mb-0 ps-3">
+                      @for (
+                        message of segment.validationMessages;
+                        track $index
+                      ) {
+                        <li>{{ message }}</li>
+                      }
+                    </ul>
+                  </details>
                 }
                 @if (canMerge) {
                   <button

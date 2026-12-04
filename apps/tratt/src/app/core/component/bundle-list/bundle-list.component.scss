@@ -404,8 +404,32 @@
   flex: 1;
 }
 
-// Dotted underline: the usual hint that hovering explains the term.
+// The raw message behind a failed run, opened from its summary.
+.bundle-list__error-details > summary {
+  cursor: pointer;
+}
+
+.bundle-list__error-message {
+  display: block;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.bundle-list__column-hint {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--tratt-text-muted);
+}
+
+// Dotted underline: the usual hint that there is an explanation.
+.bundle-list__column-name--explained:focus-visible {
+  outline-offset: -2px; // the heading cell clips an outer ring
+}
+
 .bundle-list__column-name--explained {
+  font: inherit;
+  color: inherit;
   cursor: help;
   text-decoration: underline dotted;
   text-underline-offset: 0.2em;

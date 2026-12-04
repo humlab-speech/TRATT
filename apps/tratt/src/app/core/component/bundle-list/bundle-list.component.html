@@ -67,12 +67,20 @@
                  columns. -->
             <span class="bundle-list__column-audio" aria-hidden="true"></span>
           }
-          <!-- The one term a newcomer won't know: hover says what it is. -->
-          <span
-            class="bundle-list__column-name bundle-list__column-name--explained"
-            [attr.title]="'workbench.bundle_list.column_file_hint' | transloco"
-          >
-            {{ 'workbench.bundle_list.column_file' | transloco }}
+          <!-- The one term a newcomer won't know: say what it is, on hover or
+               on pressing it. -->
+          <span class="bundle-list__column-name">
+            <button
+              type="button"
+              class="btn btn-link p-0 text-start bundle-list__column-name--explained"
+              [attr.title]="
+                'workbench.bundle_list.column_file_hint' | transloco
+              "
+              [attr.aria-expanded]="columnHintOpen"
+              (click)="columnHintOpen = !columnHintOpen"
+            >
+              {{ 'workbench.bundle_list.column_file' | transloco }}
+            </button>
           </span>
           <span class="bundle-list__column-status">
             {{ 'workbench.bundle_list.column_status' | transloco }}
@@ -80,6 +88,11 @@
         </span>
       }
     </div>
+    @if (columnHintOpen) {
+      <p class="bundle-list__column-hint">
+        {{ 'workbench.bundle_list.column_file_hint' | transloco }}
+      </p>
+    }
     <ul class="bundle-list" (keydown)="onListKeydown($event)">
       @for (bundle of bundles(); track bundle.bundleId; let i = $index) {
         <li
@@ -311,15 +324,20 @@
               <!-- The kind is the translated, user-facing summary; the raw
                  message (often an untranslatable worker/browser string) is
                  the tooltip, so nothing is hidden from the user. -->
-              <span
-                class="bundle-list__error"
-                [attr.title]="bundle.run.error.message"
-              >
-                {{
-                  'workbench.bundle_list.error.' + bundle.run.error.kind
-                    | transloco
-                }}
-              </span>
+              <details class="bundle-list__error-details">
+                <summary
+                  class="bundle-list__error"
+                  [attr.title]="bundle.run.error.message"
+                >
+                  {{
+                    'workbench.bundle_list.error.' + bundle.run.error.kind
+                      | transloco
+                  }}
+                </summary>
+                <span class="bundle-list__error-message">{{
+                  bundle.run.error.message
+                }}</span>
+              </details>
             }
             @if (
               !bundle.awaitingMedia &&

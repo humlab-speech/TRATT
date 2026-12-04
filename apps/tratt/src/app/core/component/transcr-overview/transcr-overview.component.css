@@ -215,3 +215,9 @@
     inset 0 0 0 9999px rgba(0, 0, 0, 0.14),
     inset 6px 0 0 var(--tratt-interactive-text, #0d6efd);
 }
+
+.segment-validation > summary {
+  min-width: 24px;
+  min-height: 24px;
+  cursor: pointer;
+}

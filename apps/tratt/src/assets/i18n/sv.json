@@ -356,7 +356,7 @@
     "merge units help": "Slå ihop de ikryssade enheterna till en enhet.",
     "no validation methods": "Inga valideringsmetoder hittades",
     "validation help": "En valideringsmetod är ett skript i projektets transkriptionsriktlinjer som kontrollerar varje enhets text mot riktlinjernas regler; text som bryter mot dem stryks under i redigeraren. Avsnittet visar antalet fel per nivå. Utan ett sådant skript kontrolleras ingenting här.",
-    "double click to edit": "Dubbelklicka för att redigera",
+    "double click to edit": "Dubbelklicka för att redigera. Med tangentbord öppnar du segmentet i transkriptionsfönstret via dess nummer.",
     "overview timeline": "Tidslinje över hela inspelningen",
     "overview timeline help": "Hela inspelningen. Klicka på en punkt, eller använd piltangenterna, för att visa den enheten i listan. Klickar du på en rad i listan markeras den här. Den röda linjen följer uppspelningen.",
     "resize window": "Dra för att göra fönstret bredare; dubbelklicka för att återställa",
@@ -1125,6 +1125,7 @@
     "object": "Transkriptionsobjekt"
   },
   "a11y": {
+    "validation messages": "Valideringsmeddelanden",
     "wider window": "Bredare fönster",
     "narrower window": "Smalare fönster",
     "add value": "Lägg till värde",

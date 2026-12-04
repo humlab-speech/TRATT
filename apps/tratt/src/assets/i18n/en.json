@@ -358,7 +358,7 @@
     "merge units help": "Merge the ticked units into one unit.",
     "no validation methods": "No validation methods found",
     "validation help": "A validation method is a script in the project's transcription guidelines that checks each unit's text against the guidelines' rules; text that breaks them is underlined in the editor. This section lists the number of errors per level. Without such a script, nothing is checked here.",
-    "double click to edit": "Double-click to edit",
+    "double click to edit": "Double-click to edit. With a keyboard, use the unit number to open it in the transcription window.",
     "overview timeline": "Timeline of the whole recording",
     "overview timeline help": "The whole recording. Click a point, or use the arrow keys, to show that unit in the list. Clicking a row in the list marks it here. The red line follows playback.",
     "resize window": "Drag to widen the window; double-click to reset",
@@ -1189,6 +1189,7 @@
     "object": "Transcript object"
   },
   "a11y": {
+    "validation messages": "Validation messages",
     "wider window": "Wider window",
     "narrower window": "Narrower window",
     "add value": "Add value",

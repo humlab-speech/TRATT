@@ -69,6 +69,9 @@ import { selectLocalBundle } from './select-local-bundle';
   imports: [NgTemplateOutlet, TranslocoPipe],
 })
 export class BundleListComponent {
+  /** The explanation under the first column's heading. */
+  columnHintOpen = false;
+
   private bundleSummaries = this.store.selectSignal(selectAllBundleSummaries);
   private runStatuses = this.store.selectSignal(selectAllRunStatuses);
 
