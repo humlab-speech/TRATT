@@ -40,11 +40,10 @@ describe('WorkbenchWelcomeComponent', () => {
 
   const file = (name: string) => new File(['x'], name, { type: 'audio/wav' });
 
-  it('shows the other ways in, the steps and the footer', async () => {
+  it('shows the other ways in and the steps', async () => {
     await create();
     expect(el.querySelector('.welcome__manual')).not.toBeNull();
     expect(el.querySelectorAll('.welcome__step').length).toBe(3);
-    expect(el.querySelector('tratt-footer')).not.toBeNull();
   });
 
   it('picks files to transcribe by hand', async () => {

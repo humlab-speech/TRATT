@@ -27,10 +27,17 @@
   <header>
     <tratt-navigation #navigation></tratt-navigation>
   </header>
-  <main class="tratt-main" id="main-content" tabindex="-1">
+  <!-- Pages with a footer mark their own main region, so that the footer
+       stays outside it. -->
+  <div
+    class="tratt-main"
+    id="main-content"
+    tabindex="-1"
+    [attr.role]="ownMain ? null : 'main'"
+  >
     <div class="container-fluid flex">
       <router-outlet></router-outlet>
     </div>
     <!-- /.container -->
-  </main>
+  </div>
 </div>

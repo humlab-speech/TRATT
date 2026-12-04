@@ -21,7 +21,7 @@ export const APP_ROUTES: Routes = [
         (m) => m.WorkbenchComponent,
       ),
     canActivate: [APP_INITIALIZED_GUARD, WORKBENCH_SESSION_GUARD],
-    data: { localOnly: true },
+    data: { localOnly: true, ownMain: true },
   },
   // Old addresses of the start page and the workbench.
   { path: 'local', redirectTo: '' },
@@ -30,6 +30,7 @@ export const APP_ROUTES: Routes = [
     path: 'login',
     title: 'g.login',
     component: LoginComponent,
+    data: { ownMain: true },
     canActivate: [APP_INITIALIZED_GUARD, ALoginGuard],
   },
   {

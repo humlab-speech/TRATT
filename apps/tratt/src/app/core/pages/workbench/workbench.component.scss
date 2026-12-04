@@ -37,6 +37,21 @@
   }
 }
 
+// The start page scrolls as a whole: the grid takes at least the viewport and
+// the footer follows it.
+:host:has(> .workbench--welcome) {
+  overflow-y: auto;
+
+  > .workbench {
+    flex: 1 0 auto;
+    grid-template-rows: auto;
+  }
+
+  > tratt-footer {
+    flex: none;
+  }
+}
+
 .workbench__left {
   grid-area: 1 / 1;
 }

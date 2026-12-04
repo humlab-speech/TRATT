@@ -7,7 +7,6 @@ import {
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AppInfo } from '../../../../app.info';
 import { TrattCreditsComponent } from '../../../component/tratt-credits/tratt-credits.component';
-import { TrattFooterComponent } from '../../../component/tratt-footer/tratt-footer.component';
 
 /**
  * The start page below the rail's upload and record tabs: other ways in
@@ -19,7 +18,7 @@ import { TrattFooterComponent } from '../../../component/tratt-footer/tratt-foot
   templateUrl: './workbench-welcome.component.html',
   styleUrls: ['./workbench-welcome.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, TrattCreditsComponent, TrattFooterComponent],
+  imports: [TranslocoPipe, TrattCreditsComponent],
 })
 export class WorkbenchWelcomeComponent {
   /** The transcription language, named in the UI language. */

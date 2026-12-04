@@ -1,5 +1,6 @@
 <div
   #workbenchGrid
+  role="main"
   class="workbench"
   [class.workbench--welcome]="welcomeLayout()"
   [class.workbench--welcome-changing]="welcomeChanging()"
@@ -746,3 +747,8 @@
     </div>
   }
 </ng-template>
+
+<!-- The start page's footer, beside the main region rather than in it. -->
+@if (welcomeLayout()) {
+  <tratt-footer />
+}

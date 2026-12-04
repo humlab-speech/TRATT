@@ -41,6 +41,8 @@ export class AppComponent
     | undefined;
 
   localOnly = false;
+  /** The current page has its own main region (route data `ownMain`). */
+  ownMain = false;
 
   public get environment(): any {
     return environment;
@@ -90,6 +92,7 @@ export class AppComponent
     this.subscribe(this.router.events, {
       next: () => {
         this.localOnly = !!this.getRouteData('localOnly');
+        this.ownMain = !!this.getRouteData('ownMain');
       },
     });
   }

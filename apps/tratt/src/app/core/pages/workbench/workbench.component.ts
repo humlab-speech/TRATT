@@ -132,6 +132,7 @@ import { describePipeline, languageName } from './pipeline-summary';
 import { runProgress } from './run-progress';
 import { WorkbenchWelcomeIntroComponent } from './workbench-welcome/workbench-welcome-intro.component';
 import { WorkbenchWelcomeComponent } from './workbench-welcome/workbench-welcome.component';
+import { TrattFooterComponent } from '../../component/tratt-footer/tratt-footer.component';
 
 /**
  * How long the move between the start page and the workbench takes: the
@@ -147,6 +148,7 @@ const WELCOME_CHANGE_MS = 600;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     HumlabLogoComponent,
+    TrattFooterComponent,
     TrattDropzoneComponent,
     BundleListComponent,
     PaneSplitterComponent,

@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import {
   afterEach,
   beforeEach,
@@ -431,6 +433,18 @@ describe('WorkbenchComponent', () => {
 
       expect(() => component.onUseRecording(file)).not.toThrow();
     });
+  });
+
+  it('keeps the footer beside the main region, not inside it', () => {
+    const html = readFileSync(
+      join(__dirname, 'workbench.component.html'),
+      'utf8',
+    );
+    const main = html.indexOf('role="main"');
+    const footer = html.indexOf('<tratt-footer />');
+    expect(main).toBeGreaterThan(-1);
+    // after the main element has closed: the last top-level block
+    expect(html.slice(0, footer)).toMatch(/\n<\/div>\n[\s\S]*@if \(welcomeLayout\(\)\) \{\n  $/);
   });
 
   it('mounts tratt-recording-panel in the template', () => {

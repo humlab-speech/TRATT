@@ -35,14 +35,14 @@ body {
   background-color: var(--tratt-surface-page);
 }
 
-main.tratt-main,
-main.tratt-main > .container-fluid {
+div.tratt-main,
+div.tratt-main > .container-fluid {
   // allow shrinking so routed pages stay inside the viewport (body clips)
   flex-shrink: 1;
   min-height: 0;
 }
 
-main {
+.tratt-main {
   -webkit-box-flex: 1;
   -ms-flex: 1 0 auto;
   flex: 1 0 auto;
@@ -52,7 +52,7 @@ main {
 }
 
 @media (max-width: 400px) {
-  main .container {
+  .tratt-main .container {
     padding-left: 0;
     padding-right: 0;
   }
