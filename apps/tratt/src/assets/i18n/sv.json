@@ -1125,6 +1125,7 @@
     "object": "Transkriptionsobjekt"
   },
   "a11y": {
+    "choose files": "Välj filer",
     "editor heading": "Transkriptionsredigerare",
     "format": "Format",
     "notes": "Anmärkningar",

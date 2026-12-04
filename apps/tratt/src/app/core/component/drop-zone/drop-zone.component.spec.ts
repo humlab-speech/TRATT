@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import { describe, expect, it } from '@jest/globals';
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -20,6 +21,14 @@ const tdScss = readFileSync(
 
 describe('DropZoneComponent drag-over state', () => {
   function setup() {
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: {} },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
     const fixture = TestBed.createComponent(DropZoneComponent);
     fixture.detectChanges();
     const zone: HTMLElement = fixture.nativeElement.querySelector('.dropzone');

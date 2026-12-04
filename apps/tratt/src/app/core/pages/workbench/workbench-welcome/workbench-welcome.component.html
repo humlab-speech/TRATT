@@ -98,6 +98,7 @@
 <input
   #fileInput
   type="file"
+  [attr.aria-label]="'a11y.choose files' | transloco"
   multiple
   hidden
   (change)="onFilesPicked($event)"

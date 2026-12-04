@@ -23,6 +23,7 @@
         #fileinput
         (change)="onFileChange($event)"
         class="fileinput"
+        [attr.aria-label]="'a11y.choose files' | transloco"
         multiple
         style="display: none"
         type="file"

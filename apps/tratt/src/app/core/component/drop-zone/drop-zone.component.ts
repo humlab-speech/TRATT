@@ -9,6 +9,7 @@ import {
   signal,
   ViewChild,
 } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { SessionFile } from '../../obj/SessionFile';
 
 /** Browsers report a zip as application/zip, application/x-zip-compressed, or nothing at all. */
@@ -20,7 +21,7 @@ export function isZipFile(file: Pick<File, 'name' | 'type'>): boolean {
   selector: 'tratt-drop-zone',
   templateUrl: './drop-zone.component.html',
   styleUrls: ['./drop-zone.component.scss'],
-  imports: [NgStyle],
+  imports: [TranslocoPipe, NgStyle],
 })
 export class DropZoneComponent implements OnInit {
   @Input()
