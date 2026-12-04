@@ -81,11 +81,12 @@ export class ShortcutService {
     // Escape if the event is still unconsumed when its next animation frame
     // runs, so every dialog (however it set `keyboard`) lost the key. Only
     // Escape inside a dialog is filtered: every other shortcut, and Escape
-    // everywhere else, keeps working exactly as before.
+    // everywhere else, keeps working exactly as before. Native <dialog>s
+    // need the same: preventDefault() stops their own Escape.
     hotkeys.filter = (event) =>
       event.key !== 'Escape' ||
       !(event.target instanceof Element) ||
-      !event.target.closest('ngb-modal-window');
+      !event.target.closest('ngb-modal-window, dialog[open]');
 
     const registerItems = (group: ShortcutGroup, isGeneral: boolean) => {
       for (const item of group.items) {
