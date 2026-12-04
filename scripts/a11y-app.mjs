@@ -123,7 +123,7 @@ for (const theme of themes) {
   for (const [path, sentinel, inApp] of [
     ['/', 'h1'],
     ['/login', '.tratt-footer'],
-    ['/help-tools', 'h2'],
+    ['/help-tools', 'h1'],
     ['/news', 'h1, h2'],
     ['/features', '.card'],
     ['/404', '.tratt-page h1'],

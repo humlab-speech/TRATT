@@ -1125,6 +1125,7 @@
     "object": "Transkriptionsobjekt"
   },
   "a11y": {
+    "editor heading": "Transkriptionsredigerare",
     "format": "Format",
     "notes": "Anmärkningar",
     "validation messages": "Valideringsmeddelanden",

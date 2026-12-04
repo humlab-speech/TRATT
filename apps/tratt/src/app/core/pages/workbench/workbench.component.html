@@ -4,6 +4,11 @@
   [class.workbench--welcome]="welcomeLayout()"
   [class.workbench--welcome-changing]="welcomeChanging()"
 >
+  @if (!welcomeLayout()) {
+    <!-- The start page's heading is folded away here. -->
+    <h1 class="visually-hidden">{{ 'a11y.editor heading' | transloco }}</h1>
+  }
+
   <!-- A native dialog, not NgbModal: its content exists while it is
        closed, and the two settings components must stay mounted — they
        restore the remembered choices (persistKey) and hand them to the

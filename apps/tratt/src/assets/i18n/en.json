@@ -1189,6 +1189,7 @@
     "object": "Transcript object"
   },
   "a11y": {
+    "editor heading": "Transcription editor",
     "format": "Format",
     "notes": "Notes",
     "validation messages": "Validation messages",
