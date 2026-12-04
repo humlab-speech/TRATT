@@ -13,29 +13,30 @@ differ and both are given.
 | Keys | Action |
 | --- | --- |
 | **Alt + 8** | Open the Shortcuts window |
-| **Alt + 9** | Open the Guidelines window |
 | **Alt + 0** | Open the Overview window |
+| **Shift + Alt + 1** / **2** / **3** | Send the transcript with one, two or three stars |
+| **F6** / **Shift + F6** | Leave the text field: to the page content / the header. In a window: to its bottom / top buttons |
 
 ---
 
 ## Audio playback
 
-These work in every editor. In the Linear Editor the lower (loupe) display has its
-own set; see below.
+For the 2D-Editor and the Dictaphone Editor. The Linear Editor differs; see below.
 
-| Keys | Action |
-| --- | --- |
-| **Tab** | Play / pause |
-| **Esc** | Stop |
-| **Shift + Backspace** | Jump back to the last playback start position |
-| **Shift + Tab** | Step back in time (re-hear the last moment) |
+| Keys | Action | Where |
+| --- | --- | --- |
+| **Shift + Space** | Play / pause | Transcript field and elsewhere, but not in other text fields |
+| **Tab** | Play / pause | Only while typing in the transcript field |
+| **Shift + Tab** | Step back in time (re-hear the last moment) | Only while typing in the transcript field |
+| **Shift + Backspace** | Jump back to the last playback start position | Transcript field and elsewhere |
+| **Esc** | Stop | Outside the transcript field and the transcription window |
 
 ---
 
 ## On the waveform
 
-Available in the 2D-Editor and the Linear Editor, with the mouse over the signal and
-no text field focused.
+Available in the 2D-Editor and the Linear Editor, with the mouse over the signal, or
+keyboard focus on it.
 
 | Keys | Action |
 | --- | --- |
@@ -59,8 +60,9 @@ no text field focused.
 | **Alt + ←** | Save and open the previous transcription unit |
 | **Alt + ↓** | Save and close the window |
 | **Ctrl + S** / **Cmd + S** | Cycle this unit's speaker label |
-| **Tab**, **Esc**, **Shift + Backspace**, **Shift + Tab** | Playback, as above |
-| **Shift + Space** | Play / pause, also while typing |
+| **Shift + Space**, **Tab** | Play / pause |
+| **Shift + Tab** | Step back in time |
+| **Shift + Backspace** | Jump back to the last playback start position |
 
 ---
 
@@ -93,10 +95,10 @@ shows the truth.
 
 | | Upper (overview) | Lower (loupe) |
 | --- | --- | --- |
-| Play / pause | **Tab** | **Shift + Space** |
-| Stop | **Esc** | **Esc** |
-| Back to last position | **Shift + Backspace** | **Shift + Enter** |
-| Step back in time | **Shift + Tab** | **Shift + Alt + Backspace** |
+| Play / pause | **Tab** (in the transcript field) | **Shift + Space** |
+| Stop | **Esc** (outside the transcript field) | **Esc** (outside the transcript field) |
+| Back to last position | **Shift + Backspace** | **Shift + Enter** (outside the transcript field) |
+| Step back in time | **Shift + Tab** (in the transcript field) | **Shift + Alt + Backspace** |
 
 ---
 
@@ -104,4 +106,4 @@ shows the truth.
 
 Everything above is reference. Day to day it is:
 
-**Enter** to open a unit · **Tab** to hear it · **Alt + →** to save and move on.
+**Enter** to open a unit · **Shift + Space** to hear it · **Alt + →** to save and move on.

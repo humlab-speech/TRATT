@@ -371,6 +371,8 @@
       "step4": "Klik op de \"HERLADEN\" knop hieronder."
     },
     "shortcuts": {
+      "add boundary": "Grens van transcriptie-eenheid invoegen",
+      "playback note": "Tab en Shift + Tab werken alleen terwijl u in het transcriptieveld typt. Esc stopt het afspelen daar en in het transcriptievenster niet.",
       "2D-Editor": "Snelkoppelingen van de 2D-editor",
       "audioplayer": "Sneltoetsen voor audiospeler",
       "close_save": "Venster opslaan en sluiten",

@@ -562,6 +562,8 @@
       "check transcription": "Byt till TRN-Editor och kontrollera din transkript."
     },
     "shortcuts": {
+      "add boundary": "Infoga enhetsgräns",
+      "playback note": "Tabb och Skift + Tabb fungerar bara medan du skriver i transkriptionsfältet. Esc stoppar inte uppspelningen där eller i transkriptionsfönstret.",
       "2D-Editor": "Genvägar för 2D-Editor",
       "2D-Editor audio": "Genvägar för ljuduppspelning på flödeslinjevisningen",
       "2D-Editor viewer": "Genvägar för flödeslinjevisningen",
@@ -608,7 +610,7 @@
       "stop playback": "Stoppa uppspelning",
       "switch to": "Växla till {{editor}}",
       "texteditor": "Textredigerare",
-      "transcribe segment": "Transkriberingsenhet",
+      "transcribe segment": "Transkribera enhet",
       "transcription": "Transkription",
       "transcription window": "Transkriptionsfönster",
       "undo": "Ångra sista åtgärd",

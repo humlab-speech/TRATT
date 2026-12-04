@@ -113,7 +113,7 @@ Three rules catch people out:
 
 ## Guidelines
 
-**Alt + 9**, or **Guidelines** in the toolbar, opens the transcription conventions
+**Guidelines** in the toolbar opens the transcription conventions
 for the project: spelling and punctuation rules, and the meaning of every marker
 with examples.
 

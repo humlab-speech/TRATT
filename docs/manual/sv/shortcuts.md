@@ -13,30 +13,31 @@ skiljer sig och båda anges.
 | Tangenter | Åtgärd |
 | --- | --- |
 | **Alt + 8** | Öppna genvägsfönstret |
-| **Alt + 9** | Öppna riktlinjefönstret |
 | **Alt + 0** | Öppna Översikt |
+| **Skift + Alt + 1** / **2** / **3** | Skicka transkriptet med en, två eller tre stjärnor |
+| **F6** / **Skift + F6** | Lämna textfältet: till sidans innehåll / sidhuvudet. I ett fönster: till knapparna nederst / överst |
 
 
 ---
 
 ## Ljuduppspelning
 
-Dessa fungerar i alla vyer. I Linjär vy har den nedre visningen (luppen) en egen
-uppsättning, se nedan.
+För 2D Vy och Diktafon-vyn. Linjär vy skiljer sig, se nedan.
 
-| Tangenter | Åtgärd |
-| --- | --- |
-| **Tabb** | Spela / pausa |
-| **Esc** | Stoppa |
-| **Skift + Backsteg** | Hoppa tillbaka till senaste startläge för uppspelning |
-| **Skift + Tabb** | Stega tillbaka i tid (hör det sista ögonblicket igen) |
+| Tangenter | Åtgärd | Var |
+| --- | --- | --- |
+| **Skift + Blanksteg** | Spela / pausa | I transkriptionsfältet och utanför, men inte i andra textfält |
+| **Tabb** | Spela / pausa | Bara medan du skriver i transkriptionsfältet |
+| **Skift + Tabb** | Stega tillbaka i tid (hör det sista ögonblicket igen) | Bara medan du skriver i transkriptionsfältet |
+| **Skift + Backsteg** | Hoppa tillbaka till senaste startläge för uppspelning | I transkriptionsfältet och utanför |
+| **Esc** | Stoppa | Utanför transkriptionsfältet och transkriptionsfönstret |
 
 ---
 
 ## På vågformen
 
-Finns i 2D Vy och Linjär vy, med musen över signalen och utan att något textfält
-har fokus.
+Finns i 2D Vy och Linjär vy, med musen över signalen eller med
+tangentbordsfokus på den.
 
 | Tangenter | Åtgärd |
 | --- | --- |
@@ -60,8 +61,9 @@ har fokus.
 | **Alt + ←** | Spara och öppna föregående transkriptionsenhet |
 | **Alt + ↓** | Spara och stäng fönstret |
 | **Ctrl + S** / **Cmd + S** | Växla enhetens talaretikett |
-| **Tabb**, **Esc**, **Skift + Backsteg**, **Skift + Tabb** | Uppspelning, som ovan |
-| **Skift + Blanksteg** | Spela / pausa, även medan du skriver |
+| **Skift + Blanksteg**, **Tabb** | Spela / pausa |
+| **Skift + Tabb** | Stega tillbaka i tid |
+| **Skift + Backsteg** | Hoppa tillbaka till senaste startläge för uppspelning |
 
 ---
 
@@ -95,10 +97,10 @@ visar alltid sanningen.
 
 | | Övre (överblick) | Nedre (lupp) |
 | --- | --- | --- |
-| Spela / pausa | **Tabb** | **Skift + Blanksteg** |
-| Stoppa | **Esc** | **Esc** |
-| Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** |
-| Stega tillbaka i tid | **Skift + Tabb** | **Skift + Alt + Backsteg** |
+| Spela / pausa | **Tabb** (i transkriptionsfältet) | **Skift + Blanksteg** |
+| Stoppa | **Esc** (utanför transkriptionsfältet) | **Esc** (utanför transkriptionsfältet) |
+| Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** (utanför transkriptionsfältet) |
+| Stega tillbaka i tid | **Skift + Tabb** (i transkriptionsfältet) | **Skift + Alt + Backsteg** |
 
 ---
 
@@ -106,5 +108,5 @@ visar alltid sanningen.
 
 Allt ovan är referens. I det dagliga arbetet är det:
 
-**Enter** för att öppna en enhet · **Tabb** för att höra den · **Alt + →** för att
+**Enter** för att öppna en enhet · **Skift + Blanksteg** för att höra den · **Alt + →** för att
 spara och gå vidare.

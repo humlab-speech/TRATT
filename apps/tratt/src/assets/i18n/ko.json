@@ -371,6 +371,8 @@
       "step4": "아래의 \"다시 로드\" 버튼을 클릭하십시오."
     },
     "shortcuts": {
+      "add boundary": "전사 단위 경계 추가",
+      "playback note": "Tab과 Shift + Tab은 전사 입력란에 입력하는 동안에만 작동합니다. 입력란과 전사 창에서는 Esc로 재생이 멈추지 않습니다.",
       "2D-Editor": "하단에 표시되는 신호의 단축키",
       "audioplayer": "오디오 플레이어 단축키",
       "close_save": "저장 후 창 닫기",

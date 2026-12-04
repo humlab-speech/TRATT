@@ -272,7 +272,10 @@ export class TwoDEditorComponent
     name: 'transcription window',
     enabled: false,
     items: [
-      ...this.audioShortcuts.items.map((a) => ({ ...a, callback: undefined })),
+      // Esc never reaches the shortcut layer inside a dialog: don't list it.
+      ...this.audioShortcuts.items
+        .filter((a) => a.name !== 'stop')
+        .map((a) => ({ ...a, callback: undefined })),
       {
         name: 'jump_left',
         keys: {

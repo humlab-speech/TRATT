@@ -36,7 +36,7 @@ enhets text under.
 
 1. **Hovra** över enheten du vill åt och tryck **Enter**. Transkriptionsfönstret
    öppnas sedan med just den enhetens ljud och text.
-2. **Tabb** spelar och pausar. **Esc** stoppar. **Skift + Backsteg** hoppar
+2. **Skift + Blanksteg** eller **Tabb** spelar och pausar. **Skift + Backsteg** hoppar
    tillbaka dit uppspelningen senast startade. **Skift + Tabb** stegar tillbaka
    en halv sekund så att du kan höra de sista orden igen. Att spela en enhet i
    ungefär 0,2 s markerar också dess transkription som
@@ -162,7 +162,7 @@ svenska gränssnittet, eftersom riktlinjefilen ännu inte är översatt:
 Markörerna, deras symboler och genvägar kommer från projektets Riktlinjefil, så en
 installation som konfigurerats för ett visst projekt kan visa en annan uppsättning.
 Vad din installation faktiskt använder syns alltid i verktygsraden och under
-**Riktlinjer** (**Alt + 9**). För närvarande finns det inget sätt att skapa nya riktlinjer.
+**Riktlinjer**. För närvarande finns det inget sätt att skapa nya riktlinjer.
 
 ---
 

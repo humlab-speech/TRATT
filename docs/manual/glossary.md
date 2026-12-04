@@ -17,7 +17,7 @@ into ordinary language.
 | **Linked tier** | A tier whose boundaries are kept in sync with another tier's. Translation tiers work this way. |
 | **Speaker label** | A name attached to a transcription unit saying who is talking. Shown as a coloured badge. |
 | **Marker** | A symbol standing for something that is not a word: a pause, a noise, an unintelligible passage. |
-| **Guidelines** | The project's transcription conventions: spelling and punctuation rules, and what each marker means. **Alt + 9**. |
+| **Guidelines** | The project's transcription conventions: spelling and punctuation rules, and what each marker means. |
 | **Annotation** | The whole transcript: all tiers, units, text, markers and speakers. What AnnotJSON stores. |
 | **AnnotJSON** | Tratt's own file format. The only export that preserves everything. |
 | **Diarization** / **Speaker separation** | Working out who spoke when, without knowing who anybody is. |

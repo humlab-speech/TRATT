@@ -626,6 +626,8 @@
       "check transcription": "Switch to TRN-Editor and check your transcript."
     },
     "shortcuts": {
+      "add boundary": "Add transcription unit boundary",
+      "playback note": "Tab and Shift + Tab work only while you are typing in the transcript field. Esc does not stop playback there or in the transcription window.",
       "2D-Editor": "Shortcuts of the 2D-Editor",
       "2D-Editor audio": "Shortcuts for audio playback on the multi-line signal display",
       "2D-Editor viewer": "Shortcuts for the multi-line signal display",

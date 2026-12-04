@@ -75,7 +75,7 @@ To correct a unit:
 
 1. Move the mouse over it and press **Enter**. A window opens showing just that
    unit's audio and its text.
-2. Press **Tab** to play it, **Tab** again to pause, **Esc** to stop.
+2. Press **Shift + Space** to play it, and again to pause.
 3. Fix the text.
 4. Press **Alt + →** to save and move to the next unit, or **Alt + ↓** to save and
    close the window.

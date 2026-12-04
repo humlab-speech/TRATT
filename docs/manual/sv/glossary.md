@@ -18,7 +18,7 @@ engelska texten inom parentes.
 | **Länkad nivå** (*linked tier*) | En nivå vars gränser hålls i takt med en annan nivås. Översättningsnivåer fungerar så. |
 | **Talaretikett** | Ett namn kopplat till en transkriptionsenhet som säger vem som talar. Visas som en färgad bricka. |
 | **Markör** | En symbol som står för något som inte är ord: en paus, ett ljud, ett oförståeligt parti. |
-| **Riktlinjer** | Projektets transkriptionskonventioner: stavnings- och skiljeteckensregler, och vad varje markör betyder. **Alt + 9**. |
+| **Riktlinjer** | Projektets transkriptionskonventioner: stavnings- och skiljeteckensregler, och vad varje markör betyder. |
 | **Annotering** | Hela transkriptet: alla nivåer, enheter, text, markörer och talare. Det AnnotJSON lagrar. |
 | **AnnotJSON** | Tratts eget filformat. Den enda exporten som bevarar allt. |
 | **Diarisering** / **talarseparation** | Att räkna ut vem som talade när, utan att veta vem någon är. |

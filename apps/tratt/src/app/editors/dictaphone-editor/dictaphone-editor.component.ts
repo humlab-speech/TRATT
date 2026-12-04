@@ -157,6 +157,7 @@ export class DictaphoneEditorComponent
         name: 'play_pause',
         keys: {
           mac: 'TAB',
+          pc: 'TAB',
         },
         title: 'play pause',
         focusonly: false,
@@ -176,6 +177,7 @@ export class DictaphoneEditorComponent
         name: 'stop',
         keys: {
           mac: 'ESC',
+          pc: 'ESC',
         },
         title: 'stop playback',
         focusonly: false,
@@ -185,6 +187,7 @@ export class DictaphoneEditorComponent
         name: 'step_backward',
         keys: {
           mac: 'SHIFT + BACKSPACE',
+          pc: 'SHIFT + BACKSPACE',
         },
         title: 'step backward',
         focusonly: false,
@@ -194,6 +197,7 @@ export class DictaphoneEditorComponent
         name: 'step_backwardtime',
         keys: {
           mac: 'SHIFT + TAB',
+          pc: 'SHIFT + TAB',
         },
         title: 'step backward time',
         focusonly: false,

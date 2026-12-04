@@ -35,7 +35,7 @@ lines with each unit's text underneath.
 
 1. **Hover** the unit you want and press **Enter**. The transcription then window opens
    with just that unit's audio and text.
-2. **Tab** plays and pauses. **Esc** stops. **Shift + Backspace** jumps back to
+2. **Shift + Space** or **Tab** plays and pauses. **Shift + Backspace** jumps back to
    where playback last started. The keys **Shift + Tab** steps back half a second so
    you can re-hear the last words. Playing a unit for about 0.2 s also marks its
    transcription as [verified](checking-your-work.md#verified-transcriptions).
@@ -155,7 +155,7 @@ field and each has a shortcut:
 Markers, their symbols, and their shortcuts come from the project's guidelines file,
 so an installation configured for a particular project may show a different set.
 What your installation actually uses is always visible in the toolbar and in
-**Guidelines** (**Alt + 9**).
+**Guidelines**.
 
 ---
 

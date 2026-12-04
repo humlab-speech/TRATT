@@ -371,6 +371,8 @@
       "step4": "Clicca sul bottone \"RICARICA\" in basso."
     },
     "shortcuts": {
+      "add boundary": "Inserisci un confine di unità di trascrizione",
+      "playback note": "Tab e Maiusc + Tab funzionano solo mentre si scrive nel campo di trascrizione. Esc non ferma la riproduzione lì né nella finestra di trascrizione.",
       "2D-Editor": "Scorciatoie dell'editor 2D",
       "audioplayer": "Scorciatoie player audio",
       "close_save": "Salva & chiudi finestra",

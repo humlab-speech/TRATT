@@ -117,7 +117,7 @@ Tratt följer tre regler som man bör vara införstådd med:
 
 ## Riktlinjer
 
-**Alt + 9**, eller **Riktlinjer** i verktygsraden, öppnar
+**Riktlinjer** i verktygsraden öppnar
 transkriptionskonventionerna för projektet: stavnings- och skiljeteckensregler,
 och betydelsen av varje markör med exempel.
 

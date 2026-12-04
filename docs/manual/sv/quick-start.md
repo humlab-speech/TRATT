@@ -77,8 +77,7 @@ Så här rättar du en enhet:
 
 1. För muspekaren över den och tryck **Enter**. Ett fönster öppnas med just den
    enhetens ljud och text.
-2. Tryck **Tabb** för att spela upp, **Tabb** igen för att pausa, **Esc** för att
-   stoppa.
+2. Tryck **Skift + Blanksteg** för att spela upp, och igen för att pausa.
 3. Rätta texten.
 4. Tryck **Alt + →** för att spara och gå till nästa enhet, eller **Alt + ↓**
    för att spara och stänga fönstret.

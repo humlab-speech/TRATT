@@ -39,7 +39,7 @@ the marker toolbar, and a text field.
 
 ![The transcription window over the 2D-Editor](../assets/visp_tratt_popup_editor_audio_only.png)
 
-- **Tab** / **Esc** play, pause and stop. Playing the unit for about 0.2 s marks
+- **Shift + Space** or **Tab** play and pause. Playing the unit for about 0.2 s marks
   it [verified](checking-your-work.md#verified-transcriptions).
 - **Alt + ←** and **Alt + →** save and step to the previous or next unit; this is
   the fastest way through a file.
@@ -60,9 +60,10 @@ A player and a single text field. It does not show a waveform, and also no bound
 only want to type. It may also be the gentlest starting point for someone who has never
 used an annotation tool.
 
-Playback keys are the same as in the other editors: **Tab** play/pause, **Esc** stop,
-**Shift + Backspace** back to the last start position, **Shift + Tab** step back in
-time. In the Dictaphone Editor, **Shift + Space** also plays and pauses.
+Playback keys are the same as in the 2D-Editor: **Shift + Space** play/pause,
+**Shift + Backspace** back to the last start position. While typing, **Tab** also
+plays and pauses and **Shift + Tab** steps back in time. **Esc** stops when the
+cursor is outside the text field.
 
 ---
 
@@ -80,10 +81,10 @@ while listening to the other:
 
 | | Upper (overview) display | Lower (zoomed) display |
 | --- | --- | --- |
-| Play / pause | **Tab** | **Shift + Space** |
-| Stop | **Esc** | **Esc** |
-| Back to last position | **Shift + Backspace** | **Shift + Enter** |
-| Step back in time | **Shift + Tab** | **Shift + Alt + Backspace** |
+| Play / pause | **Tab** (in the transcript field) | **Shift + Space** |
+| Stop | **Esc** (outside the transcript field) | **Esc** (outside the transcript field) |
+| Back to last position | **Shift + Backspace** | **Shift + Enter** (outside the transcript field) |
+| Step back in time | **Shift + Tab** (in the transcript field) | **Shift + Alt + Backspace** |
 
 Boundary keys (**S**, **A**, **C**, **D**, **Enter**) work on whichever display the
 mouse is over.

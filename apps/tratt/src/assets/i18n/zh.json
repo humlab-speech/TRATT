@@ -371,6 +371,8 @@
       "step4": "点击下面的“重新加载”。"
     },
     "shortcuts": {
+      "add boundary": "添加转写单元边界",
+      "playback note": "Tab 和 Shift + Tab 仅在转写文本框中输入时有效。在文本框和转写窗口中，Esc 不会停止播放。",
       "2D-Editor": "全景信号编辑器的快捷键",
       "audioplayer": "音频播放器快捷键",
       "close_save": "保存并关闭窗口",

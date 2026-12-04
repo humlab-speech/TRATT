@@ -530,6 +530,8 @@
       "check transcription": "Wechsle zu dem TRN-Editor und überprüfe dein Transkript."
     },
     "shortcuts": {
+      "add boundary": "Grenze einer Transkriptionseinheit einfügen",
+      "playback note": "Tab und Umschalt + Tab funktionieren nur beim Schreiben im Transkriptfeld. Esc stoppt die Wiedergabe dort und im Transkriptionsfenster nicht.",
       "2D-Editor": "Tastenkombinationen des 2D-Editors",
       "2D-Editor audio": "Tastenkombinationen für die Audiowiedergabe des mehrzeiligen Signaldisplays",
       "2D-Editor viewer": "Tastenkombinationen für das mehrzeilige Signaldisplay",

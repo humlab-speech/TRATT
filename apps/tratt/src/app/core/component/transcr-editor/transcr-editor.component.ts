@@ -1707,7 +1707,6 @@ export class TranscrEditorComponent
         pc: 'ALT + S',
       },
       title: 'add boundary',
-      label: 'add boundary',
       callback: this.addBoundary,
       focusonly: true,
     });
@@ -1715,9 +1714,9 @@ export class TranscrEditorComponent
       name: 'undo',
       keys: {
         mac: 'CMD + Z',
-        pc: 'CTR + Z',
+        pc: 'CTRL + Z',
       },
-      title: 'redo',
+      title: 'undo',
       focusonly: true,
       callback: this.onRedoUndo,
     });

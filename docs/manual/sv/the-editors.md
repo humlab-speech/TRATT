@@ -39,7 +39,7 @@ markörraden och ett textfält.
 
 ![Transkriptionsfönstret över 2D Vy](../../assets/visp_tratt_popup_editor_audio_only.png)
 
-- **Tabb** / **Esc** spelar, pausar och stoppar. Att spela enheten i ungefär 0,2 s
+- **Skift + Blanksteg** eller **Tabb** spelar och pausar. Att spela enheten i ungefär 0,2 s
   markerar den som [verifierad](checking-your-work.md#verified-transcriptions).
 - **Alt + ←** och **Alt + →** sparar och stegar till föregående eller nästa
   enhet, snabbaste vägen genom en fil.
@@ -60,11 +60,10 @@ En spelare och ett enda textfält. Den visar ingen vågform och inga gränser.
 bara vill skriva. Den kan också vara den mildaste starten för någon som aldrig använt
 ett annoteringsverktyg.
 
-Uppspelningstangenterna är desamma som i de andra vyerna: **Tabb** spela/pausa, **Esc** stoppa,
-**Skift + Backsteg** tillbaka till senaste startläge, **Skift + Tabb** stega
-tillbaka i tid.
-
-I diktafoneditorn spelar och pausar även **Skift + Blanksteg**.
+Uppspelningstangenterna är desamma som i 2D Vy: **Skift + Blanksteg** spela/pausa,
+**Skift + Backsteg** tillbaka till senaste startläge. Medan du skriver spelar och
+pausar även **Tabb**, och **Skift + Tabb** stegar tillbaka i tid. **Esc** stoppar
+när markören är utanför textfältet.
 
 ---
 
@@ -83,10 +82,10 @@ den ena medan du lyssnar på den andra:
 
 | | Övre (överblick) | Nedre (förstorad) |
 | --- | --- | --- |
-| Spela / pausa | **Tabb** | **Skift + Blanksteg** |
-| Stoppa | **Esc** | **Esc** |
-| Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** |
-| Stega tillbaka i tid | **Skift + Tabb** | **Skift + Alt + Backsteg** |
+| Spela / pausa | **Tabb** (i transkriptionsfältet) | **Skift + Blanksteg** |
+| Stoppa | **Esc** (utanför transkriptionsfältet) | **Esc** (utanför transkriptionsfältet) |
+| Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** (utanför transkriptionsfältet) |
+| Stega tillbaka i tid | **Skift + Tabb** (i transkriptionsfältet) | **Skift + Alt + Backsteg** |
 
 Gränstangenterna (**S**, **A**, **C**, **D**, **Enter**) verkar på den visning
 musen befinner sig över.
