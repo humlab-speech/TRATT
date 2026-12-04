@@ -6,6 +6,11 @@ import {
   OnInit,
 } from '@angular/core';
 
+/** A key drawn as an icon, with its name for screen readers (WCAG 1.1.1). */
+function drawnKey(openIcon: string, name: string) {
+  return `${openIcon} aria-hidden="true"></i><span class="visually-hidden">${name}</span>`;
+}
+
 @Component({
   selector: 'tratt-shortcut',
   templateUrl: './shortcut.component.html',
@@ -40,7 +45,7 @@ export class ShortcutComponent implements OnInit {
       if (i < splitted.length - 1) {
         this.parts.push({
           type: 'separator',
-          content: '<i class="fa-solid fa-plus"></i>',
+          content: drawnKey('<i class="fa-solid fa-plus"', '+'),
         });
       }
     }
@@ -57,28 +62,28 @@ export class ShortcutComponent implements OnInit {
       switch (g1) {
         case 'ARROWUP':
         case 'UP':
-          return '<i class="fa-solid fa-arrow-up"></i>';
+          return drawnKey('<i class="fa-solid fa-arrow-up"', 'Up arrow');
         case 'ARROWLEFT':
         case 'LEFT':
-          return '<i class="fa-solid fa-arrow-left"></i>';
+          return drawnKey('<i class="fa-solid fa-arrow-left"', 'Left arrow');
         case 'ARROWRIGHT':
         case 'RIGHT':
-          return '<i class="fa-solid fa-arrow-right"></i>';
+          return drawnKey('<i class="fa-solid fa-arrow-right"', 'Right arrow');
         case 'ARROWDOWN':
         case 'DOWN':
-          return '<i class="fa-solid fa-arrow-down"></i>';
+          return drawnKey('<i class="fa-solid fa-arrow-down"', 'Down arrow');
         case 'STRG':
           return 'strg';
         case 'CMD':
-          return '⌘';
+          return '<span aria-hidden="true">⌘</span><span class="visually-hidden">Command</span>';
         case 'ENTER':
-          return '<i class="fa-solid fa-rotate-left"></i>';
+          return drawnKey('<i class="fa-solid fa-rotate-left"', 'Enter');
         case 'BACKSPACE':
-          return '<i class="fa-solid fa-delete-left"></i>';
+          return drawnKey('<i class="fa-solid fa-delete-left"', 'Backspace');
         case 'TAB':
-          return '<i class="fa-solid fa-indent"></i>';
+          return drawnKey('<i class="fa-solid fa-indent"', 'Tab');
         case 'SHIFT':
-          return '<i class="fa-solid fa-arrow-up"></i>';
+          return drawnKey('<i class="fa-solid fa-arrow-up"', 'Shift');
         default:
           return g1.toLowerCase();
       }

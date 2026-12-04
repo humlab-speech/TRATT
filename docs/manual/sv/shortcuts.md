@@ -8,6 +8,12 @@ skiljer sig och båda anges.
 
 ---
 
+> **Ändrade tangenter:** **Tabb** och **Skift + Tabb** styr inte längre uppspelningen.
+> Använd **Skift + Blanksteg** för att spela och pausa, och **Skift + Alt + Backsteg**
+> för att stega tillbaka i tid. **F6** behövs inte längre för att lämna textfältet.
+
+---
+
 ## Var som helst under transkribering
 
 | Tangenter | Åtgärd |

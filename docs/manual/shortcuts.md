@@ -8,6 +8,12 @@ differ and both are given.
 
 ---
 
+> **Changed keys:** **Tab** and **Shift + Tab** no longer control playback. Use
+> **Shift + Space** to play and pause, and **Shift + Alt + Backspace** to step back in
+> time. **F6** is no longer needed to leave the text field.
+
+---
+
 ## Anywhere while transcribing
 
 | Keys | Action |
