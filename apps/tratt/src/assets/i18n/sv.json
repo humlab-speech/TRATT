@@ -1125,6 +1125,9 @@
     "object": "Transkriptionsobjekt"
   },
   "a11y": {
+    "tier name": "Namn på nivå {{ n }}",
+    "select tier": "Välj nivå {{ n }}: {{ name }}",
+    "duplicate tier": "Duplicera nivån",
     "transcript field": "Transkriptionstext",
     "font": "Typsnitt",
     "highlighting": "Markering",

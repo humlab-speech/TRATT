@@ -1189,6 +1189,9 @@
     "object": "Transcript object"
   },
   "a11y": {
+    "tier name": "Name of tier {{ n }}",
+    "select tier": "Select tier {{ n }}: {{ name }}",
+    "duplicate tier": "Duplicate tier",
     "transcript field": "Transcript text",
     "font": "Font",
     "highlighting": "Highlighting",

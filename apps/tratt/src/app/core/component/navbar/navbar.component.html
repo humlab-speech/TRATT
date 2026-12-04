@@ -236,6 +236,10 @@
                             type="button"
                             class="btn btn-link p-0 text-start"
                             (click)="selectLevel(i)"
+                            [attr.aria-label]="
+                              'a11y.select tier'
+                                | transloco: { n: i + 1, name: level.name }
+                            "
                           >
                             {{ i + 1 }}:
                           </button>
@@ -249,6 +253,9 @@
                             (blur)="onLevelNameLeave($event, i)"
                             maxlength="100"
                             type="text"
+                            [attr.aria-label]="
+                              'a11y.tier name' | transloco: { n: i + 1 }
+                            "
                             value="{{ level.name }}"
                             style="width: 100%"
                           />
@@ -259,14 +266,15 @@
                                 font-size: 0.65rem;
                                 margin-top: 2px;
                                 display: inline-block;
+                                white-space: normal;
+                                text-align: start;
                               "
-                              [title]="'a11y.linked tier' | transloco"
                             >
                               <i
                                 class="fa-solid fa-link"
                                 aria-hidden="true"
                               ></i>
-                              {{ 'a11y.linked' | transloco }}
+                              {{ 'a11y.linked tier' | transloco }}
                             </span>
                           }
                         </td>
@@ -290,32 +298,52 @@
                             </button>
                           }
                           @if (level.type === annotJSONType.SEGMENT) {
-                            <i
-                              class="fa-solid fa-clone"
-                              (mousedown)="onLevelDuplicateClick(i)"
-                              style="margin-left: 3px; cursor: pointer"
-                            ></i>
+                            <button
+                              type="button"
+                              class="btn btn-link p-0"
+                              (click)="onLevelDuplicateClick(i)"
+                              [title]="'a11y.duplicate tier' | transloco"
+                              [attr.aria-label]="
+                                'a11y.duplicate tier' | transloco
+                              "
+                            >
+                              <i
+                                class="fa-solid fa-clone"
+                                aria-hidden="true"
+                              ></i>
+                            </button>
                           }
                           @if ($any(level).linkedToLevelId) {
-                            <i
-                              class="fa-solid fa-language"
-                              (mousedown)="onTranslateLinkedClick(level)"
-                              style="margin-left: 3px; cursor: pointer"
+                            <button
+                              type="button"
+                              class="btn btn-link p-0"
+                              (click)="onTranslateLinkedClick(level)"
                               [title]="
                                 'modal.translate linked level.icon title'
                                   | transloco
                               "
-                            ></i>
-                            <i
-                              class="fa-solid fa-link"
-                              (mousedown)="onDetachLinkedClick(level)"
-                              style="margin-left: 3px; cursor: pointer"
+                              [attr.aria-label]="
+                                'modal.translate linked level.icon title'
+                                  | transloco
+                              "
+                            >
+                              <i
+                                class="fa-solid fa-language"
+                                aria-hidden="true"
+                              ></i>
+                            </button>
+                            <button
+                              type="button"
+                              class="btn btn-link p-0"
+                              (click)="onDetachLinkedClick(level)"
                               [title]="'a11y.detach tier' | transloco"
-                              role="button"
-                              tabindex="0"
                               [attr.aria-label]="'a11y.detach tier' | transloco"
-                              (keydown.enter)="onDetachLinkedClick(level)"
-                            ></i>
+                            >
+                              <i
+                                class="fa-solid fa-link"
+                                aria-hidden="true"
+                              ></i>
+                            </button>
                           }
                         </td>
                       </tr>
