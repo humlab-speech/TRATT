@@ -53,7 +53,6 @@
             type="button"
             (click)="onTimeFormatChange(timeFormat)"
             class="dropdown-item"
-            role="menuitem"
           >
             {{ timeFormat }}
           </button>
@@ -142,7 +141,6 @@
         <div class="col-sm-10">
           <div class="btn-group" ngbDropdown>
             <button
-              aria-controls="dropdown-basic"
               class="btn btn-info btn-raised btn-sm"
               ngbDropdownToggle
               style="width: 100%"
@@ -150,19 +148,13 @@
             >
               {{ tableOptions.divider.name }} ({{ tableOptions.divider.value }})
             </button>
-            <ul
-              ngbDropdownMenu
-              aria-labelledby="button-basic"
-              id="dropdown-basic3"
-              role="menu"
-              style="cursor: pointer"
-            >
+            <ul ngbDropdownMenu style="cursor: pointer">
               @for (divider of tableOptions.selection.dividers; track divider) {
-                <li role="menuitem">
+                <li>
                   <button
                     type="button"
+                    ngbDropdownItem
                     (click)="onDividerClick(divider.value)"
-                    class="dropdown-item"
                   >
                     {{ divider.name }} ({{ divider.value }})
                   </button>
@@ -181,7 +173,6 @@
         <div class="col-sm-10">
           <div class="btn-group" ngbDropdown>
             <button
-              aria-controls="dropdown-basic"
               class="btn btn-info btn-raised btn-sm"
               ngbDropdownToggle
               style="width: 100%"
@@ -189,22 +180,16 @@
             >
               {{ tableOptions.fileExtension }}
             </button>
-            <ul
-              ngbDropdownMenu
-              aria-labelledby="button-basic"
-              class="dropdown-menu"
-              role="menu"
-              style="cursor: pointer"
-            >
+            <ul ngbDropdownMenu class="dropdown-menu" style="cursor: pointer">
               @for (
                 extension of tableOptions.selection.extension;
                 track extension
               ) {
-                <li role="menuitem">
+                <li>
                   <button
                     type="button"
+                    ngbDropdownItem
                     (click)="onExtensionClick(extension)"
-                    class="dropdown-item"
                   >
                     {{ extension }}
                   </button>

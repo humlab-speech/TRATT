@@ -11,6 +11,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   NgbDropdown,
+  NgbDropdownItem,
   NgbDropdownMenu,
   NgbDropdownToggle,
 } from '@ng-bootstrap/ng-bootstrap';
@@ -63,6 +64,7 @@ export interface TableColumn {
     NgbDropdown,
     NgbDropdownToggle,
     NgbDropdownMenu,
+    NgbDropdownItem,
     FormsModule,
     NgStyle,
     CdkDropList,
@@ -73,9 +75,7 @@ export interface TableColumn {
 })
 export class TableConfiguratorComponent implements OnInit {
   @Input() columns: TableColumn[] = [];
-  @Input() annotation!: TrattAnnotation<
-    TrattAnnotationSegment
-  >;
+  @Input() annotation!: TrattAnnotation<TrattAnnotationSegment>;
   @Input() options = {};
   @Input() currentLevelID!: number;
   @Input() view: 'expert' | 'easy' = 'easy';

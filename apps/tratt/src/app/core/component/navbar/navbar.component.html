@@ -203,12 +203,10 @@
               <div
                 ngbDropdownMenu
                 class="dropdown-menu dropdown dropdown-primary dropdown-menu-right rounded rounded-3 rounded py-0"
-                role="menu"
                 style="min-width: 300px"
                 (click)="$event.stopPropagation()"
                 (keydown.enter)="$event.stopPropagation()"
                 (keydown.space)="$event.stopPropagation()"
-                tabindex="0"
               >
                 <table class="w-100">
                   <tbody>
@@ -391,12 +389,10 @@
               <div
                 ngbDropdownMenu
                 class="dropdown-menu dropdown dropdown-primary dropdown-menu-right rounded rounded-3 py-0"
-                role="menu"
                 style="min-width: 280px"
                 (click)="$event.stopPropagation()"
                 (keydown.enter)="$event.stopPropagation()"
                 (keydown.space)="$event.stopPropagation()"
-                tabindex="0"
                 aria-labelledby="tratt-speakers-title"
               >
                 <!-- Says what the list is, even while it is empty. -->
@@ -506,7 +502,6 @@
               <li
                 class="nav-item dropdown"
                 ngbDropdown
-                [container]="'body'"
                 display="dynamic"
                 placement="bottom-end"
               >
@@ -518,8 +513,8 @@
                 </button>
                 <div
                   ngbDropdownMenu
+                  style="min-width: 20rem"
                   class="dropdown-menu dropdown dropdown-primary dropdown-menu-right"
-                  role="menu"
                 >
                   <table class="table table-sm table-striped info-menu">
                     @if (
@@ -894,7 +889,6 @@
             <li
               class="nav-item dropdown"
               ngbDropdown
-              [container]="'body'"
               display="dynamic"
               placement="bottom-end"
             >
@@ -907,7 +901,6 @@
               <div
                 ngbDropdownMenu
                 class="dropdown-menu dropdown dropdown-primary dropdown-menu-right"
-                role="menu"
               >
                 <a class="dropdown-item">
                   <i class="fa-solid fa-circle-user"></i>
@@ -986,7 +979,6 @@
           <li
             class="nav-item dropdown"
             ngbDropdown
-            [container]="'body'"
             display="dynamic"
             placement="bottom-end"
           >
@@ -1011,7 +1003,6 @@
             <div
               ngbDropdownMenu
               class="dropdown-menu dropdown dropdown-primary dropdown-menu-right"
-              role="menu"
             >
               @if (settService.appSettings !== undefined) {
                 @for (
@@ -1024,9 +1015,12 @@
                     class="dropdown-item"
                   >
                     {{ item | uppercase }}
-                    <span class="text-muted ms-1" style="font-size: 0.8rem">{{
-                      nativeLanguageName(item)
-                    }}</span>
+                    <span
+                      class="text-muted ms-1"
+                      style="font-size: 0.8rem"
+                      [attr.lang]="item"
+                      >{{ nativeLanguageName(item) }}</span
+                    >
                   </button>
                 }
               }
