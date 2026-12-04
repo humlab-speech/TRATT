@@ -8,3 +8,9 @@ h5 {
   margin-bottom: 20px;
   display: inline-block;
 }
+
+// WCAG 1.4.1: links inside running text differ by more than colour.
+.modal-body li a,
+.modal-body p a {
+  text-decoration: underline;
+}

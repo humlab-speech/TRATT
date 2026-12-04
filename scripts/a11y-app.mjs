@@ -128,7 +128,7 @@ for (const theme of themes) {
     ['/features', '.card'],
     ['/404', '.tratt-page h1'],
     // guarded routes redirect on a cold load: reach them through the router
-    ['/test', 'h2', true],
+    ['/test', 'h1', true],
   ]) {
     await scenario(`route ${path}`, async (label) => {
       const page = await newPage();
