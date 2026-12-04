@@ -60,6 +60,7 @@ no text field focused.
 | **Alt + ↓** | Save and close the window |
 | **Ctrl + S** / **Cmd + S** | Cycle this unit's speaker label |
 | **Tab**, **Esc**, **Shift + Backspace**, **Shift + Tab** | Playback, as above |
+| **Shift + Space** | Play / pause, also while typing |
 
 ---
 
@@ -95,7 +96,7 @@ shows the truth.
 | Play / pause | **Tab** | **Shift + Space** |
 | Stop | **Esc** | **Esc** |
 | Back to last position | **Shift + Backspace** | **Shift + Enter** |
-| Step back in time | **Shift + Tab** | **Shift + \*** |
+| Step back in time | **Shift + Tab** | **Shift + Alt + Backspace** |
 
 ---
 

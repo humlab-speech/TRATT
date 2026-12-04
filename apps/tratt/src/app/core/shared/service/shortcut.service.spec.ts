@@ -76,7 +76,7 @@ describe('Tab shortcut scope (WCAG 2.1.2)', () => {
 });
 
 describe('Shift+Space shortcut', () => {
-  it('fires from the waveform but not while typing', () => {
+  it('fires from the waveform and the transcript editor, not other text fields', () => {
     let n = 0;
     const service = new ShortcutService();
     service.registerShortcutGroup({
@@ -108,6 +108,11 @@ describe('Shift+Space shortcut', () => {
     expect(n).toBe(1);
     press(input);
     expect(n).toBe(1);
+    const editor = document.body.appendChild(document.createElement('div'));
+    editor.setAttribute('contenteditable', 'true');
+    press(editor);
+    expect(n).toBe(2);
+    editor.remove();
     service.destroy();
     wave.remove();
     input.remove();

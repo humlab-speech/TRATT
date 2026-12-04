@@ -163,6 +163,16 @@ export class DictaphoneEditorComponent
         callback: this.onAudioPlayerPlay,
       },
       {
+        name: 'play_pause_shift_space',
+        keys: {
+          mac: 'SHIFT + SPACE',
+          pc: 'SHIFT + SPACE',
+        },
+        title: 'play pause',
+        focusonly: false,
+        callback: this.onAudioPlayerPlay,
+      },
+      {
         name: 'stop',
         keys: {
           mac: 'ESC',

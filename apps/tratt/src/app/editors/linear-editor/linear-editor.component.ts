@@ -365,8 +365,9 @@ export class LinearEditorComponent
       {
         name: 'step_backwardtime',
         keys: {
-          mac: 'SHIFT + *',
-          pc: 'SHIFT + *',
+          // Never bind '*': hotkeys-js reads it as "any key", bare Shift included.
+          mac: 'SHIFT + ALT + BACKSPACE',
+          pc: 'SHIFT + ALT + BACKSPACE',
         },
         title: 'step backward time',
         focusonly: false,

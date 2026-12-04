@@ -62,7 +62,7 @@ used an annotation tool.
 
 Playback keys are the same as in the other editors: **Tab** play/pause, **Esc** stop,
 **Shift + Backspace** back to the last start position, **Shift + Tab** step back in
-time.
+time. In the Dictaphone Editor, **Shift + Space** also plays and pauses.
 
 ---
 
@@ -83,7 +83,7 @@ while listening to the other:
 | Play / pause | **Tab** | **Shift + Space** |
 | Stop | **Esc** | **Esc** |
 | Back to last position | **Shift + Backspace** | **Shift + Enter** |
-| Step back in time | **Shift + Tab** | **Shift + \*** |
+| Step back in time | **Shift + Tab** | **Shift + Alt + Backspace** |
 
 Boundary keys (**S**, **A**, **C**, **D**, **Enter**) work on whichever display the
 mouse is over.

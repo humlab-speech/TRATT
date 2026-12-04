@@ -64,6 +64,8 @@ Uppspelningstangenterna är desamma som i de andra vyerna: **Tabb** spela/pausa,
 **Skift + Backsteg** tillbaka till senaste startläge, **Skift + Tabb** stega
 tillbaka i tid.
 
+I diktafoneditorn spelar och pausar även **Skift + Blanksteg**.
+
 ---
 
 ## Linjär vy
@@ -84,7 +86,7 @@ den ena medan du lyssnar på den andra:
 | Spela / pausa | **Tabb** | **Skift + Blanksteg** |
 | Stoppa | **Esc** | **Esc** |
 | Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** |
-| Stega tillbaka i tid | **Skift + Tabb** | **Skift + \*** |
+| Stega tillbaka i tid | **Skift + Tabb** | **Skift + Alt + Backsteg** |
 
 Gränstangenterna (**S**, **A**, **C**, **D**, **Enter**) verkar på den visning
 musen befinner sig över.

@@ -61,6 +61,7 @@ har fokus.
 | **Alt + ↓** | Spara och stäng fönstret |
 | **Ctrl + S** / **Cmd + S** | Växla enhetens talaretikett |
 | **Tabb**, **Esc**, **Skift + Backsteg**, **Skift + Tabb** | Uppspelning, som ovan |
+| **Skift + Blanksteg** | Spela / pausa, även medan du skriver |
 
 ---
 
@@ -97,7 +98,7 @@ visar alltid sanningen.
 | Spela / pausa | **Tabb** | **Skift + Blanksteg** |
 | Stoppa | **Esc** | **Esc** |
 | Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** |
-| Stega tillbaka i tid | **Skift + Tabb** | **Skift + \*** |
+| Stega tillbaka i tid | **Skift + Tabb** | **Skift + Alt + Backsteg** |
 
 ---
 

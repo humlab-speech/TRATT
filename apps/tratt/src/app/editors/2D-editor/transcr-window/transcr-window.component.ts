@@ -606,6 +606,11 @@ export class TranscrWindowComponent
     );
     this.shortcutsService.overwriteCallback(
       'transcription window',
+      'play_pause_shift_space',
+      this.onAudioPlayPause,
+    );
+    this.shortcutsService.overwriteCallback(
+      'transcription window',
       'stop',
       this.onStopAudio,
     );

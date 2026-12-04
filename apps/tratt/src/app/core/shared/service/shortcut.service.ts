@@ -101,8 +101,13 @@ export class ShortcutService {
           if (isTab && !focusIsInEditor(kEvent.target)) {
             return;
           }
-          // Shift+Space must stay a typeable space in text fields.
-          if (isShiftSpace && isTextEntry(kEvent.target)) {
+          // Shift+Space plays from the waveform and the transcript editor; in
+          // other text fields it stays a typeable space.
+          if (
+            isShiftSpace &&
+            isTextEntry(kEvent.target) &&
+            !focusIsInEditor(kEvent.target)
+          ) {
             return;
           }
           const groups = isGeneral ? this._generalShortcuts : this._groups;
