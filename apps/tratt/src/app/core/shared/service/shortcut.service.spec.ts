@@ -61,6 +61,13 @@ describe('Tab shortcut scope (WCAG 2.1.2)', () => {
     expect(calls).toEqual([]);
     expect(press(editable).defaultPrevented).toBe(true);
     expect(calls).toEqual(['play']);
+    const toolbar = document.body.appendChild(document.createElement('div'));
+    toolbar.innerHTML =
+      '<div class="jodit-container"><div class="jodit-toolbar__box"><select></select></div></div>';
+    expect(press(toolbar.querySelector('select')!).defaultPrevented).toBe(
+      false,
+    );
+    toolbar.remove();
 
     service.destroy();
     button.remove();

@@ -1125,6 +1125,9 @@
     "object": "Transkriptionsobjekt"
   },
   "a11y": {
+    "transcript field": "Transkriptionstext",
+    "font": "Typsnitt",
+    "highlighting": "Markering",
     "leave editor": "Lämna textfältet",
     "editor exit hint": "F6 lämnar textfältet",
     "leave editor mac": "På de flesta bärbara Mac-datorer håller du även ned fn.",

@@ -63,6 +63,22 @@ import { ValidationPopoverComponent } from './validation-popover/validation-popo
 
 type TranscrEditorMarker = TrattGuidelines['markers'][number];
 
+/** A toolbar item that is a `span` to Jodit and a button to everyone else. */
+function makeKeyboardButton(element: HTMLElement, label: string) {
+  element.setAttribute('role', 'button');
+  // Keep what is printed on the button in its name (WCAG 2.5.3).
+  const printed = element.textContent?.replace(/\s+/g, ' ').trim();
+  element.setAttribute('aria-label', printed || label);
+  element.tabIndex = 0;
+  element.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.stopPropagation();
+      element.click();
+    }
+  });
+}
+
 @Component({
   selector: 'tratt-transcr-editor',
   templateUrl: './transcr-editor.component.html',
@@ -744,6 +760,8 @@ export class TranscrEditorComponent
     getContent: () => string | HTMLElement,
     events?: {
       onClick?: (event: MouseEvent, button: HTMLElement) => void;
+      /** Accessible name; the content alone is icon-only on narrow screens. */
+      label?: string;
     },
     hotkeys?: string,
   ): IControlType<IJodit | IViewBased | IFileBrowser, IToolbarButton> {
@@ -784,6 +802,7 @@ export class TranscrEditorComponent
               button.addEventListener('click', (event: MouseEvent) => {
                 events!.onClick!(event, button);
               });
+              makeKeyboardButton(button, events.label ?? tooltip);
             }
           } else {
             button.appendChild(content);
@@ -848,6 +867,7 @@ export class TranscrEditorComponent
         return content;
       },
       {
+        label: marker.button_text,
         onClick: () => {
           // invoke insertText method with 'hello' on editor module.
           this.insertMarker(marker.code, marker.icon!);
@@ -951,13 +971,15 @@ export class TranscrEditorComponent
 
       content = this.highlightingEnabled
         ? `<img src="assets/img/components/transcr-editor/highlightingEnabled.jpg"
-         class="btn-icon highlight-button me-1" style="height:15px;"/>`
+         class="btn-icon highlight-button me-1" style="height:15px;" alt=""/>`
         : `<img src="assets/img/components/transcr-editor/highlightingDisbled.jpg"
-         class="btn-icon highlight-button me-1" style="height:15px;"/>`;
+         class="btn-icon highlight-button me-1" style="height:15px;" alt=""/>`;
       return content;
     };
-    return this.createButton('highlight', 'enable highlighting', getContent, {
-      onClick: (event, button) => {
+    const label = this.langService.translate('a11y.highlighting');
+    return this.createButton('highlight', label, getContent, {
+      label,
+      onClick: (_event, button) => {
         if (!this.wysiwyg || !this.toolbar) {
           return;
         }
@@ -969,7 +991,8 @@ export class TranscrEditorComponent
           this.startRecurringHighlight();
         }
 
-        (event.target! as HTMLElement).outerHTML = getContent();
+        button.innerHTML = getContent();
+        button.setAttribute('aria-pressed', String(this._highlightingEnabled));
       },
     });
   }
@@ -1004,6 +1027,10 @@ export class TranscrEditorComponent
       selection.appendChild(createOption('Times New Roman'));
       selection.appendChild(createOption('Verdana'));
       selection.style.fontSize = '0.85rem';
+      selection.setAttribute(
+        'aria-label',
+        this.langService.translate('a11y.font'),
+      );
 
       selection.addEventListener('change', (event) => {
         this.changeFont((event.target as HTMLSelectElement).value, true);
@@ -1011,7 +1038,11 @@ export class TranscrEditorComponent
       return selection;
     };
 
-    return this.createButton('font', 'change font', getContent);
+    return this.createButton(
+      'font',
+      this.langService.translate('a11y.font'),
+      getContent,
+    );
   }
 
   insertBoundary(imgURL: string) {
@@ -1395,16 +1426,19 @@ export class TranscrEditorComponent
         );
         if (!this.easymode) {
           content =
-            `<img src="assets/img/components/transcr-editor/boundary.png" class="btn-icon me-1" alt="boundary_img"/> ` +
+            `<img src="assets/img/components/transcr-editor/boundary.png" class="btn-icon me-1" alt=""/> ` +
             `<span class="btn-description d-none d-md-inline">${boundaryLabel}</span>` +
             `<span class="btn-shortcut d-none d-lg-inline"> ` +
             `[ALT + S]</span>`;
         } else {
-          content = `<img src="assets/img/components/transcr-editor/boundary.png" class="btn-icon" alt="boundary_img"/>`;
+          content = `<img src="assets/img/components/transcr-editor/boundary.png" class="btn-icon" alt=""/>`;
         }
         return content;
       },
       {
+        label: this.langService.translate('special_markers.boundary.insert', {
+          type: '',
+        }),
         onClick: () => {
           this.markerClick.emit('boundary');
           this.insertBoundary(
@@ -1757,7 +1791,19 @@ export class TranscrEditorComponent
     const jodit = (instance ?? this.joditComponent?.jodit) as
       | { editor?: HTMLElement }
       | undefined;
-    jodit?.editor?.setAttribute('aria-describedby', this.exitHintId);
+    const editable = jodit?.editor;
+    if (!editable) {
+      return;
+    }
+    editable.setAttribute('role', 'textbox');
+    editable.setAttribute('aria-multiline', 'true');
+    editable.setAttribute(
+      'aria-label',
+      this.langService.translate('a11y.transcript field'),
+    );
+    editable.setAttribute('aria-describedby', this.exitHintId);
+    // Jodit leaves it at -1: Tab could never reach the text field.
+    editable.tabIndex = 0;
   }
 
   onAfterInit = (instance?: ThemableJodit) => {

@@ -6,7 +6,12 @@ const EDITOR_SELECTOR = '[contenteditable], .transcr-editor, .jodit-container';
 
 function focusIsInEditor(target: EventTarget | null): boolean {
   // body = nothing focused: Tab must start the page's tab order, not play.
-  return target instanceof Element && !!target.closest(EDITOR_SELECTOR);
+  // The editor's toolbar buttons and font list keep Tab for moving on.
+  return (
+    target instanceof Element &&
+    !target.closest('.jodit-toolbar__box') &&
+    !!target.closest(EDITOR_SELECTOR)
+  );
 }
 
 function focusTargetForF6(event: KeyboardEvent): HTMLElement | null {

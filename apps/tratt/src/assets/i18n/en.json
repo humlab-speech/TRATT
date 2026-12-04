@@ -1189,6 +1189,9 @@
     "object": "Transcript object"
   },
   "a11y": {
+    "transcript field": "Transcript text",
+    "font": "Font",
+    "highlighting": "Highlighting",
     "leave editor": "Leave the text field",
     "editor exit hint": "F6 leaves the text field",
     "leave editor mac": "On most Mac laptops, hold fn as well.",
