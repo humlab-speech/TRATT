@@ -113,6 +113,7 @@
 
 .bundle-list__item-btn {
   flex: 1;
+  min-block-size: 1.5rem;
   // Keep a readable stub of the filename even when a running row's status
   // pill ("Transcribing 42%") and stop button take most of the width.
   min-width: 4rem;
