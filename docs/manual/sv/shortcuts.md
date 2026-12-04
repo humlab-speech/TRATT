@@ -15,7 +15,6 @@ skiljer sig och båda anges.
 | **Alt + 8** | Öppna genvägsfönstret |
 | **Alt + 0** | Öppna Översikt |
 | **Skift + Alt + 1** / **2** / **3** | Skicka transkriptet med en, två eller tre stjärnor |
-| **F6** / **Skift + F6** | Lämna textfältet: till sidans innehåll / sidhuvudet. I ett fönster: till knapparna nederst / överst |
 
 
 ---
@@ -27,8 +26,7 @@ För 2D Vy och Diktafon-vyn. Linjär vy skiljer sig, se nedan.
 | Tangenter | Åtgärd | Var |
 | --- | --- | --- |
 | **Skift + Blanksteg** | Spela / pausa | I transkriptionsfältet och utanför, men inte i andra textfält |
-| **Tabb** | Spela / pausa | Bara medan du skriver i transkriptionsfältet |
-| **Skift + Tabb** | Stega tillbaka i tid (hör det sista ögonblicket igen) | Bara medan du skriver i transkriptionsfältet |
+| **Skift + Alt + Backsteg** | Stega tillbaka i tid (hör det sista ögonblicket igen) | I transkriptionsfältet och utanför |
 | **Skift + Backsteg** | Hoppa tillbaka till senaste startläge för uppspelning | I transkriptionsfältet och utanför |
 | **Esc** | Stoppa | Utanför transkriptionsfältet och transkriptionsfönstret |
 
@@ -61,8 +59,8 @@ tangentbordsfokus på den.
 | **Alt + ←** | Spara och öppna föregående transkriptionsenhet |
 | **Alt + ↓** | Spara och stäng fönstret |
 | **Ctrl + S** / **Cmd + S** | Växla enhetens talaretikett |
-| **Skift + Blanksteg**, **Tabb** | Spela / pausa |
-| **Skift + Tabb** | Stega tillbaka i tid |
+| **Skift + Blanksteg** | Spela / pausa |
+| **Skift + Alt + Backsteg** | Stega tillbaka i tid |
 | **Skift + Backsteg** | Hoppa tillbaka till senaste startläge för uppspelning |
 
 ---
@@ -97,10 +95,10 @@ visar alltid sanningen.
 
 | | Övre (överblick) | Nedre (lupp) |
 | --- | --- | --- |
-| Spela / pausa | **Tabb** (i transkriptionsfältet) | **Skift + Blanksteg** |
+| Spela / pausa | **Skift + Blanksteg** (övre visningen i fokus) | **Skift + Blanksteg** |
 | Stoppa | **Esc** (utanför transkriptionsfältet) | **Esc** (utanför transkriptionsfältet) |
 | Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** (utanför transkriptionsfältet) |
-| Stega tillbaka i tid | **Skift + Tabb** (i transkriptionsfältet) | **Skift + Alt + Backsteg** |
+| Stega tillbaka i tid | **Skift + Alt + Backsteg** (övre visningen i fokus) | **Skift + Alt + Backsteg** |
 
 ---
 

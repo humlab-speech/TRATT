@@ -217,17 +217,6 @@ export class TwoDEditorComponent
       {
         name: 'play_pause',
         keys: {
-          mac: 'TAB',
-          pc: 'TAB',
-        },
-        title: 'play pause',
-        focusonly: false,
-        callback: this.onAudioPlayPause,
-      },
-      {
-        // Tab only plays inside text editors (WCAG 2.1.2); this works from the waveform.
-        name: 'play_pause_shift_space',
-        keys: {
           mac: 'SHIFT + SPACE',
           pc: 'SHIFT + SPACE',
         },
@@ -258,8 +247,8 @@ export class TwoDEditorComponent
       {
         name: 'step_backwardtime',
         keys: {
-          mac: 'SHIFT + TAB',
-          pc: 'SHIFT + TAB',
+          mac: 'SHIFT + ALT + BACKSPACE',
+          pc: 'SHIFT + ALT + BACKSPACE',
         },
         title: 'step backward time',
         focusonly: false,

@@ -5,30 +5,12 @@ import hotkeys, { HotkeysEvent } from 'hotkeys-js';
 const EDITOR_SELECTOR = '[contenteditable], .transcr-editor, .jodit-container';
 
 function focusIsInEditor(target: EventTarget | null): boolean {
-  // body = nothing focused: Tab must start the page's tab order, not play.
-  // The editor's toolbar buttons and font list keep Tab for moving on.
+  // The editor's toolbar buttons and font list are not the text field.
   return (
     target instanceof Element &&
     !target.closest('.jodit-toolbar__box') &&
     !!target.closest(EDITOR_SELECTOR)
   );
-}
-
-function focusTargetForF6(event: KeyboardEvent): HTMLElement | null {
-  const dialog = (event.target as Element | null)?.closest?.(
-    'ngb-modal-window',
-  );
-  if (dialog) {
-    const header = dialog.querySelector<HTMLElement>('.modal-header button');
-    return event.shiftKey
-      ? header
-      : (dialog.querySelector<HTMLElement>(
-          '.modal-footer button:not(:disabled)',
-        ) ?? header);
-  }
-  return event.shiftKey
-    ? document.querySelector<HTMLElement>('header a, header button')
-    : document.getElementById('main-content');
 }
 
 function isTextEntry(target: EventTarget | null): boolean {
@@ -93,14 +75,8 @@ export class ShortcutService {
         const hotkeyString = Array.from(new Set([item.keys.mac, item.keys.pc]))
           .filter((a) => a !== undefined)
           .join(',');
-        const isTab = /\btab\b/i.test(hotkeyString);
         const isShiftSpace = /\bspace\b/i.test(hotkeyString);
         hotkeys(hotkeyString, (kEvent, hEvent) => {
-          // WCAG 2.1.2: Tab only plays/pauses while focus is in a text editor;
-          // on any other control (incl. the waveform) it keeps moving focus.
-          if (isTab && !focusIsInEditor(kEvent.target)) {
-            return;
-          }
           // Shift+Space plays from the waveform and the transcript editor; in
           // other text fields it stays a typeable space.
           if (
@@ -125,15 +101,6 @@ export class ShortcutService {
     for (const group of this._groups) {
       registerItems(group, false);
     }
-
-    // WCAG 2.1.2: way out of the editors, whose Tab is a shortcut. Listed in
-    // the shortcuts dialog and hinted at the editor itself.
-    // F6 moves focus to the page content, Shift+F6 to the header; inside a
-    // dialog they move to its footer and header buttons and never leave it.
-    hotkeys('f6,shift+f6', (event) => {
-      event.preventDefault();
-      focusTargetForF6(event)?.focus();
-    });
 
     for (const group of this._generalShortcuts) {
       registerItems(group, true);

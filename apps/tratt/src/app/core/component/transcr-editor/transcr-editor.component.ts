@@ -97,7 +97,7 @@ export class TranscrEditorComponent
   implements OnChanges, AfterViewInit, OnInit, OnDestroy
 {
   private static nextId = 0;
-  readonly exitHintId = `editor-exit-hint-${TranscrEditorComponent.nextId++}`;
+  readonly labelId = `transcript-field-${TranscrEditorComponent.nextId++}`;
 
   @Output() loaded: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Output() onkeyup: EventEmitter<KeyboardEvent> =
@@ -1796,8 +1796,7 @@ export class TranscrEditorComponent
     }
     editable.setAttribute('role', 'textbox');
     editable.setAttribute('aria-multiline', 'true');
-    editable.setAttribute('aria-labelledby', `${this.exitHintId}-label`);
-    editable.setAttribute('aria-describedby', this.exitHintId);
+    editable.setAttribute('aria-labelledby', this.labelId);
     // Jodit leaves it at -1: Tab could never reach the text field.
     editable.tabIndex = 0;
   }

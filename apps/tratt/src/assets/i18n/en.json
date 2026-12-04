@@ -627,7 +627,7 @@
     },
     "shortcuts": {
       "add boundary": "Add transcription unit boundary",
-      "playback note": "Tab and Shift + Tab work only while you are typing in the transcript field. Esc does not stop playback there or in the transcription window.",
+      "playback note": "Tab and Shift + Tab always move between controls. Shift + Space plays and pauses, also while typing in the transcript field. In the Linear Editor, Shift + Space and Shift + Alt + Backspace act on the upper display while it has keyboard focus, otherwise on the lower one. Esc does not stop playback in the transcript field or the transcription window.",
       "2D-Editor": "Shortcuts of the 2D-Editor",
       "2D-Editor audio": "Shortcuts for audio playback on the multi-line signal display",
       "2D-Editor viewer": "Shortcuts for the multi-line signal display",
@@ -1209,9 +1209,6 @@
     "transcript field": "Transcript text",
     "font": "Font",
     "highlighting": "Highlighting",
-    "leave editor": "Leave the text field",
-    "editor exit hint": "F6 leaves the text field",
-    "leave editor mac": "On most Mac laptops, hold fn as well.",
     "linked": "linked",
     "linked tier": "Linked tier — boundaries follow the source",
     "detach tier": "Detach — make this tier standalone",

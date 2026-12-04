@@ -106,7 +106,7 @@ Tratt följer tre regler som man bör vara införstådd med:
   källnivån vald verifieras inte enheterna i en översättningsnivå. Du måste byta nivå och
   lyssna igen för att verifiera dessa.
 - **Hovringsförhandsvisningar räknas inte som uppspelning.** När pekaren förs över vågformen spelas
-  korta bläddringsbitar. Denna uppspelning räknas inte, utan enbart riktig uppspelning (Tabb, ▶, **Toggle play all**)
+  korta bläddringsbitar. Denna uppspelning räknas inte, utan enbart riktig uppspelning (Skift + Blanksteg, ▶, **Toggle play all**)
   markerar en enhet som verifierad.
 - **Ett transkript som importeras utan `⍻`-märken kommer in helt verifierat.** En
   SRT- eller ELAN-fil från ett annat verktyg saknar märkena, så varje enhet är

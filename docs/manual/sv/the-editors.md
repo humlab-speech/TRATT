@@ -39,7 +39,7 @@ markörraden och ett textfält.
 
 ![Transkriptionsfönstret över 2D Vy](../../assets/visp_tratt_popup_editor_audio_only.png)
 
-- **Skift + Blanksteg** eller **Tabb** spelar och pausar. Att spela enheten i ungefär 0,2 s
+- **Skift + Blanksteg** spelar och pausar. Att spela enheten i ungefär 0,2 s
   markerar den som [verifierad](checking-your-work.md#verified-transcriptions).
 - **Alt + ←** och **Alt + →** sparar och stegar till föregående eller nästa
   enhet, snabbaste vägen genom en fil.
@@ -61,8 +61,8 @@ bara vill skriva. Den kan också vara den mildaste starten för någon som aldri
 ett annoteringsverktyg.
 
 Uppspelningstangenterna är desamma som i 2D Vy: **Skift + Blanksteg** spela/pausa,
-**Skift + Backsteg** tillbaka till senaste startläge. Medan du skriver spelar och
-pausar även **Tabb**, och **Skift + Tabb** stegar tillbaka i tid. **Esc** stoppar
+**Skift + Backsteg** tillbaka till senaste startläge, **Skift + Alt + Backsteg** stega
+tillbaka i tid. **Esc** stoppar
 när markören är utanför textfältet.
 
 ---
@@ -82,10 +82,10 @@ den ena medan du lyssnar på den andra:
 
 | | Övre (överblick) | Nedre (förstorad) |
 | --- | --- | --- |
-| Spela / pausa | **Tabb** (i transkriptionsfältet) | **Skift + Blanksteg** |
+| Spela / pausa | **Skift + Blanksteg** (övre visningen i fokus) | **Skift + Blanksteg** |
 | Stoppa | **Esc** (utanför transkriptionsfältet) | **Esc** (utanför transkriptionsfältet) |
 | Tillbaka till senaste läge | **Skift + Backsteg** | **Skift + Enter** (utanför transkriptionsfältet) |
-| Stega tillbaka i tid | **Skift + Tabb** (i transkriptionsfältet) | **Skift + Alt + Backsteg** |
+| Stega tillbaka i tid | **Skift + Alt + Backsteg** (övre visningen i fokus) | **Skift + Alt + Backsteg** |
 
 Gränstangenterna (**S**, **A**, **C**, **D**, **Enter**) verkar på den visning
 musen befinner sig över.

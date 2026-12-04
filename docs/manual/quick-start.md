@@ -80,7 +80,7 @@ To correct a unit:
 4. Press **Alt + →** to save and move to the next unit, or **Alt + ↓** to save and
    close the window.
 
-That loop, Enter, Tab, type, Alt + →, is the basic procedure you need to use in most cases. 
+That loop, Enter, Shift + Space, type, Alt + →, is the basic procedure you need to use in most cases. 
 
 If you need to mark something that is not a word (a pause, laughter, background
 noise, an unintelligible word), use the marker buttons above the text field, or

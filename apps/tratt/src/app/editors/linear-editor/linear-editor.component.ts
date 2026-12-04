@@ -126,17 +126,27 @@ export class LinearEditorComponent
 
   private mousestate = 'initiliazied';
 
+  /**
+   * Playback keys act on the upper display while it has keyboard focus (or
+   * while no unit is open below), otherwise on the lower one.
+   */
+  private playbackDisplay(event: KeyboardEvent) {
+    return !this.audioChunkDown ||
+      (event.target as Element | null)?.closest?.('#viewer')
+      ? 'signaldisplay_top'
+      : 'signaldisplay_down';
+  }
+
   private onAudioPlayPause = (
     keyboardEvent: KeyboardEvent,
     shortcut: Shortcut,
     hotKeyEvent: HotkeysEvent,
-    shortcutGroup: ShortcutGroup,
   ) => {
+    const controlName = this.playbackDisplay(keyboardEvent);
     const currentAudioChunk =
-      shortcutGroup.name === 'signaldisplay_top_audio'
+      controlName === 'signaldisplay_top'
         ? this.audioChunkTop
         : this.audioChunkDown;
-    const controlName = shortcutGroup.name.replace('_audio', '');
 
     if (currentAudioChunk) {
       this.selectedAudioChunk = currentAudioChunk;
@@ -220,13 +230,12 @@ export class LinearEditorComponent
     keyboardEvent: KeyboardEvent,
     shortcut: Shortcut,
     hotKeyEvent: HotkeysEvent,
-    shortcutGroup: ShortcutGroup,
   ) => {
+    const controlName = this.playbackDisplay(keyboardEvent);
     const currentAudioChunk =
-      shortcutGroup.name === 'signaldisplay_top_audio'
+      controlName === 'signaldisplay_top'
         ? this.audioChunkTop
         : this.audioChunkDown;
-    const controlName = shortcutGroup.name.replace('_audio', '');
 
     if (currentAudioChunk) {
       this.selectedAudioChunk = currentAudioChunk;
@@ -286,16 +295,6 @@ export class LinearEditorComponent
     enabled: true,
     items: [
       {
-        name: 'play_pause',
-        keys: {
-          mac: 'TAB',
-          pc: 'TAB',
-        },
-        title: 'play pause',
-        focusonly: false,
-        callback: this.onAudioPlayPause,
-      },
-      {
         name: 'stop',
         keys: {
           mac: 'ESC',
@@ -314,16 +313,6 @@ export class LinearEditorComponent
         title: 'step backward',
         focusonly: false,
         callback: this.onStepBackward,
-      },
-      {
-        name: 'step_backwardtime',
-        keys: {
-          mac: 'SHIFT + TAB',
-          pc: 'SHIFT + TAB',
-        },
-        title: 'step backward time',
-        focusonly: false,
-        callback: this.onStepBackwardTime,
       },
     ],
   };

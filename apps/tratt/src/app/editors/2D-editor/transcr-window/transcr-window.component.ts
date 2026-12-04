@@ -389,8 +389,8 @@ export class TranscrWindowComponent
       {
         name: 'play_pause',
         keys: {
-          mac: 'TAB',
-          pc: 'TAB',
+          mac: 'SHIFT + SPACE',
+          pc: 'SHIFT + SPACE',
         },
         title: 'play pause',
         focusonly: false,
@@ -419,8 +419,8 @@ export class TranscrWindowComponent
       {
         name: 'step_backwardtime',
         keys: {
-          mac: 'SHIFT + TAB',
-          pc: 'SHIFT + TAB',
+          mac: 'SHIFT + ALT + BACKSPACE',
+          pc: 'SHIFT + ALT + BACKSPACE',
         },
         title: 'step backward time',
         focusonly: false,
@@ -602,11 +602,6 @@ export class TranscrWindowComponent
     this.shortcutsService.overwriteCallback(
       'transcription window',
       'play_pause',
-      this.onAudioPlayPause,
-    );
-    this.shortcutsService.overwriteCallback(
-      'transcription window',
-      'play_pause_shift_space',
       this.onAudioPlayPause,
     );
     this.shortcutsService.overwriteCallback(

@@ -563,7 +563,7 @@
     },
     "shortcuts": {
       "add boundary": "Infoga enhetsgräns",
-      "playback note": "Tabb och Skift + Tabb fungerar bara medan du skriver i transkriptionsfältet. Esc stoppar inte uppspelningen där eller i transkriptionsfönstret.",
+      "playback note": "Tabb och Skift + Tabb flyttar alltid mellan reglage. Skift + Blanksteg spelar och pausar, även medan du skriver i transkriptionsfältet. I Linjär vy verkar Skift + Blanksteg och Skift + Alt + Backsteg på den övre visningen när den har tangentbordsfokus, annars på den nedre. Esc stoppar inte uppspelningen i transkriptionsfältet eller i transkriptionsfönstret.",
       "2D-Editor": "Genvägar för 2D-Editor",
       "2D-Editor audio": "Genvägar för ljuduppspelning på flödeslinjevisningen",
       "2D-Editor viewer": "Genvägar för flödeslinjevisningen",
@@ -1145,9 +1145,6 @@
     "transcript field": "Transkriptionstext",
     "font": "Typsnitt",
     "highlighting": "Markering",
-    "leave editor": "Lämna textfältet",
-    "editor exit hint": "F6 lämnar textfältet",
-    "leave editor mac": "På de flesta bärbara Mac-datorer håller du även ned fn.",
     "linked": "länkad",
     "linked tier": "Länkad nivå — gränserna följer källan",
     "detach tier": "Koppla loss — gör nivån fristående",

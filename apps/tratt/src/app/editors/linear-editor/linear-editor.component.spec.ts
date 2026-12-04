@@ -230,3 +230,49 @@ describe('LinearEditorComponent.onSelectionChanged transport target', () => {
     ).toBe(true);
   });
 });
+
+describe('LinearEditorComponent playback keys follow focus', () => {
+  const groups = (c: any) => [
+    ...c.audioShortcutsTopDisplay.items,
+    ...c.audioShortcutsBottomDisplay.items,
+  ];
+
+  it('never binds Tab (WCAG 2.1.2)', () => {
+    const keys = groups(createComponent({ items: [] })).map((a) => a.keys.pc);
+    expect(keys.filter((k) => /\bTAB\b/.test(k))).toEqual([]);
+  });
+
+  it.each([
+    ['play_pause', 'startPlayback'],
+    ['step_backwardtime', 'stepBackwardTime'],
+  ])('%s acts on the upper display only while it has focus', (name, method) => {
+    const component = createComponent({ items: [] }) as any;
+    component.appStorage = { logging: false };
+    const chunk = () => ({ [method]: jest.fn(() => Promise.resolve()) });
+    const top = (component.audioChunkTop = chunk());
+    const down = (component.audioChunkDown = chunk());
+    document.body.innerHTML =
+      '<div id="viewer"><div id="wave"></div></div><div id="text"></div>';
+    const item = component.audioShortcutsBottomDisplay.items.find(
+      (a: any) => a.name === name,
+    );
+    const press = (id: string) =>
+      item.callback(
+        { target: document.getElementById(id) },
+        item,
+        { shortcut: '' },
+        { name: 'signaldisplay_down_audio' },
+      );
+
+    press('wave');
+    expect(top[method]).toHaveBeenCalledTimes(1);
+    expect(down[method]).not.toHaveBeenCalled();
+    press('text');
+    expect(down[method]).toHaveBeenCalledTimes(1);
+    // no unit selected: there is no lower display to play
+    component.audioChunkDown = undefined;
+    press('text');
+    expect(top[method]).toHaveBeenCalledTimes(2);
+    document.body.innerHTML = '';
+  });
+});

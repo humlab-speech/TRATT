@@ -234,8 +234,8 @@ export class TrnEditorComponent
       {
         name: 'play_pause',
         keys: {
-          mac: 'TAB',
-          pc: 'TAB',
+          mac: 'SHIFT + SPACE',
+          pc: 'SHIFT + SPACE',
         },
         title: 'play pause',
         focusonly: true,
@@ -261,8 +261,8 @@ export class TrnEditorComponent
       {
         name: 'step_backwardtime',
         keys: {
-          mac: 'SHIFT + TAB',
-          pc: 'SHIFT + TAB',
+          mac: 'SHIFT + ALT + BACKSPACE',
+          pc: 'SHIFT + ALT + BACKSPACE',
         },
         title: 'step backward time',
         focusonly: true,
@@ -567,9 +567,6 @@ export class TrnEditorComponent
       $event.preventDefault();
       this.saveNewLabel(index, labelCol.innerText);
       labelCol.contentEditable = 'false';
-    } else if ($event.code === 'Tab') {
-      // ignore keys
-      $event.preventDefault();
     }
   }
 

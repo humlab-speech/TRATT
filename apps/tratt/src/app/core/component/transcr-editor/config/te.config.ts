@@ -4,7 +4,6 @@ export class TranscrEditorConfig {
   public disabledKeys = [
     'ENTER',
     'SHIFT + ENTER',
-    'TAB',
     'SHIFT + ALT + 1',
     'SHIFT + ALT + 2',
     'SHIFT + ALT + 3',

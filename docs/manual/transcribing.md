@@ -35,8 +35,8 @@ lines with each unit's text underneath.
 
 1. **Hover** the unit you want and press **Enter**. The transcription then window opens
    with just that unit's audio and text.
-2. **Shift + Space** or **Tab** plays and pauses. **Shift + Backspace** jumps back to
-   where playback last started. The keys **Shift + Tab** steps back half a second so
+2. **Shift + Space** plays and pauses. **Shift + Backspace** jumps back to
+   where playback last started. **Shift + Alt + Backspace** steps back half a second so
    you can re-hear the last words. Playing a unit for about 0.2 s also marks its
    transcription as [verified](checking-your-work.md#verified-transcriptions).
 3. Type. Use markers for anything that is not a word.

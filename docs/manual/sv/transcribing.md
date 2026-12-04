@@ -36,8 +36,8 @@ enhets text under.
 
 1. **Hovra** över enheten du vill åt och tryck **Enter**. Transkriptionsfönstret
    öppnas sedan med just den enhetens ljud och text.
-2. **Skift + Blanksteg** eller **Tabb** spelar och pausar. **Skift + Backsteg** hoppar
-   tillbaka dit uppspelningen senast startade. **Skift + Tabb** stegar tillbaka
+2. **Skift + Blanksteg** spelar och pausar. **Skift + Backsteg** hoppar
+   tillbaka dit uppspelningen senast startade. **Skift + Alt + Backsteg** stegar tillbaka
    en halv sekund så att du kan höra de sista orden igen. Att spela en enhet i
    ungefär 0,2 s markerar också dess transkription som
    [verifierad](checking-your-work.md#verified-transcriptions).

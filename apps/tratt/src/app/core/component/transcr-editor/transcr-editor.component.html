@@ -21,10 +21,7 @@
     class="flex"
   ></ngx-jodit>
   <!-- labelledby, not aria-label: Jodit turns the latter into a hover tooltip -->
-  <span class="visually-hidden" [id]="exitHintId + '-label'">
+  <span class="visually-hidden" [id]="labelId">
     {{ 'a11y.transcript field' | transloco }}
   </span>
-  <div class="editor-exit-hint" [id]="exitHintId">
-    {{ 'a11y.editor exit hint' | transloco }}
-  </div>
 </div>

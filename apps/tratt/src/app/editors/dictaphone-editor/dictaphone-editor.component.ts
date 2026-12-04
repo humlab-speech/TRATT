@@ -156,16 +156,6 @@ export class DictaphoneEditorComponent
       {
         name: 'play_pause',
         keys: {
-          mac: 'TAB',
-          pc: 'TAB',
-        },
-        title: 'play pause',
-        focusonly: false,
-        callback: this.onAudioPlayerPlay,
-      },
-      {
-        name: 'play_pause_shift_space',
-        keys: {
           mac: 'SHIFT + SPACE',
           pc: 'SHIFT + SPACE',
         },
@@ -196,8 +186,8 @@ export class DictaphoneEditorComponent
       {
         name: 'step_backwardtime',
         keys: {
-          mac: 'SHIFT + TAB',
-          pc: 'SHIFT + TAB',
+          mac: 'SHIFT + ALT + BACKSPACE',
+          pc: 'SHIFT + ALT + BACKSPACE',
         },
         title: 'step backward time',
         focusonly: false,

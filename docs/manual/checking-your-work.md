@@ -103,7 +103,7 @@ Three rules catch people out:
   the source tier is selected does not verify the units of a translation tier;
   switch tiers and listen again.
 - **Hover previews do not count.** Moving the pointer over the waveform plays short
-  scrub snippets; only real playback (Tab, ▶, **Toggle play all**) verifies.
+  scrub snippets; only real playback (Shift + Space, ▶, **Toggle play all**) verifies.
 - **A transcript imported without `⍻` marks arrives fully verified.** An SRT or
   ELAN file from another tool has no such marks, so every unit is green from the
   first moment even though nobody here has checked it. See

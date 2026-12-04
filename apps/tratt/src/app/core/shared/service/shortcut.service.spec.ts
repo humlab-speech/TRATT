@@ -25,56 +25,6 @@ describe('ShortcutService.unregisterShortcutGroup scopes removal (C14)', () => {
   });
 });
 
-describe('Tab shortcut scope (WCAG 2.1.2)', () => {
-  const press = (target: HTMLElement) => {
-    const e = new KeyboardEvent('keydown', {
-      key: 'Tab',
-      code: 'Tab',
-      bubbles: true,
-      cancelable: true,
-    });
-    Object.defineProperty(e, 'keyCode', { value: 9 });
-    target.dispatchEvent(e);
-    return e;
-  };
-
-  it('plays only inside a text editor; elsewhere Tab keeps its default', () => {
-    const calls: string[] = [];
-    const service = new ShortcutService();
-    service.registerShortcutGroup({
-      name: 'tab group',
-      enabled: true,
-      items: [
-        {
-          name: 'play_pause',
-          keys: { mac: 'TAB', pc: 'TAB' },
-          title: 'play pause',
-          callback: () => calls.push('play'),
-        },
-      ],
-    } as any);
-    const button = document.body.appendChild(document.createElement('button'));
-    const editable = document.body.appendChild(document.createElement('div'));
-    editable.setAttribute('contenteditable', 'true');
-
-    expect(press(button).defaultPrevented).toBe(false);
-    expect(calls).toEqual([]);
-    expect(press(editable).defaultPrevented).toBe(true);
-    expect(calls).toEqual(['play']);
-    const toolbar = document.body.appendChild(document.createElement('div'));
-    toolbar.innerHTML =
-      '<div class="jodit-container"><div class="jodit-toolbar__box"><select></select></div></div>';
-    expect(press(toolbar.querySelector('select')!).defaultPrevented).toBe(
-      false,
-    );
-    toolbar.remove();
-
-    service.destroy();
-    button.remove();
-    editable.remove();
-  });
-});
-
 describe('Shift+Space shortcut', () => {
   it('fires from the waveform and the transcript editor, not other text fields', () => {
     let n = 0;
@@ -116,37 +66,6 @@ describe('Shift+Space shortcut', () => {
     service.destroy();
     wave.remove();
     input.remove();
-  });
-});
-
-describe('F6 leaves the editor without leaving a dialog (WCAG 2.1.2, 2.4.3)', () => {
-  it('moves to the dialog buttons when pressed inside a dialog', () => {
-    const service = new ShortcutService();
-    service.initShortcuts();
-    document.body.innerHTML = `
-      <main id="main-content" tabindex="-1"></main>
-      <ngb-modal-window>
-        <div class="modal-header"><button id="x"></button></div>
-        <div contenteditable="true" id="ed"></div>
-        <div class="modal-footer"><button id="save"></button></div>
-      </ngb-modal-window>`;
-    const press = (shiftKey: boolean) => {
-      const e = new KeyboardEvent('keydown', {
-        key: 'F6',
-        code: 'F6',
-        shiftKey,
-        bubbles: true,
-        cancelable: true,
-      });
-      Object.defineProperty(e, 'keyCode', { value: 117 });
-      document.getElementById('ed')!.dispatchEvent(e);
-    };
-    press(false);
-    expect(document.activeElement?.id).toBe('save');
-    press(true);
-    expect(document.activeElement?.id).toBe('x');
-    service.destroy();
-    document.body.innerHTML = '';
   });
 });
 

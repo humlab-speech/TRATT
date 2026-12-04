@@ -82,7 +82,7 @@ Så här rättar du en enhet:
 4. Tryck **Alt + →** för att spara och gå till nästa enhet, eller **Alt + ↓**
    för att spara och stänga fönstret.
 
-Den slingan (Enter, Tabb, skriv, Alt + →) är det grundläggande arbetssätt du
+Den slingan (Enter, Skift + Blanksteg, skriv, Alt + →) är det grundläggande arbetssätt du
 kommer att använda i de flesta fall.
 
 Behöver du markera något som inte är ord (en paus, skratt, bakgrundsljud, ett

@@ -15,7 +15,6 @@ differ and both are given.
 | **Alt + 8** | Open the Shortcuts window |
 | **Alt + 0** | Open the Overview window |
 | **Shift + Alt + 1** / **2** / **3** | Send the transcript with one, two or three stars |
-| **F6** / **Shift + F6** | Leave the text field: to the page content / the header. In a window: to its bottom / top buttons |
 
 ---
 
@@ -26,8 +25,7 @@ For the 2D-Editor and the Dictaphone Editor. The Linear Editor differs; see belo
 | Keys | Action | Where |
 | --- | --- | --- |
 | **Shift + Space** | Play / pause | Transcript field and elsewhere, but not in other text fields |
-| **Tab** | Play / pause | Only while typing in the transcript field |
-| **Shift + Tab** | Step back in time (re-hear the last moment) | Only while typing in the transcript field |
+| **Shift + Alt + Backspace** | Step back in time (re-hear the last moment) | Transcript field and elsewhere |
 | **Shift + Backspace** | Jump back to the last playback start position | Transcript field and elsewhere |
 | **Esc** | Stop | Outside the transcript field and the transcription window |
 
@@ -60,8 +58,8 @@ keyboard focus on it.
 | **Alt + ←** | Save and open the previous transcription unit |
 | **Alt + ↓** | Save and close the window |
 | **Ctrl + S** / **Cmd + S** | Cycle this unit's speaker label |
-| **Shift + Space**, **Tab** | Play / pause |
-| **Shift + Tab** | Step back in time |
+| **Shift + Space** | Play / pause |
+| **Shift + Alt + Backspace** | Step back in time |
 | **Shift + Backspace** | Jump back to the last playback start position |
 
 ---
@@ -95,10 +93,10 @@ shows the truth.
 
 | | Upper (overview) | Lower (loupe) |
 | --- | --- | --- |
-| Play / pause | **Tab** (in the transcript field) | **Shift + Space** |
+| Play / pause | **Shift + Space** (upper display focused) | **Shift + Space** |
 | Stop | **Esc** (outside the transcript field) | **Esc** (outside the transcript field) |
 | Back to last position | **Shift + Backspace** | **Shift + Enter** (outside the transcript field) |
-| Step back in time | **Shift + Tab** (in the transcript field) | **Shift + Alt + Backspace** |
+| Step back in time | **Shift + Alt + Backspace** (upper display focused) | **Shift + Alt + Backspace** |
 
 ---
 
