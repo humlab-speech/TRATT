@@ -1110,6 +1110,20 @@
     "hide": "Dölj den vänstra panelen",
     "show": "Visa den vänstra panelen"
   },
+  "statistics modal": {
+    "text": "Transkriptionstext",
+    "name": "Namn",
+    "value": "Värde",
+    "segments": "Antal segment:",
+    "log entries": "Antal loggposter:",
+    "events": "Händelser",
+    "clear events": "Radera händelser",
+    "time": "Tid",
+    "type": "Typ",
+    "target": "Mål",
+    "content": "Innehåll",
+    "object": "Transkriptionsobjekt"
+  },
   "a11y": {
     "linked": "länkad",
     "linked tier": "Länkad nivå — gränserna följer källan",

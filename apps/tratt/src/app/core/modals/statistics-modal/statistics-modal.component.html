@@ -1,6 +1,8 @@
 <div class="modal-content">
   <div class="modal-header">
-    <h5 class="modal-title" id="modal-title">Statistics</h5>
+    <h5 class="modal-title" id="modal-title">
+      {{ 'g.statistics' | transloco }}
+    </h5>
     <button
       type="button"
       class="btn-close"
@@ -11,38 +13,49 @@
     </button>
   </div>
   <div class="modal-body">
-    <h3>Transkriptionstext:</h3>
+    <h6>{{ 'statistics modal.text' | transloco }}</h6>
     <p>
       {{ annotationStore.transcriptString$ | async }}
     </p>
     <table class="table">
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Wert</th>
+          <th scope="col">{{ 'statistics modal.name' | transloco }}</th>
+          <th scope="col">{{ 'statistics modal.value' | transloco }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Anzahl Segmente:</td>
+          <td>{{ 'statistics modal.segments' | transloco }}</td>
           <td>{{ annotationStore.currentLevel!.items!.length }}</td>
         </tr>
         <tr>
-          <td>Anzahl Logeinträge:</td>
+          <td>{{ 'statistics modal.log entries' | transloco }}</td>
           <td>{{ UIElements !== undefined ? UIElements!.length : 0 }}</td>
         </tr>
       </tbody>
     </table>
-    <h3 style="display: inline">Ereignisse</h3>
-    <button (click)="clearElements()">Ereignisse löschen</button>
-    <div style="max-height: 400px; overflow: scroll">
+    <h6 class="d-inline me-2">{{ 'statistics modal.events' | transloco }}</h6>
+    <button
+      type="button"
+      class="btn btn-secondary btn-sm"
+      (click)="clearElements()"
+    >
+      {{ 'statistics modal.clear events' | transloco }}
+    </button>
+    <div
+      style="max-height: 400px; overflow: scroll"
+      tabindex="0"
+      role="region"
+      [attr.aria-label]="'statistics modal.events' | transloco"
+    >
       <table class="table" style="">
         <thead>
           <tr>
-            <th scope="col">Zeit</th>
-            <th scope="col">Typ</th>
-            <th scope="col">Ziel</th>
-            <th scope="col">Inhalt</th>
+            <th scope="col">{{ 'statistics modal.time' | transloco }}</th>
+            <th scope="col">{{ 'statistics modal.type' | transloco }}</th>
+            <th scope="col">{{ 'statistics modal.target' | transloco }}</th>
+            <th scope="col">{{ 'statistics modal.content' | transloco }}</th>
           </tr>
         </thead>
         <tbody>
@@ -59,10 +72,12 @@
         </tbody>
       </table>
     </div>
-    <h3>Das Transkriptionsobjekt:</h3>
+    <h6>{{ 'statistics modal.object' | transloco }}</h6>
     <textarea
-      [innerHTML]="transcrObjStr"
-      style="width: 100%; display: block"
+      class="form-control"
+      readonly
+      [value]="transcrObjStr"
+      [attr.aria-label]="'statistics modal.object' | transloco"
     ></textarea>
   </div>
   <div class="modal-footer">

@@ -1174,6 +1174,20 @@
     "hide": "Hide the left panel",
     "show": "Show the left panel"
   },
+  "statistics modal": {
+    "text": "Transcript text",
+    "name": "Name",
+    "value": "Value",
+    "segments": "Number of segments:",
+    "log entries": "Number of log entries:",
+    "events": "Events",
+    "clear events": "Delete events",
+    "time": "Time",
+    "type": "Type",
+    "target": "Target",
+    "content": "Content",
+    "object": "Transcript object"
+  },
   "a11y": {
     "linked": "linked",
     "linked tier": "Linked tier — boundaries follow the source",
