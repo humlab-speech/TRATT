@@ -26,8 +26,6 @@ b) Reference remote file (internet connection needed on production).
 <script type="application/javascript" src="https://unpkg.com/@tratt/utilities/index.umd.js"></script>
 ```
 
-[See full example here](https://github.com/IPS-LMU/octra/blob/main/apps/web-components-demo/index.html)
-
 ## Use
 
 ### Import

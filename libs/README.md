@@ -101,17 +101,6 @@ Angular
 library with custom functions used in angular projects
 </td>
 </tr>
-<tr>
-<td>
-<a href="../apps/web-components">web-components</a>
-</td>
-<td>
-Browser
-</td>
-<td>
-library with web-components containing components from ngx-components. These components can be used in other frameworks or Vanilla JS. <a href="../apps/web-components-demo/">See demo</a>.
-</td>
-</tr>
 </tbody>
 </table>
 
