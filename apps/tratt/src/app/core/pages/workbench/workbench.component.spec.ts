@@ -488,6 +488,27 @@ describe('WorkbenchComponent', () => {
     expect(createComponentSpy).toHaveBeenCalled();
   });
 
+  it('opens the overview when the mounted editor asks for it', () => {
+    const openModal = new EventEmitter();
+    const enableAllShortcuts = jest.fn();
+    component.showEditor = {
+      viewContainerRef: {
+        clear: jest.fn(),
+        createComponent: () => ({
+          instance: { openModal, enableAllShortcuts },
+        }),
+      },
+    } as any;
+    const openOverview = jest
+      .spyOn(component, 'openOverview')
+      .mockImplementation(() => undefined);
+
+    component.changeEditor('Dictaphone Editor');
+    openModal.emit('overview');
+
+    expect(openOverview).toHaveBeenCalled();
+  });
+
   // With auto-transcribe off, only the bootstrap bundle got loadSegments()'s
   // seed level; every later file opened with nothing to type into.
   describe('blank level seeding before an editor mounts', () => {

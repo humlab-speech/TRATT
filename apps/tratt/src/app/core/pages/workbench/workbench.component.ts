@@ -2120,6 +2120,14 @@ export class WorkbenchComponent
       return;
     }
 
+    // The 2D editor's "Save & Overview" only asks; the page opens the overview.
+    const editor = this.currentEditorRef?.instance as any;
+    editor?.openModal?.subscribe(() => {
+      this.openOverview();
+      const restore = () => editor.enableAllShortcuts();
+      this.modalOverview?.result.then(restore, restore);
+    });
+
     this.mountedBundleId = this.selectedBundleId();
     this.mountedManager = manager;
     this.mountedLevelIndex = this.selectedLevelIndex();
