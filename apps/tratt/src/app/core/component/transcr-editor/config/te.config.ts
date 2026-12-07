@@ -12,15 +12,8 @@ export class TranscrEditorConfig {
     'ALT + 0',
   ];
   public height = 300;
-  public btnPopover = true;
   public specialMarkers = {
     boundary: false,
   };
   public highlightingEnabled = false;
-
-  constructor(partial?: Partial<TranscrEditorConfig>) {
-    if (partial) {
-      Object.assign(partial);
-    }
-  }
 }

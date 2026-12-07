@@ -230,7 +230,7 @@
 // The app bar leaves less room for the menu: below the widest screens its
 // labels (Manual, Export, …) show as icons, as the others already do.
 @media (min-width: 768px) and (max-width: 1799.98px) {
-  .tratt-header--app-bar .navbar-nav .nav-link .d-xxl-inline {
+  .tratt-header--app-bar .navbar-nav .nav-link .label-lt-md-xxl {
     position: absolute;
     width: 1px;
     height: 1px;

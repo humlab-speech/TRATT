@@ -4,6 +4,7 @@
     "default tier": "Standardebene"
   },
   "alerts": {
+    "delete failed": "Das Transkript konnte nicht gelöscht werden. Es ist noch in diesem Browser gespeichert und erscheint nach dem Neuladen der Seite wieder.",
     "combine segments ignore speakerlabel successful": "Das Kombinieren von Segmenten unabhängig vom Sprecher-Label war erfolgreich.",
     "combine segments successful": "Das Kombinieren von Segmenten mit gleichen Sprecher-Label war erfolgreich.",
     "error occurred": "Es ist ein Fehler aufgetreten. Sende uns bitte ein kurzes Feedback zu dem Fehler, damit er behoben werden kann.",
@@ -238,7 +239,7 @@
     "action": "Aktion",
     "actions": "Aktionen",
     "agreement": "Einverständniserklärung",
-    "agreement read": "Ich habe die {{agreement}} gelesen und akzeptiert",
+    "agreement read": "Ich habe die Vereinbarung gelesen und akzeptiert",
     "application": "Anwendung",
     "apply": "Übernehmen",
     "authenticate": "Authentifizieren",

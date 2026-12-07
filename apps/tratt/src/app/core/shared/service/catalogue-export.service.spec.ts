@@ -130,9 +130,9 @@ describe('CatalogueExportService', () => {
       getManager: jest.fn(() => makeManager(16000, 16000)),
       // No registration-time media info by default, so these tests exercise
       // the ensureResident() path; individual tests override it.
-      getMediaInfo: jest.fn((): any => undefined),
+      getMediaInfo: jest.fn((_id: string): any => undefined),
       canRestore: jest.fn(() => true),
-      getSourceFile: jest.fn((): any => undefined),
+      getSourceFile: jest.fn((_id: string): any => undefined),
       hasAudioFile: jest.fn((id: string) => !!audioService.getSourceFile(id)),
       getAudioFile: jest.fn(async (id: string) =>
         audioService.getSourceFile(id),
@@ -806,7 +806,7 @@ describe('CatalogueExportService: one file or a .zip', () => {
           useValue: {
             ensureResident: jest.fn(async () => true),
             getManager: jest.fn(() => makeManager(16000, 16000)),
-            getMediaInfo: jest.fn((): any => undefined),
+            getMediaInfo: jest.fn((_id: string): any => undefined),
             canRestore: jest.fn(() => true),
             getSourceFile: jest.fn((): any => source),
             hasAudioFile: jest.fn(() => !!source || !!fetched),

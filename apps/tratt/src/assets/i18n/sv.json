@@ -4,6 +4,7 @@
     "default tier": "Standardnivå"
   },
   "alerts": {
+    "delete failed": "Transkriptet kunde inte raderas. Det finns kvar i den här webbläsaren och visas igen när sidan laddas om.",
     "combine segments ignore speakerlabel successful": "Segmenten kombinerades framgångsrikt och ignorerade talaretikett.",
     "combine segments successful": "Segment med samma talaretikett kombinerades framgångsrikt.",
     "error occurred": "Ett fel uppstod. Vänligen skicka oss en kort återkoppling så vi kan åtgärda felet.",

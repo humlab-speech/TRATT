@@ -166,7 +166,6 @@ export class PraatTableConverter extends Converter {
       for (const tierElement of tiers) {
         const olevel = new OSegmentLevel(tierElement);
         let start = 0;
-        let puffer = 0;
         let id = 1;
         // start at line 0
         for (let i = startWithLine; i < lines.length; i++) {
@@ -196,71 +195,24 @@ export class PraatTableConverter extends Converter {
                   } column 1: Not a number`,
                 };
               } else {
-                const last = (
-                  olevel.items.length > 0 &&
-                  !(
-                    olevel.items[olevel.items.length - 1] === undefined ||
-                    olevel.items[olevel.items.length - 1] === undefined
-                  )
-                    ? olevel.items[olevel.items.length - 1]
-                    : undefined
-                ) as OSegment;
-                if (
-                  (last !== undefined &&
-                    Math.round(
-                      (last.sampleStart + last.sampleDur) / sampleRate,
-                    ) < Math.round(Number(tmin))) ||
-                  (!last && tmin > start)
-                ) {
-                  if (last) {
-                    // add empty segment
-                    olevel.items.push(
-                      new OSegment(
-                        id++,
-                        last.sampleStart + last.sampleDur,
-                        Math.round(
-                          tmin * sampleRate -
-                            (last.sampleStart + last.sampleDur),
-                        ),
-                        [new OLabel(tier, '')],
-                        true,
-                      ),
-                    );
-                  } else {
-                    // add empty segment
-                    olevel.items.push(
-                      new OSegment(
-                        id++,
-                        start * sampleRate,
-                        Math.round(
-                          tmin * sampleRate -
-                            start * sampleRate -
-                            tmin * sampleRate,
-                        ),
-                        [new OLabel(tier, '')],
-                        true,
-                      ),
-                    );
-                  }
-
+                // `start` is the previous row's tmax of this tier. Contiguous rows
+                // parse to the same number, so rounding cannot invent a gap.
+                const gapStart = Math.round(start * sampleRate);
+                const gapEnd = Math.round(tmin * sampleRate);
+                if (gapEnd > gapStart) {
+                  olevel.items.push(
+                    new OSegment(
+                      id++,
+                      gapStart,
+                      gapEnd - gapStart,
+                      [new OLabel(tier, '')],
+                      true,
+                    ),
+                  );
                   start = tmin;
                 }
               }
 
-              if (puffer > 0) {
-                // fill
-                const pufferItem = new OSegment(
-                  id,
-                  Math.round(start * sampleRate),
-                  Math.round(puffer * sampleRate),
-                  [new OLabel(tier, '')],
-                  true,
-                );
-                start = start + puffer;
-                olevel.items.push(pufferItem);
-                puffer = 0;
-                id++;
-              }
               const olabels: OLabel[] = [];
               const split = splitSpeaker(text, options.speakerIdentifierPattern);
               const { text: cleanedText, verified } = stripNotCheckMark(
@@ -281,8 +233,6 @@ export class PraatTableConverter extends Converter {
               olevel.items.push(osegment);
               start += rightBoundary - start;
               id++;
-            } else {
-              puffer += rightBoundary - start;
             }
           }
         }

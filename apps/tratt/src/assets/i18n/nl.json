@@ -4,6 +4,7 @@
     "default tier": "Standaardlaag"
   },
   "alerts": {
+    "delete failed": "Het transcript kon niet worden verwijderd. Het staat nog in deze browser en verschijnt weer als de pagina opnieuw wordt geladen.",
     "error occurred": "Er is een fout opgetreden. Stuur ons een korte feedback om de fout te herstellen.",
     "need playback": "U moet het afspelen minstens één keer starten voordat u het transcript verzendt."
   },
@@ -19,7 +20,7 @@
   },
   "bug report": {
     "description": "Vertel ons wat u vindt van Tratt. Wat kunnen we beter doen? Hebt u bugs gevonden?    ",
-    "error": "Helaas kon uw feedback niet naar ons worden verzonden. Stuur ons a.u.b. een e-mail naar {{e-mail}}.",
+    "error": "Helaas kon uw feedback niet naar ons worden verzonden. Stuur ons a.u.b. een e-mail naar {{email}}.",
     "give feedback": "Geef feedback",
     "send protocol": "Protocol toevoegen (aanbevolen)",
     "sent": "Uw feedback is succesvol gerapporteerd :-)"
@@ -156,12 +157,12 @@
     "custom formats": "Aangepaste formaten",
     "delete": "Verwijder",
     "description": "Beschrijving",
-    "dismissed": "afgewezen in {{waarde}}s",
+    "dismissed": "afgewezen in {{value}}s",
     "download": "Download",
     "export recording": "Opname exporteren",
     "duration": "Duur",
     "email": "E-mail",
-    "errors found": "({{fouten}}) fouten gevonden",
+    "errors found": "({{errors}}) fouten gevonden",
     "example": "Voorbeeld",
     "export": "Exporteer",
     "export data": "Transcripties exporteren",
@@ -189,7 +190,7 @@
     "no errors found": "Geen fouten gevonden",
     "no guidelines found": "Geen richtlijnen gevonden",
     "on focus only": "alleen op focus",
-    "open": "Open {{waarde}}",
+    "open": "Open {{value}}",
     "overview": "Overzicht",
     "password": "Paswoord",
     "pause": "Pauze",

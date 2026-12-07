@@ -134,7 +134,6 @@ export class TranscrEditorComponent
   @Output() escapeKeyPressed = new EventEmitter<void>();
   @Input() externalShortcutManager?: ShortcutManager;
   // tslint:disable-next-line:no-output-on-prefix
-  @Output() redoUndo = new EventEmitter<'undo' | 'redo'>();
 
   @Input()
   font?: string | null;

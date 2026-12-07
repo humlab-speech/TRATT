@@ -4,6 +4,7 @@
     "default tier": "Default tier"
   },
   "alerts": {
+    "delete failed": "The transcript could not be deleted. It is still stored in this browser and will reappear when the page is reloaded.",
     "combine segments ignore speakerlabel successful": "Segments were combined successfully regardless of speaker labels.",
     "combine segments successful": "Segments with the same speaker label were combined successfully.",
     "error occurred": "An error occurred. Please send us a short feedback for the error to be fixed.",

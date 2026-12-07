@@ -560,24 +560,6 @@ export class DictaphoneEditorComponent
     this.appStorage.savingNeeded = true;
   }
 
-  onTranscrEditorRedoUndo(type: 'undo' | 'redo') {
-    this.subscriptionManager.removeByTag('annochange');
-    this.subscriptionManager.add(
-      this.appStorage.annotationChanged.subscribe(() => {
-        this.subscriptionManager.removeByTag('annochange');
-        this.loadEditor();
-        this.cdr.markForCheck();
-      }),
-      'annochange',
-    );
-
-    if (type === 'undo') {
-      this.appStorage.undo();
-    } else if (type === 'redo') {
-      this.appStorage.redo();
-    }
-  }
-
   openSegment(index: number) {
     // ignore
   }

@@ -249,6 +249,12 @@ export class SRTConverter extends Converter {
 
         let matches = regex.exec(content);
         while (matches !== null) {
+          // Without the blank line between cues, one match swallows the rest.
+          if (/\d{2}:\d{2}:\d{2}(,\d{3})? --> /.test(matches[4])) {
+            return {
+              error: `Missing blank line after the cue at ${matches[2]}.`,
+            };
+          }
           let olevel: OSegmentLevel<OSegment> = defaultLevel;
 
           let transcript = matches[4].replace(/(\n|\s)+$/g, '');

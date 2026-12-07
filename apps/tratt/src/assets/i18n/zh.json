@@ -4,6 +4,7 @@
     "default tier": "默认层"
   },
   "alerts": {
+    "delete failed": "无法删除转写文件。它仍保存在此浏览器中，重新加载页面后会再次出现。",
     "error occurred": "出现错误。请简略告诉我们这个错误的情况，以便我们修复它。",
     "need playback": "在提交标注之前，至少需要播放一次。"
   },

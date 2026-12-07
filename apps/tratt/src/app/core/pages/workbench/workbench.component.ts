@@ -107,6 +107,7 @@ import { ApplicationState } from '../../store/application';
 import { ApplicationStoreService } from '../../store/application/application-store.service';
 import { AuthenticationStoreService } from '../../store/authentication/authentication-store.service';
 import { AuthenticationActions } from '../../store/authentication/authentication.actions';
+import { ApplicationActions } from '../../store/application/application.actions';
 import { AnnotationActions } from '../../store/login-mode/annotation/annotation.actions';
 import {
   breakMarkerCodeOf,
@@ -1777,6 +1778,8 @@ export class WorkbenchComponent
         saveToDB: true,
       }),
     );
+    // Not a user edit: undoing it would leave the file with no tier at all.
+    this.store.dispatch(ApplicationActions.clear());
   }
 
   /**
@@ -2116,6 +2119,14 @@ export class WorkbenchComponent
       console.error('ERROR failed to mount editor component', error);
       return;
     }
+
+    // The 2D editor's "Save & Overview" only asks; the page opens the overview.
+    const editor = this.currentEditorRef?.instance as any;
+    editor?.openModal?.subscribe(() => {
+      this.openOverview();
+      const restore = () => editor.enableAllShortcuts();
+      this.modalOverview?.result.then(restore, restore);
+    });
 
     this.mountedBundleId = this.selectedBundleId();
     this.mountedManager = manager;

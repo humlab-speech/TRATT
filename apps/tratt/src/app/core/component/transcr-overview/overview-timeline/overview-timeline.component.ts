@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
-  TrattAnnotationAnyLevel,
+  type TrattAnnotationAnyLevel,
   TrattAnnotationSegment,
 } from '@tratt/annotation';
 import { PlayBackStatus } from '@tratt/media';

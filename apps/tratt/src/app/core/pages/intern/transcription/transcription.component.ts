@@ -204,6 +204,15 @@ export class TranscriptionComponent
     }
   };
 
+  /**
+   * The 2D editor's overview request disables its shortcuts without clearing the
+   * store flag, so restoring the flag alone does not bring the keys back.
+   */
+  private restoreEditorShortcuts() {
+    const editor = this._currentEditor?.instance as TRATTEditor | undefined;
+    editor?.enableAllShortcuts();
+  }
+
   private onOverviewModal = (
     keyboardEvent: KeyboardEvent,
     shortcut: Shortcut,
@@ -662,9 +671,11 @@ export class TranscriptionComponent
                   this.modalOverview.result
                     .then(() => {
                       this.appStoreService.setShortcutsEnabled(true);
+                      this.restoreEditorShortcuts();
                     })
                     .catch(() => {
                       this.appStoreService.setShortcutsEnabled(true);
+                      this.restoreEditorShortcuts();
                     });
                 },
               );
@@ -895,10 +906,12 @@ export class TranscriptionComponent
       .then(() => {
         this.appStoreService.setShortcutsEnabled(true);
         this.modalVisiblities.overview = false;
+        this.restoreEditorShortcuts();
       })
       .catch((err) => {
         this.appStoreService.setShortcutsEnabled(true);
         this.modalVisiblities.overview = false;
+        this.restoreEditorShortcuts();
       });
     this.modalVisiblities.overview = true;
   }

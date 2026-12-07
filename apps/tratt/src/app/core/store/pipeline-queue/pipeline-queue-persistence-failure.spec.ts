@@ -167,7 +167,7 @@ describe('C1 - a failed transcript write must leave the row retryable, not done'
         error: { kind: 'unknown', message: 'boom' },
       }),
     );
-    expect(after.runs['a'].state).toBe('failed');
+    expect(after.runs['a']?.state).toBe('failed');
   });
 
   it("uses the recovery path the fix relies on: 'failed' is ready, 'done' is not", () => {

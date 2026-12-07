@@ -135,7 +135,7 @@ describe('LinearEditorComponent text-loss guards', () => {
     component.onMagnifierSegmentEnter({ index: 3 });
     await Promise.resolve();
     await Promise.resolve();
-    expect(loadTranscript).toHaveBeenCalledWith('unit text');
+    expect(loadTranscript as any).toHaveBeenCalledWith('unit text');
   });
 });
 

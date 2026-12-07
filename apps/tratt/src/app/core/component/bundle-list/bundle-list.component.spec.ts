@@ -50,6 +50,9 @@ describe('BundleListComponent', () => {
   let fixture: ComponentFixture<BundleListComponent>;
   let store: MockStore<RootState>;
   let audioService: {
+    getSourceFile: jest.Mock;
+    getMediaInfo?: jest.Mock<any>;
+    hasAudioFile: jest.Mock;
     registerAudioManager: jest.Mock;
     hasResident: jest.Mock;
     canRestore: jest.Mock;
@@ -241,7 +244,7 @@ describe('BundleListComponent', () => {
       expect(
         dispatchSpy.mock.calls.filter(
           ([action]) =>
-            (action as { type: string }).type ===
+            (action as unknown as { type: string }).type ===
             LoginModeActions.selectBundle.type,
         ),
       ).toHaveLength(1);
@@ -390,7 +393,7 @@ describe('BundleListComponent', () => {
         .nativeElement as HTMLElement;
 
     it('shows duration, sample rate, channels and size on hover', () => {
-      audioService.getMediaInfo.mockImplementation((id: string) =>
+      audioService.getMediaInfo!.mockImplementation((id: string) =>
         id === 'bundle-b'
           ? {
               fullname: 'b.wav',
@@ -554,8 +557,7 @@ describe('BundleListComponent', () => {
       } as unknown as Event;
 
       modalService.openModal.mockResolvedValue(
-        BundleReattachMismatchAnswer.CANCEL,
-      );
+        BundleReattachMismatchAnswer.CANCEL as never);
 
       await fixture.componentInstance.onReattachFileSelected('bundle-a', event);
 
@@ -586,7 +588,7 @@ describe('BundleListComponent', () => {
       } as unknown as Event;
 
       // ngb rejects with ModalDismissReasons.BACKDROP_CLICK (0).
-      modalService.openModal.mockRejectedValue(0);
+      modalService.openModal.mockRejectedValue(0 as never);
 
       // Treated like "Abort" — not an unhandled rejection ("ERROR 0").
       await expect(
@@ -1137,7 +1139,7 @@ describe('BundleListComponent', () => {
     });
 
     it('remove dispatches removeBundles for the checked ids and clears the selection', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       const dispatchSpy = jest.spyOn(store, 'dispatch');
       const rowCheckboxes = fixture.debugElement.queryAll(
         By.css('.bundle-list__item-checkbox'),
@@ -1165,7 +1167,7 @@ describe('BundleListComponent', () => {
     });
 
     it('remove asks for confirmation and does nothing when declined', async () => {
-      modalService.openModal.mockResolvedValue('no');
+      modalService.openModal.mockResolvedValue('no' as never);
       const dispatchSpy = jest.spyOn(store, 'dispatch');
       fixture.debugElement
         .queryAll(By.css('.bundle-list__item-checkbox'))[0]
@@ -1190,7 +1192,7 @@ describe('BundleListComponent', () => {
     });
 
     it('clear finished does nothing when the confirmation is dismissed', async () => {
-      modalService.openModal.mockRejectedValue(0);
+      modalService.openModal.mockRejectedValue(0 as never);
       store.setState({
         ...initialState,
         pipelineQueue: {
@@ -1241,7 +1243,7 @@ describe('BundleListComponent', () => {
     });
 
     it('remove is a no-op when nothing is checked', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       const dispatchSpy = jest.spyOn(store, 'dispatch');
       await fixture.componentInstance.onRemoveSelected();
       await fixture.whenStable();
@@ -1251,7 +1253,7 @@ describe('BundleListComponent', () => {
     });
 
     it('clear finished removes only bundles the user marked done', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       // bundleA is marked done; bundleB was transcribed by a run, which
       // does not make it done.
       store.setState({
@@ -1287,7 +1289,7 @@ describe('BundleListComponent', () => {
     });
 
     it('clear finished is a no-op when no bundle is done', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       const dispatchSpy = jest.spyOn(store, 'dispatch');
       fixture.debugElement
         .query(By.css('.bundle-list__clear-finished'))
@@ -1302,7 +1304,7 @@ describe('BundleListComponent', () => {
     // used to leave `_selected` holding the now-dead id, which could then
     // leak into onExport()'s ticked bundles.
     it('clear finished also clears the selection', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       store.setState({
         ...initialState,
         localMode: {
@@ -1374,7 +1376,7 @@ describe('BundleListComponent', () => {
   // together.
   describe("Finding #3: clear-finished doesn't leak a stale id into export", () => {
     it('opens the export dialog with only the live bundles and nothing ticked', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       store.setState({
         ...initialState,
         pipelineQueue: {
@@ -1434,7 +1436,7 @@ describe('BundleListComponent', () => {
     });
 
     it('keeps a live bundle ticked after clear-finished', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       store.setState({
         ...initialState,
         pipelineQueue: {

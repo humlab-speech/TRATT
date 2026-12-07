@@ -549,7 +549,10 @@ export class TwoDEditorComponent
 
         this.window = this.modalService.openModalRef(
           TranscrWindowComponent,
-          TranscrWindowComponent.options,
+          {
+            ...TranscrWindowComponent.options,
+            beforeDismiss: this.onWindowDismiss,
+          },
           {
             audiochunk: this.audioChunkWindow,
             easyMode: this.appStorage.easyMode,
@@ -959,6 +962,16 @@ export class TwoDEditorComponent
       );
     }
   }
+
+  /**
+   * Escape must leave through the window's own close(), which hands the
+   * keyboard back and stops its audio; a plain dismissal does neither.
+   */
+  private onWindowDismiss = () => {
+    this.window?.componentInstance.save();
+    this.window?.componentInstance.close();
+    return false;
+  };
 
   private onModalAction = (event: any) => {
     if (event.type === 'open' && event.name === 'OverviewModalComponent') {

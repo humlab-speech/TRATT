@@ -285,23 +285,6 @@ export class TranscrWindowComponent
     }
   };
 
-  onStopAudio = (
-    $event: KeyboardEvent,
-    shortcut: Shortcut,
-    hotkeyEvent: HotkeysEvent,
-  ) => {
-    this.triggerUIAction({
-      shortcut: hotkeyEvent.shortcut,
-      shortcutName: shortcut.name,
-      value: shortcut.name,
-      type: 'audio',
-      timestamp: Date.now(),
-    });
-    this.audiochunk.stopPlayback().catch((error) => {
-      console.error(error);
-    });
-  };
-
   onStepBackward = (
     $event: KeyboardEvent,
     shortcut: Shortcut,
@@ -380,53 +363,6 @@ export class TranscrWindowComponent
     hotkeyEvent: HotkeysEvent,
   ) => {
     this.cycleSpeaker();
-  };
-
-  private audioShortcuts: ShortcutGroup = {
-    name: '',
-    enabled: true,
-    items: [
-      {
-        name: 'play_pause',
-        keys: {
-          mac: 'SHIFT + SPACE',
-          pc: 'SHIFT + SPACE',
-        },
-        title: 'play pause',
-        focusonly: false,
-        callback: this.onAudioPlayPause,
-      },
-      {
-        name: 'stop',
-        keys: {
-          mac: 'ESC',
-          pc: 'ESC',
-        },
-        title: 'stop playback',
-        focusonly: false,
-        callback: this.onStopAudio,
-      },
-      {
-        name: 'step_backward',
-        keys: {
-          mac: 'SHIFT + BACKSPACE',
-          pc: 'SHIFT + BACKSPACE',
-        },
-        title: 'step backward',
-        focusonly: false,
-        callback: this.onStepBackward,
-      },
-      {
-        name: 'step_backwardtime',
-        keys: {
-          mac: 'SHIFT + ALT + BACKSPACE',
-          pc: 'SHIFT + ALT + BACKSPACE',
-        },
-        title: 'step backward time',
-        focusonly: false,
-        callback: this.onStepBackwardTime,
-      },
-    ],
   };
 
   public transcript = '';
@@ -603,11 +539,6 @@ export class TranscrWindowComponent
       'transcription window',
       'play_pause',
       this.onAudioPlayPause,
-    );
-    this.shortcutsService.overwriteCallback(
-      'transcription window',
-      'stop',
-      this.onStopAudio,
     );
     this.shortcutsService.overwriteCallback(
       'transcription window',

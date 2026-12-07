@@ -56,6 +56,7 @@ import { UserActions } from '../user/user.actions';
 import { ANNOTATION_SAVE_TRIGGERS } from './annotation-save-triggers';
 import { buildModeOptions } from './build-mode-options';
 import { IDBActions } from './idb.actions';
+import { AlertService } from '../../shared/service/alert.service';
 
 @Injectable({
   providedIn: 'root',
@@ -398,7 +399,7 @@ export class IDBEffects {
             );
         } else {
           return of(
-            ApplicationActions.undoFailed({
+            ApplicationActions.redoFailed({
               error: "Can't find modeState",
             }),
           );
@@ -1072,12 +1073,13 @@ export class IDBEffects {
       ofType(LoginModeActions.changeImportOptions.do),
       filter((action) => action.importOptions != null),
       withLatestFrom(this.store),
-      exhaustMap(([action, appState]) =>
+      concatMap(([action, appState]) =>
         this.idbService
           .saveImportOptions(
             action.mode,
-            action.importOptions!,
-            this.resolveLocalBundleId(action.mode, appState),
+            getModeState(appState)?.importOptions ?? action.importOptions!,
+            // one setting per session, in the slot loadImportOptions$ reads
+            action.mode === LoginMode.LOCAL ? DEFAULT_BUNDLE_ID : undefined,
           )
           .pipe(
             map(() => IDBActions.saveImportOptions.success()),
@@ -1097,7 +1099,8 @@ export class IDBEffects {
    * walk. `{ dispatch: false }`: `removeBundles` has no success/fail
    * action-group siblings to map onto, and a failed IDB delete here must
    * not disturb the store — the bundle is already gone from the UI either
-   * way, so this is best-effort cleanup, logged on failure.
+   * way, so this is best-effort cleanup, logged and
+   * reported to the user on failure.
    */
   removeBundles$ = createEffect(
     () =>
@@ -1111,6 +1114,12 @@ export class IDBEffects {
           this.idbService.deleteLocalBundles(action.bundleIds).pipe(
             catchError((error) => {
               console.error('Failed to delete bundles from IndexedDB', error);
+              // the row is already gone from the list: say that the data is not
+              void this.alertService.showAlert(
+                'danger',
+                this.transloco.translate('alerts.delete failed'),
+                false,
+              );
               return of(undefined);
             }),
           ),
@@ -1160,6 +1169,7 @@ export class IDBEffects {
     private store: Store<RootState>,
     private audio: AudioService,
     private transloco: TranslocoService,
+    private alertService: AlertService,
   ) {
     actions$.subscribe((action) => {
       if (action.type.toLocaleLowerCase().indexOf('failed') > -1) {

@@ -258,7 +258,6 @@ export class ELANConverter extends Converter {
       const timeUnit = jsonXML.ANNOTATION_DOCUMENT.HEADER._TIME_UNITS;
 
       if (timeUnit !== undefined && timeUnit === 'milliseconds') {
-        let lastSample = 0;
         const tiers = Array.isArray(jsonXML.ANNOTATION_DOCUMENT.TIER)
           ? jsonXML.ANNOTATION_DOCUMENT.TIER
           : [jsonXML.ANNOTATION_DOCUMENT.TIER];
@@ -267,6 +266,9 @@ export class ELANConverter extends Converter {
         const segmentsById = new Map<string, OSegment>();
         const references: { tier: (typeof tiers)[number]; ref: any }[] = [];
         for (const tier of tiers) {
+          // must be per tier: one shared cursor made every tier after the first
+          // inherit the previous tier's end and so lose its own leading pad
+          let lastSample = 0;
           const level: OSegmentLevel<OSegment> = new OSegmentLevel<OSegment>(
             tier._TIER_ID,
           );
@@ -335,13 +337,19 @@ export class ELANConverter extends Converter {
             lastSample = t2;
           };
 
-          if (Array.isArray(tier.ANNOTATION)) {
-            for (const annotationElement of tier.ANNOTATION) {
-              readTier(annotationElement);
-            }
-          } else if (tier.ANNOTATION) {
-            readTier(tier.ANNOTATION as any);
-          }
+          // The file may list cues in any order; the gap padding needs time order.
+          const startOf = (element: any) =>
+            element.ALIGNABLE_ANNOTATION
+              ? this.getSamplesFromTimeSlot(
+                  jsonXML,
+                  element.ALIGNABLE_ANNOTATION._TIME_SLOT_REF1,
+                  audiofile.sampleRate,
+                )
+              : 0;
+          [tier.ANNOTATION ?? []]
+            .flat()
+            .sort((a, b) => startOf(a) - startOf(b))
+            .forEach(readTier);
 
           if (level.items.length > 0) {
             if (

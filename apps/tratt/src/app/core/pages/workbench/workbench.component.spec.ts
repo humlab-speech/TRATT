@@ -85,10 +85,10 @@ jest.mock('../../component/bundle-list/bundle-list.component', () => {
   @Component({ selector: 'tratt-bundle-list', template: '' })
   class BundleListComponent {
     // The ticked rows, which the workbench's Transcribe button acts on.
-    selectedIds = signal<string[]>([]);
+    selectedIds = signal([] as string[]);
     clearSelection = jest.fn(() => this.selectedIds.set([]));
     // The rows, which say whether a bundle's audio is attached.
-    bundles = signal<{ bundleId: string; awaitingMedia: boolean }[]>([]);
+    bundles = signal([] as { bundleId: string; awaitingMedia: boolean }[]);
     pickAudio = jest.fn();
   }
   return { BundleListComponent };
@@ -488,6 +488,27 @@ describe('WorkbenchComponent', () => {
     expect(createComponentSpy).toHaveBeenCalled();
   });
 
+  it('opens the overview when the mounted editor asks for it', () => {
+    const openModal = new EventEmitter();
+    const enableAllShortcuts = jest.fn();
+    component.showEditor = {
+      viewContainerRef: {
+        clear: jest.fn(),
+        createComponent: () => ({
+          instance: { openModal, enableAllShortcuts },
+        }),
+      },
+    } as any;
+    const openOverview = jest
+      .spyOn(component, 'openOverview')
+      .mockImplementation(() => undefined);
+
+    component.changeEditor('Dictaphone Editor');
+    openModal.emit('overview');
+
+    expect(openOverview).toHaveBeenCalled();
+  });
+
   // With auto-transcribe off, only the bootstrap bundle got loadSegments()'s
   // seed level; every later file opened with nothing to type into.
   describe('blank level seeding before an editor mounts', () => {
@@ -541,6 +562,10 @@ describe('WorkbenchComponent', () => {
       expect(
         order.indexOf(AnnotationActions.overwriteTranscript.do.type),
       ).toBeLessThan(order.indexOf('createComponent'));
+      // seeding is not a user edit: undo must not reach back past it
+      expect(order.indexOf('CLEAR')).toBeGreaterThan(
+        order.indexOf(AnnotationActions.overwriteTranscript.do.type),
+      );
     });
 
     it('leaves a bundle that already has a level alone', () => {
@@ -1372,14 +1397,14 @@ describe('WorkbenchComponent', () => {
       fixture.detectChanges();
 
       expect(component.queueRunning()).toBe(true);
-      const openModal = jest.fn<any>().mockResolvedValueOnce('no');
+      const openModal = jest.fn<any>().mockResolvedValueOnce('no' as never);
       (TestBed.inject(TrattModalService) as any).openModal = openModal;
 
       await component.onRunStopClick();
       expect(openModal).toHaveBeenCalledTimes(1);
       expect(pipelineQueueService.abort).not.toHaveBeenCalled();
 
-      openModal.mockResolvedValueOnce('yes');
+      openModal.mockResolvedValueOnce('yes' as never);
       await component.onRunStopClick();
       expect(pipelineQueueService.abort).toHaveBeenCalledTimes(1);
       expect(pipelineQueueService.enqueue).not.toHaveBeenCalled();
@@ -2641,7 +2666,7 @@ describe('WorkbenchComponent', () => {
           await Promise.resolve();
           await Promise.resolve();
 
-          expect(openModal).toHaveBeenCalledWith(
+          expect(openModal as any).toHaveBeenCalledWith(
             YesNoModalComponent,
             YesNoModalComponent.options,
             { message: 'workbench.transcript_import.replace_confirm' },
@@ -2708,7 +2733,7 @@ describe('WorkbenchComponent', () => {
           await expect(component.audioForTranscript('b')).resolves.toBe(
             oAudioFile,
           );
-          expect(resolveBundleMedia).toHaveBeenCalledWith('l1');
+          expect(resolveBundleMedia as any).toHaveBeenCalledWith('l1');
         });
 
         it('re-renders the dropzone on every dropzone update (OnPush, subscribed in code)', () => {
