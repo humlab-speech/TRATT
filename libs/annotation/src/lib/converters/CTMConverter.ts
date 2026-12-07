@@ -142,12 +142,24 @@ export class CTMConverter extends Converter {
     const lines: string[] = content.split('\n');
 
     // check if filename is equal with audio file
-    const filename = lines[0].substr(0, lines[0].indexOf(' '));
+    // A blank first line made this '' and `contains(anyName, '')` is true for every
+    // file, so the "is this alignment for this recording?" check never rejected
+    // anything. Take the first line that can carry a name, and refuse if none can.
+    const named = lines.find((l: string) => l.trim() !== '' && l.includes(' '));
+    if (!named) {
+      return {
+        error: 'Missing audiofile name',
+      };
+    }
+    const filename = named.substring(0, named.indexOf(' '));
 
     if (contains(file.name, filename) && contains(audiofile.name, filename)) {
       const olevel = new OSegmentLevel('Tier_1');
 
       let start = 0;
+      // the leading pad must cover 0..first-row-start, and "first" means the first row
+      // that was parsed, not line 0: a blank first line shifted the pad away
+      let firstRow = true;
       for (let i = 0; i < lines.length; i++) {
         // a whitespace-only line carries no row and must not be parsed as one
         if (lines[i].trim() !== '') {
@@ -171,7 +183,7 @@ export class CTMConverter extends Converter {
           const sampleRate = audiofile.sampleRate;
           let osegment;
 
-          if (i === 0 && start > 0) {
+          if (firstRow && start > 0) {
             // first segment not set
             osegment = new OSegment(
               i + 1,
@@ -183,6 +195,7 @@ export class CTMConverter extends Converter {
 
             olevel.items.push(osegment);
           }
+          firstRow = false;
 
           const olabels: OLabel[] = [];
           // the text may hold several words; a trailing numeric column is the confidence

@@ -398,7 +398,7 @@ export class IDBEffects {
             );
         } else {
           return of(
-            ApplicationActions.undoFailed({
+            ApplicationActions.redoFailed({
               error: "Can't find modeState",
             }),
           );

@@ -1,6 +1,5 @@
 import { Injectable, NgZone, OnDestroy } from '@angular/core';
-import { OAnnotJSON, OLabel, OSegment, OSegmentLevel } from '@tratt/annotation';
-import { getEnglishLanguageLabel } from '@tratt/utilities';
+import { OAnnotJSON, OSegment, OSegmentLevel } from '@tratt/annotation';
 import { ortThreadsOverrideField } from '../../workers/ort-threads';
 import { Observable, Subject } from 'rxjs';
 import type {
@@ -10,10 +9,8 @@ import type {
   TWorkerOutMessage,
   WorkerTranslateMessage,
 } from '../../workers/translation.worker';
-import {
-  isPauseValue,
-  DEFAULT_BREAK_MARKER_CODE as PAUSE_MARKER,
-} from './local-transcription-finalization';
+import { isPauseValue } from './local-transcription-finalization';
+import { appendTranslatedLevel } from './translation-merge';
 
 export interface TranslationDownloadProgress {
   type: 'download-progress';
@@ -458,85 +455,7 @@ export class LocalTranslationService implements OnDestroy {
     translated: TranslationSegment[],
     options: TranslationOptions,
   ): OAnnotJSON {
-    const sourceLevelName = getEnglishLanguageLabel(options.sourceLanguage);
-    const targetLevelName = getEnglishLanguageLabel(options.targetLanguage);
-
-    const usedNames = new Set(annotJson.levels.map((l) => l.name));
-
-    let uniqueSourceName = sourceLevelName;
-    let counter = 2;
-    while (usedNames.has(uniqueSourceName)) {
-      uniqueSourceName = `${sourceLevelName} (${counter++})`;
-    }
-    usedNames.add(uniqueSourceName);
-
-    let uniqueTargetName = targetLevelName;
-    counter = 2;
-    while (usedNames.has(uniqueTargetName)) {
-      uniqueTargetName = `${targetLevelName} (${counter++})`;
-    }
-
-    const extraLabelsOf = (item: OSegment) =>
-      (item.labels ?? []).slice(1).map((l) => new OLabel(l.name, l.value));
-
-    const sourceItems = sourceLevel.items.map((item, idx) => {
-      const label = item.labels?.[0];
-      const labels: OLabel[] = label
-        ? [new OLabel(uniqueSourceName, label.value)]
-        : [];
-      labels.push(...extraLabelsOf(item));
-      return new OSegment(
-        idx + 1,
-        item.sampleStart,
-        item.sampleDur,
-        labels,
-        item.verified,
-      );
-    });
-
-    const targetItems = sourceLevel.items.map((item, idx) => {
-      const tr = translated.find((t) => t.id === idx);
-      const isPause = isPauseValue(item.labels?.[0]?.value);
-      const text = isPause ? PAUSE_MARKER : (tr?.text ?? '');
-      const labels: OLabel[] = [new OLabel(uniqueTargetName, text)];
-      labels.push(...extraLabelsOf(item));
-      // Machine translation is automatically produced text: non-verified
-      // until a human listens to or edits it.
-      return new OSegment(
-        idx + 1,
-        item.sampleStart,
-        item.sampleDur,
-        labels,
-        false,
-      );
-    });
-
-    const sourceLevel_ = new OSegmentLevel<OSegment>(
-      uniqueSourceName,
-      sourceItems,
-    );
-    const targetLevel = new OSegmentLevel<OSegment>(
-      uniqueTargetName,
-      targetItems,
-      uniqueSourceName,
-      'translation',
-    );
-
-    const mergedLevels = [
-      sourceLevel_.serialize(),
-      ...(annotJson.levels ?? [])
-        .filter((l) => l.name !== sourceLevel.name)
-        .map((l) => l.serialize()),
-      targetLevel.serialize(),
-    ];
-    const mergedLinks = (annotJson.links ?? []).map((l) => l.serialize());
-    return new OAnnotJSON(
-      annotJson.annotates,
-      annotJson.name,
-      annotJson.sampleRate,
-      mergedLevels,
-      mergedLinks,
-    );
+    return appendTranslatedLevel(annotJson, sourceLevel, translated, options);
   }
 
   private friendlyError(raw: string): string {

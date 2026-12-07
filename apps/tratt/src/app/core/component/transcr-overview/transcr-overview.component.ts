@@ -545,11 +545,16 @@ export class TranscrOverviewComponent implements OnInit, OnDestroy, OnChanges {
   /**
    * A single click on a row selects it for the footer timeline. Clicks on the
    * row's controls (number link, checkbox, step and play buttons, the inline
-   * editor) keep their own meaning.
+   * editor) and anywhere in the validation disclosure -- its triangle *and* the
+   * list it expands to -- keep their own meaning.
    */
   onRowClick(i: number, event: MouseEvent) {
     const target = event.target as HTMLElement | null;
-    if (target?.closest('button, a, input, textarea, [contenteditable], tratt-transcr-editor')) {
+    if (
+      target?.closest(
+        'button, a, input, textarea, .segment-validation, [contenteditable], tratt-transcr-editor',
+      )
+    ) {
       return;
     }
     this.selectRow(i, false);

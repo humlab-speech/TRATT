@@ -616,11 +616,22 @@ export class TrattDropzoneService {
                   await this.openImportOptionsModal(fileProgress);
                 }
 
-                const importResult: ImportResult | undefined = converter.import(
-                  ofile,
-                  this._oaudiofile!,
-                  fileProgress.options,
-                );
+                let importResult: ImportResult | undefined;
+                try {
+                  importResult = converter.import(
+                    ofile,
+                    this._oaudiofile!,
+                    fileProgress.options,
+                  );
+                } catch (e) {
+                  // an escaping throw would leave every later file of the drop waiting
+                  fileProgress.status = 'invalid';
+                  fileProgress.error = this.translocoService.translate(
+                    'dropzone.invalid transcript',
+                    { error: e instanceof Error ? e.message : String(e) },
+                  );
+                  break;
+                }
 
                 if (
                   importResult !== undefined &&

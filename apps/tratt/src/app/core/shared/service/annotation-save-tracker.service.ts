@@ -1,13 +1,15 @@
 import { DestroyRef, Injectable, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Actions, ofType } from '@ngrx/effects';
+import { ApplicationActions } from '../../store/application/application.actions';
 import { ANNOTATION_SAVE_TRIGGERS } from '../../store/idb/annotation-save-triggers';
 import { IDBActions } from '../../store/idb/idb.actions';
 
 /**
  * Counts transcript writes to IndexedDB that have been triggered but not yet
  * answered (`IDBActions.saveAnnotation.success/fail`), so a page can warn
- * before it is closed while a write is still in flight.
+ * before it is closed while a write is still in flight. The undo/redo writes
+ * are counted too; they answer with their own success/failed actions.
  *
  * Writes triggered before this service was first injected are not counted;
  * their answers are ignored rather than driving the count below zero.
@@ -49,6 +51,25 @@ export class AnnotationSaveTracker {
         ofType(
           IDBActions.saveAnnotation.success,
           IDBActions.saveAnnotation.fail,
+        ),
+        takeUntilDestroyed(destroyRef),
+      )
+      .subscribe(() => {
+        this.pending = Math.max(0, this.pending - 1);
+      });
+    actions$
+      .pipe(
+        ofType(ApplicationActions.undo, ApplicationActions.redo),
+        takeUntilDestroyed(destroyRef),
+      )
+      .subscribe(() => this.pending++);
+    actions$
+      .pipe(
+        ofType(
+          ApplicationActions.undoSuccess,
+          ApplicationActions.undoFailed,
+          ApplicationActions.redoSuccess,
+          ApplicationActions.redoFailed,
         ),
         takeUntilDestroyed(destroyRef),
       )

@@ -12,7 +12,8 @@
   [showIcon]="files.length === 0"
   [allowZip]="acceptExportArchive"
 >
-  <table role="presentation" [hidden]="files.length === 0" class="dropzone-table position-relative">
+  <!-- A data table: each row holds one file's status and controls. -->
+  <table [hidden]="files.length === 0" class="dropzone-table position-relative">
     @for (fileProgress of files; track fileProgress.id) {
       <tr>
         <td class="text-center">

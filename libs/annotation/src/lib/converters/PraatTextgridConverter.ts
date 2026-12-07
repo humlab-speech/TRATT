@@ -98,12 +98,17 @@ export class PraatTextgridConverter extends Converter {
 
     result += `item []: \n`;
 
+    // `size` above counts segment tiers only, so the numbers have to follow that
+    // count: numbering by all-levels index wrote `item [2]:` under `size = 1`
+    // whenever an event tier came first, which neither Praat nor TRATT can re-read.
+    let itemNumber = 0;
     for (let i = 0; i < annotation.levels.length; i++) {
       const level = annotation.levels[i];
 
       if (level.type === 'SEGMENT') {
+        itemNumber++;
         result +=
-          `    item [${i + 1}]:\n` +
+          `    item [${itemNumber}]:\n` +
           `        class = "IntervalTier" \n` +
           `        name = "${level.name}" \n` +
           `        xmin = 0 \n` +
@@ -181,6 +186,11 @@ export class PraatTextgridConverter extends Converter {
     const ctrlChar = String.fromCharCode(13);
     content = content.replace(new RegExp(ctrlChar, 'g'), '');
     const lines: string[] = content.split('\n');
+    if (lines[lines.length - 1] !== '') {
+      // the parser ends every tier on a blank line, so a final line written without a
+      // newline has no terminator and the loop below walks off the end of the array
+      lines.push('');
+    }
 
     let segNum = 1;
     // check if header is first
@@ -237,9 +247,17 @@ export class PraatTextgridConverter extends Converter {
                 i++;
 
                 // read items
+                if (i >= lines.length) {
+                  // a truncated file (e.g. no trailing newline) used to fall through to the
+                  // match below and throw, which the dropzone turned into a row stuck on
+                  // "waiting" and a silently skipped rest-of-the-drop
+                  return {
+                    error: 'PraatTextGrid ended in the middle of a tier block.',
+                  };
+                }
                 let match = lines[i].match(/item \[([0-9]+)]:/);
 
-                while (lines[i] !== '' && match === null && i < lines.length) {
+                while (i < lines.length && lines[i] !== '' && match === null) {
                   let isActive = true;
                   test = lines[i].match(/intervals \[[0-9]+]:/);
                   if (!test) {

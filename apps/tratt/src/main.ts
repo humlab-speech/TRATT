@@ -98,6 +98,9 @@ import { environment } from './environments/environment';
     'readonly',
     'embedded',
     'bottomNav',
+    // Documented in core/workers/ort-threads.ts as the benchmarking override; if it is
+    // stripped here the main-thread default that feeds the worker arg can never see it.
+    'threads',
   ]);
   const url = new URL(window.location.href);
   let dirty = false;

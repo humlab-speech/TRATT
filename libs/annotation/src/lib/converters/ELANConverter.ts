@@ -258,7 +258,6 @@ export class ELANConverter extends Converter {
       const timeUnit = jsonXML.ANNOTATION_DOCUMENT.HEADER._TIME_UNITS;
 
       if (timeUnit !== undefined && timeUnit === 'milliseconds') {
-        let lastSample = 0;
         const tiers = Array.isArray(jsonXML.ANNOTATION_DOCUMENT.TIER)
           ? jsonXML.ANNOTATION_DOCUMENT.TIER
           : [jsonXML.ANNOTATION_DOCUMENT.TIER];
@@ -267,6 +266,9 @@ export class ELANConverter extends Converter {
         const segmentsById = new Map<string, OSegment>();
         const references: { tier: (typeof tiers)[number]; ref: any }[] = [];
         for (const tier of tiers) {
+          // must be per tier: one shared cursor made every tier after the first
+          // inherit the previous tier's end and so lose its own leading pad
+          let lastSample = 0;
           const level: OSegmentLevel<OSegment> = new OSegmentLevel<OSegment>(
             tier._TIER_ID,
           );

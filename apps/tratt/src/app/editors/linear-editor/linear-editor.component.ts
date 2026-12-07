@@ -176,11 +176,15 @@ export class LinearEditorComponent
     hotKeyEvent: HotkeysEvent,
     shortcutGroup: ShortcutGroup,
   ) => {
+    // ESC is registered once, in the upper group, and acts on the focused display;
+    // registered in both groups, one press ran both handlers.
+    const controlName = keyboardEvent
+      ? this.playbackDisplay(keyboardEvent)
+      : shortcutGroup.name.replace('_audio', '');
     const currentAudioChunk =
-      shortcutGroup.name === 'signaldisplay_top_audio'
-        ? this.audioChunkTop
-        : this.audioChunkDown;
-    const controlName = shortcutGroup.name.replace('_audio', '');
+      controlName === 'signaldisplay_down'
+        ? this.audioChunkDown
+        : this.audioChunkTop;
 
     if (currentAudioChunk) {
       this.selectedAudioChunk = currentAudioChunk;
@@ -353,16 +357,8 @@ export class LinearEditorComponent
         focusonly: false,
         callback: this.onAudioPlayPause,
       },
-      {
-        name: 'stop',
-        keys: {
-          mac: 'ESC',
-          pc: 'ESC',
-        },
-        title: 'stop playback',
-        focusonly: false,
-        callback: this.onAudioStop,
-      },
+      // no `stop` item here: ESC reaches the shortcut layer once, through the upper
+      // group, and onAudioStop routes it to the focused display
       {
         name: 'step_backward',
         keys: {
