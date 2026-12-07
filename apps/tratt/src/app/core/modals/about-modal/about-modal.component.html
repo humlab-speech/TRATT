@@ -13,29 +13,23 @@
     </button>
   </div>
   <div class="modal-body">
-    <h5 class="mt-1 pt-0">{{ 'shell.about.affiliations' | transloco }}</h5>
+    <h5 class="mt-1 pt-0">{{ 'shell.about.team' | transloco }}</h5>
+    <ul>
+      <li>Fredrik Nylén</li>
+      <li>Johan von Boer</li>
+      <li>Tomas Skotare</li>
+    </ul>
+    <p>
+      <a
+        href="https://github.com/humlab-speech/TRATT"
+        target="_blank"
+        rel="noopener"
+        ><i class="fa-brands fa-github" aria-hidden="true"></i>
+        {{ 'shell.about.source_code' | transloco }}</a
+      >
+    </p>
+    <h5>{{ 'shell.about.affiliations' | transloco }}</h5>
     <div id="logos" class="align-items-center">
-      <a href="http://www.en.phonetik.uni-muenchen.de/"
-        ><img
-          class="tratt-logo-on-light"
-          src="assets/img/ipsx60.png"
-          alt="Institute of Phonetics and Speech Processing logo"
-          style="height: 60px"
-      /></a>
-      <a href="https://clarin.phonetik.uni-muenchen.de/Bas/BasHomeeng.html"
-        ><img
-          class="tratt-logo-on-light"
-          src="assets/img/bas.png"
-          alt="Bavarian Archive for Speech Signals logo"
-          style="height: 60px"
-      /></a>
-      <a href="https://www.clarin-d.net/en/"
-        ><img
-          class="tratt-logo-on-light"
-          src="assets/img/clarin-d.png"
-          alt="CLARIN-D logo"
-          style="height: 60px"
-      /></a>
       <a href="https://www.sweclarin.se/" target="_blank"
         ><img
           class="tratt-logo-on-light"
@@ -50,109 +44,97 @@
         style="height: 60px"
       />
     </div>
-    <h5 style="margin-top: 20px">{{ 'shell.about.team' | transloco }}</h5>
-    <table role="presentation">
-      <tbody>
-        <tr>
-          <td class="pr-1">{{ 'shell.about.project_manager' | transloco }}</td>
-          <td>
-            Christoph Draxler
-            <a
-              href="https://www.en.phonetik.uni-muenchen.de/people/staff/draxler_christoph/index.html"
-              >(IPS, LMU München)</a
-            >
-          </td>
-        </tr>
-        <tr>
-          <td class="pr-1">{{ 'shell.about.web_developer' | transloco }}</td>
-          <td>
-            Julian Pömp
-            <a
-              href="https://www.en.phonetik.uni-muenchen.de/people/staff/poemp_julian/index.html"
-              >(IPS, LMU München)</a
-            >
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <h5>{{ 'shell.about.resources' | transloco }}</h5>
-    <ul style="margin-left: 0">
-      <li>
-        {{ 'shell.about.literature' | transloco }}<br />
-        <span lang="en"
-          >Pömp, Julian and Draxler, Christoph (2017): OCTRA - a Configurable
-          Browser-Based Editor for Orthographic Transcription Proceedings of
-          Phonetik und Phonologie im deutschsprachigen Raum (2017), Berlin,
-          Germany, pp. 145-148.</span
+
+    <details class="mt-4">
+      <summary class="h5">{{ 'shell.about.legacy' | transloco }}</summary>
+      <p>{{ 'shell.about.notes_text' | transloco }}</p>
+      <p>
+        Christoph Draxler, Julian Pömp
+        <a href="https://www.en.phonetik.uni-muenchen.de/" target="_blank"
+          >(IPS, LMU München)</a
         >
-        <a [href]="bibtexCiteURL" target="_blank">[.bib]</a>
-      </li>
-      <li>
-        <a href="https://github.com/IPS-LMU/octra" target="_blank"
-          >{{ 'shell.about.github_octra' | transloco }}
-          <i class="fa-brands fa-github"></i
-        ></a>
-      </li>
-      <li>
-        <a
-          href="https://github.com/humlab-speech/TRATT"
-          target="_blank"
-          rel="noopener"
-          ><i class="fa-brands fa-github" aria-hidden="true"></i>
-          {{ 'shell.about.source_code' | transloco }}</a
-        >
-      </li>
-      <li>
-        <a
-          href="https://clarin.phonetik.uni-muenchen.de/apps/octra/translation/start.php"
-          target="_blank"
-          >OCTRA Translations</a
-        >
-      </li>
-    </ul>
-    <h5>{{ 'shell.about.notes' | transloco }}</h5>
-    <p>{{ 'shell.about.notes_text' | transloco }}</p>
-    <h5>{{ 'shell.about.contributors' | transloco }}</h5>
-    <p>
-      Support OCTRA and add a new user interface language: open
-      <a
-        href="https://clarin.phonetik.uni-muenchen.de/apps/octra/translation/start.php"
-        target="_blank"
-        >OCTRA Translations</a
-      >
-      and submit your translation!
-    </p>
-    <table class="table table-sm table-responsive-sm">
-      <thead>
-        <tr>
-          <th scope="col">{{ 'shell.about.language' | transloco }}</th>
-          <th scope="col">{{ 'shell.about.language_code' | transloco }}</th>
-          <th scope="col">{{ 'shell.about.translators' | transloco }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Chinese</td>
-          <td>zh</td>
-          <td>Sishi Liao 🇨🇳</td>
-        </tr>
-        <tr>
-          <td>Dutch</td>
-          <td>nl</td>
-          <td>Arjan van Hessen 🇳🇱</td>
-        </tr>
-        <tr>
-          <td>Italian</td>
-          <td>it</td>
-          <td>Vincenzo Galatà 🇮🇹, anonymous (1x) 🇮🇹</td>
-        </tr>
-        <tr>
-          <td>Korean</td>
-          <td>ko</td>
-          <td>Sungeun Shin 🇰🇷</td>
-        </tr>
-      </tbody>
-    </table>
+      </p>
+      <ul>
+        <li>
+          {{ 'shell.about.literature' | transloco }}<br />
+          <span lang="en"
+            >Pömp, Julian and Draxler, Christoph (2017): OCTRA - a Configurable
+            Browser-Based Editor for Orthographic Transcription Proceedings of
+            Phonetik und Phonologie im deutschsprachigen Raum (2017), Berlin,
+            Germany, pp. 145-148.</span
+          >
+          <a [href]="bibtexCiteURL" target="_blank">[.bib]</a>
+        </li>
+        <li>
+          <a href="https://github.com/IPS-LMU/octra" target="_blank"
+            >{{ 'shell.about.github_octra' | transloco }}
+            <i class="fa-brands fa-github"></i
+          ></a>
+        </li>
+        <li>
+          <a
+            href="https://clarin.phonetik.uni-muenchen.de/apps/octra/translation/start.php"
+            target="_blank"
+            >OCTRA Translations</a
+          >
+        </li>
+      </ul>
+      <div id="legacy-logos">
+        <a href="http://www.en.phonetik.uni-muenchen.de/"
+          ><img
+            class="tratt-logo-on-light"
+            src="assets/img/ipsx60.png"
+            alt="Institute of Phonetics and Speech Processing logo"
+            style="height: 60px"
+        /></a>
+        <a href="https://clarin.phonetik.uni-muenchen.de/Bas/BasHomeeng.html"
+          ><img
+            class="tratt-logo-on-light"
+            src="assets/img/bas.png"
+            alt="Bavarian Archive for Speech Signals logo"
+            style="height: 60px"
+        /></a>
+        <a href="https://www.clarin-d.net/en/"
+          ><img
+            class="tratt-logo-on-light"
+            src="assets/img/clarin-d.png"
+            alt="CLARIN-D logo"
+            style="height: 60px"
+        /></a>
+      </div>
+      <h6>{{ 'shell.about.translators' | transloco }}</h6>
+      <table class="table table-sm table-responsive-sm">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'shell.about.language' | transloco }}</th>
+            <th scope="col">{{ 'shell.about.language_code' | transloco }}</th>
+            <th scope="col">{{ 'shell.about.translators' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chinese</td>
+            <td>zh</td>
+            <td>Sishi Liao 🇨🇳</td>
+          </tr>
+          <tr>
+            <td>Dutch</td>
+            <td>nl</td>
+            <td>Arjan van Hessen 🇳🇱</td>
+          </tr>
+          <tr>
+            <td>Italian</td>
+            <td>it</td>
+            <td>Vincenzo Galatà 🇮🇹, anonymous (1x) 🇮🇹</td>
+          </tr>
+          <tr>
+            <td>Korean</td>
+            <td>ko</td>
+            <td>Sungeun Shin 🇰🇷</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
 
     @if (legalsExist) {
       <h5>{{ 'g.legals' | transloco }}</h5>
