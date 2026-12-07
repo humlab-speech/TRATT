@@ -78,7 +78,7 @@
     "migrate": "npx nx migrate --run-migrations",
     "dep-graph": "nx dep-graph",
     "help": "nx help",
-    "test": "nx test tratt",
+    "test": "nx run-many -t test",
     "a11y:app": "node scripts/a11y-app.mjs",
     "a11y:manual": "node scripts/a11y-manual.mjs",
     "docs:screens": "node scripts/shoot-manual-screens.mjs",
