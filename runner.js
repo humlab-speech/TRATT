@@ -39,7 +39,6 @@ const Project = {
     await fs.copyFile(`./LICENSE.txt`, `./libs/assets/src/LICENSE.txt`);
     await fs.copyFile(`./LICENSE.txt`, `./libs/media/src/LICENSE.txt`);
     await fs.copyFile(`./LICENSE.txt`, `./libs/utilities/src/LICENSE.txt`);
-    await fs.copyFile(`./LICENSE.txt`, `./apps/web-components/src/LICENSE.txt`);
     await fs.copyFile(`./LICENSE.txt`, `./libs/json-sets/LICENSE.txt`);
     await fs.copyFile(`./LICENSE.txt`, `./libs/ngx-components/LICENSE.txt`);
     await fs.copyFile(`./LICENSE.txt`, `./libs/ngx-utilities/LICENSE.txt`);
@@ -115,15 +114,6 @@ const OCTRA = {
   buildLibs: async function () {
     await buildLibrary('ngx-components');
     await buildLibrary('ngx-utilities');
-    await run(`node prepare_web-components.js`);
-    await fs.copyFile(
-      `apps/web-components/README.md`,
-      `dist/libs/web-components/README.md`,
-    );
-    await fs.copyFile(
-      `apps/web-components/CHANGELOG.md`,
-      `dist/libs/web-components/CHANGELOG.md`,
-    );
     await JSONValidator.build();
     await buildLibrary('utilities');
     await OCTRA.buildAssets();

@@ -1,8 +1,7 @@
 /** @type {import('typedoc').TypeDocOptions} */
 module.exports = {
     "entryPoints": [
-        "libs/*",
-        "apps/web-components"
+        "libs/*"
     ],
     "name": "Octra libraries",
     "entryPointStrategy": "packages",

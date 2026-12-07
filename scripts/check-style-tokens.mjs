@@ -25,7 +25,6 @@ export const roots = [
   'apps/tratt/src/index.html',
   'apps/tratt/src/styles.scss',
   'apps/tratt/src/styles',
-  'apps/web-components/src',
   'libs/ngx-components/src',
   'scripts/manual-assets',
 ];

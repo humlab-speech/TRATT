@@ -125,9 +125,10 @@ test('banned Bootstrap classes are flagged in html and ts', () => {
 });
 
 test('index.html and the other entry points are roots', () => {
-  for (const r of ['apps/tratt/src/index.html', 'apps/web-components/src', 'scripts/manual-assets']) {
+  for (const r of ['apps/tratt/src/index.html', 'scripts/manual-assets']) {
     assert.ok(roots.includes(r), r);
   }
+  assert.ok(!roots.includes('apps/web-components/src'));
 });
 
 test('exempt .ts files are skipped, others are not', () => {
