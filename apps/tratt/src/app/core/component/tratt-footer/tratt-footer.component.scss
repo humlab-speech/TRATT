@@ -54,3 +54,10 @@
     justify-self: start;
   }
 }
+
+.tratt-footer__cite {
+  max-width: 36rem;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  overflow-wrap: anywhere;
+}

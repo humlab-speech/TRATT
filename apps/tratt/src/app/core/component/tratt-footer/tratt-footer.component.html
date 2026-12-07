@@ -13,7 +13,7 @@
     <p class="tratt-prose">{{ 'shell.footer.feedback' | transloco }}</p>
     <p class="tratt-footer__inline">
       <a [href]="base + '/kontakt'" target="_blank" rel="noopener">{{ 'shell.footer.contact' | transloco }}</a>
-      <a [href]="base + '/om/referera-till-oss'" target="_blank" rel="noopener">{{ 'shell.footer.cite' | transloco }}</a>
+      <button type="button" class="btn btn-link p-0" aria-haspopup="dialog" (click)="cite(citeDialog)">{{ 'shell.footer.cite' | transloco }}</button>
     </p>
   </div>
   <tratt-humlab-logo class="tratt-footer__humlab" variant="centered" />
@@ -22,4 +22,10 @@
     <a [href]="n.url" target="_blank" rel="noopener"><img [src]="n.logo" [alt]="n.name" height="48" /></a>
   </div>
   }
+  <dialog #citeDialog class="tratt-footer__cite" aria-labelledby="cite-title">
+    <h5 id="cite-title">{{ 'shell.footer.cite' | transloco }}</h5>
+    <p>{{ citation() }}</p>
+    <button type="button" class="btn btn-secondary me-2" (click)="copy()">{{ 'shell.footer.copy' | transloco }}</button>
+    <button type="button" class="btn btn-primary" (click)="citeDialog.close()">{{ 'g.close' | transloco }}</button>
+  </dialog>
 </footer>
