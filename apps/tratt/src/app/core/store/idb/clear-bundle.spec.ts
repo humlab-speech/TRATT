@@ -64,6 +64,8 @@ describe('clear-permanently with a non-default bundle selected (R1)', () => {
       {} as any,
       store$ as any,
       {} as any,
+      {} as any,
+      {} as any,
     );
   });
 

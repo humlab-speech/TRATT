@@ -113,6 +113,7 @@ async function dispatch(action: Action, state: AnnotationState) {
       },
     } as any,
     { translate: (k: string) => k } as any,
+    {} as any,
   );
   actions$.next(action);
   // save-annotation-answers.spec.ts:26-32 idiom, no sleep: both effects answer

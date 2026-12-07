@@ -20,6 +20,8 @@ function answerTo(
     {} as any,
     new BehaviorSubject(state) as any,
     { current: { resource: { info: { sampleRate: 1, duration: 1 } } } } as any,
+    {} as any,
+    {} as any,
   );
   actions$.next({ type: ANNOTATION_SAVE_TRIGGERS[0].type, mode });
   void serialize;

@@ -24,7 +24,9 @@ describe('MergePopoverComponent', () => {
     c.dismiss.subscribe(() => dismissed++);
     c.ngOnInit();
   });
-  afterEach(() => jest.useRealTimers());
+  afterEach(() => {
+    jest.useRealTimers();
+  });
 
   it('dismisses on Escape', () => {
     c.onEscape();

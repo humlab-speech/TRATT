@@ -68,7 +68,9 @@ describe('PaneSplitterComponent', () => {
   };
 
   beforeEach(() => localStorage.clear());
-  afterEach(() => jest.useRealTimers());
+  afterEach(() => {
+    jest.useRealTimers();
+  });
 
   it('starts at its default share of the width, without animating it in', () => {
     create();

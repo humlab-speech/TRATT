@@ -29,4 +29,5 @@ jobs:
         cache: 'npm'
     - run: npm ci --legacy-peer-deps
     - run: npm run build --if-present
+    - run: npm run typecheck:spec
     - run: npm test

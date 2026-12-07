@@ -32,7 +32,7 @@ import { IDBEffects } from './idb-effects.service';
 describe('C7 - app-option writes flattened with exhaustMap', () => {
   let effects: IDBEffects;
   let actions$: ReplaySubject<Action>;
-  let saveOption: jest.Mock;
+  let saveOption: jest.Mock<any>;
   let writes: string[];
 
   const initialState = {

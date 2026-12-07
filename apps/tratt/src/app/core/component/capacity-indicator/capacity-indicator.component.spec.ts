@@ -348,7 +348,7 @@ describe('CapacityIndicatorComponent', () => {
     });
 
     it('asks for confirmation and clears the whole session on "yes"', async () => {
-      modalService.openModal.mockResolvedValue('yes');
+      modalService.openModal.mockResolvedValue('yes' as never);
       appStorage.clearWholeSession.mockReturnValue(new Promise(() => {}));
 
       const button = fixture.debugElement.query(
@@ -366,7 +366,7 @@ describe('CapacityIndicatorComponent', () => {
     });
 
     it('clears nothing when the confirmation is declined', async () => {
-      modalService.openModal.mockResolvedValue('no');
+      modalService.openModal.mockResolvedValue('no' as never);
 
       const button = fixture.debugElement.query(
         By.css('.capacity-indicator__delete'),

@@ -441,7 +441,7 @@ item []:
   const newService = () => {
     const service = new TrattDropzoneService(
       // TextGrid import asks for speaker options; dismiss it, defaults apply.
-      { openModal: jest.fn().mockResolvedValue({ action: 'cancel' }) } as never,
+      { openModal: jest.fn().mockResolvedValue({ action: 'cancel' } as never) } as never,
       { dispatch: jest.fn() } as never,
       { translate: (key: string) => key } as never,
     );

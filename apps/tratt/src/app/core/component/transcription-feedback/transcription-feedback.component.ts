@@ -16,7 +16,7 @@ import { SettingsService } from '../../shared/service';
 import { AppStorageService } from '../../shared/service/appstorage.service';
 import {
   AnnotationStoreService,
-  FeedbackAssessment,
+  type FeedbackAssessment,
 } from '../../store/login-mode/annotation/annotation.store.service';
 
 @Component({

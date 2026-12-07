@@ -21,7 +21,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { sum } from '@octra/api-types';
 import {
-  TrattAnnotationAnyLevel,
+  type TrattAnnotationAnyLevel,
   TrattAnnotationSegment,
   TrattAnnotationSegmentLevel,
 } from '@tratt/annotation';
