@@ -4,6 +4,7 @@
     "default tier": "Standaardlaag"
   },
   "alerts": {
+    "delete failed": "Het transcript kon niet worden verwijderd. Het staat nog in deze browser en verschijnt weer als de pagina opnieuw wordt geladen.",
     "error occurred": "Er is een fout opgetreden. Stuur ons een korte feedback om de fout te herstellen.",
     "need playback": "U moet het afspelen minstens één keer starten voordat u het transcript verzendt."
   },

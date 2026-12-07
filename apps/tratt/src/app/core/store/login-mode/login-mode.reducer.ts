@@ -119,6 +119,7 @@ function sessionScopeChanged(
     before.guidelines !== after.guidelines ||
     before.projectConfig !== after.projectConfig ||
     before.methods !== after.methods ||
+    before.importOptions !== after.importOptions ||
     before.currentSession?.currentProject !==
       after.currentSession?.currentProject ||
     before.currentSession?.task !== after.currentSession?.task
@@ -157,6 +158,7 @@ function withSessionScopeOf<T extends AnnotationState>(
     guidelines: source.guidelines,
     projectConfig: source.projectConfig,
     methods: source.methods,
+    importOptions: source.importOptions,
     currentSession: {
       ...target.currentSession,
       currentProject: source.currentSession?.currentProject,
@@ -696,6 +698,21 @@ export class LoginModeReducers {
       ),
       on(
         LoginModeActions.changeImportOptions.do,
+        (state: AnnotationState, { mode, importOptions }) => {
+          if (mode === this.mode) {
+            return {
+              ...state,
+              // the dialog sends one format at a time: keep the others
+              importOptions: importOptions && {
+                ...state.importOptions,
+                ...importOptions,
+              },
+            };
+          }
+          return state;
+        },
+      ),
+      on(
         IDBActions.loadImportOptions.success,
         (state: AnnotationState, { mode, importOptions }) => {
           if (mode === this.mode) {

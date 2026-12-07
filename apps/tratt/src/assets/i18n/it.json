@@ -4,6 +4,7 @@
     "default tier": "Livello predefinito"
   },
   "alerts": {
+    "delete failed": "Impossibile eliminare la trascrizione. È ancora memorizzata in questo browser e ricomparirà ricaricando la pagina.",
     "error occurred": "Si è verificato un errore. Per favore, inviaci un breve feedback in modo da consentirci di risolverlo.",
     "need playback": "Devi attivare il playback almeno una volta prima di sottoporre la trascrizione."
   },

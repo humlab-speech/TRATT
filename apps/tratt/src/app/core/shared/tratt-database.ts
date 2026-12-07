@@ -436,7 +436,15 @@ export class TrattDatabase extends Dexie {
    */
   public async deleteLocalBundles(bundleIds: string[]): Promise<void> {
     await this.bundles
-      .filter((entry) => bundleIds.includes(entry.bundleId))
+      .filter(
+        (entry) =>
+          bundleIds.includes(entry.bundleId) &&
+          // session-wide, only filed under the first bundle's id
+          !(
+            entry.bundleId === DEFAULT_BUNDLE_ID &&
+            entry.name === 'importOptions'
+          ),
+      )
       .delete();
   }
 
