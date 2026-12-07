@@ -1148,7 +1148,7 @@
       "language": "Language",
       "language_code": "Language code",
       "translators": "Translators",
-      "legacy": "Based on OCTRA (upstream project)",
+      "legacy": "Based on OCTRA",
       "source_code": "Source code on GitHub",
       "version": "Version"
     },

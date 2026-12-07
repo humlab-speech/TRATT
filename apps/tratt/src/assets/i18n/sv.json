@@ -1084,7 +1084,7 @@
       "language": "Språk",
       "language_code": "Språkkod",
       "translators": "Översättare",
-      "legacy": "Baserat på OCTRA (ursprungsprojektet)",
+      "legacy": "Baserat på OCTRA",
       "source_code": "Källkod på GitHub",
       "version": "Version"
     },
