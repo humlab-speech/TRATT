@@ -46,4 +46,19 @@ describe('ELAN gap padding is per tier', () => {
     const b = levels().find((l) => l.name === 'B')!;
     expect((b.items[0] as OSegment).sampleStart).toBe(0);
   });
+
+  it('puts cues listed out of order into time order', () => {
+    const swapped = doc.replace(
+      cue('a1', 'ts1', 'ts2', 'one') + cue('a2', 'ts3', 'ts4', 'two'),
+      cue('a2', 'ts3', 'ts4', 'two') + cue('a1', 'ts1', 'ts2', 'one'),
+    );
+    const read = (content: string) =>
+      (
+        imp(`${BASE}.eaf`, content, new ELANConverter()).annotjson!.levels[0]
+          .items as OSegment[]
+      ).map((s) => [s.sampleStart, s.sampleDur, s.labels[0].value]);
+
+    expect(swapped).not.toBe(doc);
+    expect(read(swapped)).toEqual(read(doc));
+  });
 });

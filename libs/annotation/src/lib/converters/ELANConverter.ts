@@ -337,13 +337,19 @@ export class ELANConverter extends Converter {
             lastSample = t2;
           };
 
-          if (Array.isArray(tier.ANNOTATION)) {
-            for (const annotationElement of tier.ANNOTATION) {
-              readTier(annotationElement);
-            }
-          } else if (tier.ANNOTATION) {
-            readTier(tier.ANNOTATION as any);
-          }
+          // The file may list cues in any order; the gap padding needs time order.
+          const startOf = (element: any) =>
+            element.ALIGNABLE_ANNOTATION
+              ? this.getSamplesFromTimeSlot(
+                  jsonXML,
+                  element.ALIGNABLE_ANNOTATION._TIME_SLOT_REF1,
+                  audiofile.sampleRate,
+                )
+              : 0;
+          [tier.ANNOTATION ?? []]
+            .flat()
+            .sort((a, b) => startOf(a) - startOf(b))
+            .forEach(readTier);
 
           if (level.items.length > 0) {
             if (
