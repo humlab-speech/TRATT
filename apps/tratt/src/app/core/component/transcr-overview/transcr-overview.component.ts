@@ -67,9 +67,7 @@ export class TranscrOverviewComponent implements OnInit, OnDestroy, OnChanges {
     return this._textEditor;
   }
 
-  editorConfig: TranscrEditorConfig = new TranscrEditorConfig({
-    btnPopover: false,
-  });
+  editorConfig: TranscrEditorConfig = new TranscrEditorConfig();
 
   @ViewChild('transcrEditor', { static: false })
   transcrEditor?: TranscrEditorComponent;

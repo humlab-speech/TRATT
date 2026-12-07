@@ -150,126 +150,6 @@ export class TrnEditorComponent
   }[] = [];
   private lastMouseOver = 0;
 
-  private shortcuts: ShortcutGroup = {
-    name: 'TRN-Editor',
-    enabled: true,
-    items: [
-      {
-        name: 'enter',
-        keys: {
-          mac: 'ENTER',
-          pc: 'ENTER',
-        },
-        title: 'save and next cell',
-        focusonly: true,
-      },
-      {
-        name: 'up',
-        keys: {
-          mac: 'ALT + ARROWUP',
-          pc: 'ALT + ARROWUP',
-        },
-        title: 'save and upper cell',
-        focusonly: false,
-      },
-      {
-        name: 'right',
-        keys: {
-          mac: 'ALT + ARROWRIGHT',
-          pc: 'ALT + ARROWRIGHT',
-        },
-        title: 'save and next cell',
-        focusonly: false,
-      },
-      {
-        name: 'down',
-        keys: {
-          mac: 'ALT + ARROWDOWN',
-          pc: 'ALT + ARROWDOWN',
-        },
-        title: 'save and under cell',
-        focusonly: false,
-      },
-      {
-        name: 'left',
-        keys: {
-          mac: 'ALT + ARROWLEFT',
-          pc: 'ALT + ARROWLEFT',
-        },
-        title: 'save and previous cell',
-        focusonly: false,
-      },
-    ],
-  };
-
-  private tableShortcuts: ShortcutGroup = {
-    name: 'TRN-Editor table',
-    enabled: true,
-    items: [
-      {
-        name: 'select_all',
-        keys: {
-          mac: 'CMD + A',
-          pc: 'CTRL + A',
-        },
-        title: 'select all segments',
-        focusonly: false,
-      },
-      {
-        name: 'remove_selected',
-        keys: {
-          mac: 'CMD + BACKSPACE',
-          pc: 'CTRL + BACKSPACE',
-        },
-        title: 'remove selected completely',
-        focusonly: false,
-      },
-    ],
-  };
-
-  private audioShortcuts: ShortcutGroup = {
-    name: 'TRN-Editor texteditor',
-    enabled: true,
-    items: [
-      {
-        name: 'play_pause',
-        keys: {
-          mac: 'SHIFT + SPACE',
-          pc: 'SHIFT + SPACE',
-        },
-        title: 'play pause',
-        focusonly: true,
-      },
-      {
-        name: 'stop',
-        keys: {
-          mac: 'ESC',
-          pc: 'ESC',
-        },
-        title: 'stop playback',
-        focusonly: true,
-      },
-      {
-        name: 'step_backward',
-        keys: {
-          mac: 'SHIFT + BACKSPACE',
-          pc: 'SHIFT + BACKSPACE',
-        },
-        title: 'step backward',
-        focusonly: true,
-      },
-      {
-        name: 'step_backwardtime',
-        keys: {
-          mac: 'SHIFT + ALT + BACKSPACE',
-          pc: 'SHIFT + ALT + BACKSPACE',
-        },
-        title: 'step backward time',
-        focusonly: true,
-      },
-    ],
-  };
-
   private audioManager!: AudioManager;
   private tempSegments!: TrattAnnotationSegment[];
   private selectedCell = {
@@ -368,13 +248,6 @@ export class TrnEditorComponent
         )?.code;
       },
     });
-    /*
-    this.keyMap.register(this.shortcuts);
-    this.keyMap.register(this.tableShortcuts);
-    this.keyMap.register(this.audioShortcuts);
-
-
- */
     this.audioViewerSettings = new AudioviewerConfig();
     // this..name = 'transcr-window viewer';
     this.audioViewerSettings.margin.top = 5;
@@ -1383,7 +1256,6 @@ export class TrnEditorComponent
         'openingBlocked'
       );
 
-      this.transcrEditor.settings.btnPopover = false;
       this.transcrEditor.settings.specialMarkers.boundary = true;
       this.transcrEditor.settings.markers =
         this.transcrService.guidelines.markers.items;
