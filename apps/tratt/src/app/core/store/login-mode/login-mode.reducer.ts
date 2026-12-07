@@ -403,6 +403,9 @@ const { createUndoRedoReducer } = undoRedo({
     AnnotationActions.addTranslatedLevel.do.type,
     AnnotationActions.applyTranslationToLinkedLevel.do.type,
     AnnotationActions.detachLinkedLevel.do.type,
+    AnnotationActions.changeLevelName.do.type,
+    AnnotationActions.duplicateLevel.do.type,
+    AnnotationActions.overwriteTranscript.do.type,
   ],
 });
 

@@ -541,6 +541,10 @@ describe('WorkbenchComponent', () => {
       expect(
         order.indexOf(AnnotationActions.overwriteTranscript.do.type),
       ).toBeLessThan(order.indexOf('createComponent'));
+      // seeding is not a user edit: undo must not reach back past it
+      expect(order.indexOf('CLEAR')).toBeGreaterThan(
+        order.indexOf(AnnotationActions.overwriteTranscript.do.type),
+      );
     });
 
     it('leaves a bundle that already has a level alone', () => {
