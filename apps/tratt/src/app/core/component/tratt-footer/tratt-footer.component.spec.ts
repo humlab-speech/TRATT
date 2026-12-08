@@ -29,9 +29,13 @@ describe('TrattFooterComponent', () => {
   it('links to the Språkbanken pages', () => {
     const el = create();
     const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    for (const p of ['/om', '/aktuellt', '/plattformar', '/kontakt', '/om/referera-till-oss']) {
+    for (const p of ['/om', '/aktuellt', '/plattformar', '/kontakt']) {
       expect(hrefs).toContain('https://sprakbanken.se' + p);
     }
+  });
+
+  it('offers the citation as a dialog button', () => {
+    expect(create().querySelector('button[aria-haspopup="dialog"]')).not.toBeNull();
   });
 
   it('opens every external link safely', () => {
