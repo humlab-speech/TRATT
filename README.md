@@ -5,7 +5,8 @@
 [![Semgrep](https://github.com/humlab-speech/TRATT/actions/workflows/semgrep.yml/badge.svg)](https://github.com/humlab-speech/TRATT/actions/workflows/semgrep.yml)
 [![njsscan sarif](https://github.com/humlab-speech/TRATT/actions/workflows/njsscan.yml/badge.svg)](https://github.com/humlab-speech/TRATT/actions/workflows/njsscan.yml)
 [![Node.js CI](https://github.com/humlab-speech/TRATT/actions/workflows/node.js.yml/badge.svg)](https://github.com/humlab-speech/TRATT/actions/workflows/node.js.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24843191.svg)](https://doi.org/10.5281/zenodo.24843191)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24967593.svg)](https://doi.org/10.5281/zenodo.24967593)
+
 
 
 TRATT supports the user to perform plain text (orthographic) annotation of the content of an interview,
